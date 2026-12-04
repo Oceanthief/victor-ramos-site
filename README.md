@@ -8,7 +8,7 @@ Portfólio profissional de **Victor Ramos Alves de Matos** — Data & Business A
 ## Posicionamento
 
 O site comunica a interseção **Negócios × Dados × Tecnologia**: formação em contabilidade
-e finanças corporativas (CRC-MG 136287/O, na contabilidade desde 2018, ERP corporativo)
+e finanças corporativas (CRC-MG 136287/O, na contabilidade desde 2019, ERP corporativo)
 combinada com capacidades técnicas em SQL, Python, Power BI e engenharia de dados.
 
 O conteúdo é sincronizado com o currículo mais recente. Ao atualizar um emprego,
