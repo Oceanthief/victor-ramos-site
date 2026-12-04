@@ -4,8 +4,8 @@
 <meta charset="UTF-8"/>
 <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Dados abertos — 13 datasets publicados · Victor Ramos</title>
-<meta name="description" content="13 datasets abertos publicados no Kaggle, com mais de 1 milhão de registros tratados: estatísticas de partidas e jogadores das principais ligas de futebol, e resultados de maratonas, corridas de rua e triatlo."/>
+<title>Dados abertos — 4 datasets de corrida · Victor Ramos</title>
+<meta name="description" content="4 datasets abertos de corrida e endurance publicados no Kaggle, com mais de 1 milhão de registros tratados: Maratona de Chicago, corridas de rua de Juiz de Fora, IRONMAN 70.3 São Paulo e Maratona de Buenos Aires."/>
 <meta name="author" content="Victor Ramos Alves de Matos"/>
 <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
@@ -14,15 +14,18 @@
 <link rel="alternate" hreflang="en" href="https://oceanthief.github.io/victor-ramos-site/en/dados.html"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Victor Ramos"/>
-<meta property="og:title" content="Dados abertos — 13 datasets publicados"/>
-<meta property="og:description" content="Mais de 1 milhão de registros tratados e publicados no Kaggle, em futebol e esportes de resistência."/>
+<meta property="og:title" content="Dados abertos — 4 datasets de corrida"/>
+<meta property="og:description" content="Mais de 1 milhão de registros de maratonas, corridas de rua e triatlo, tratados e publicados no Kaggle."/>
 <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/dados.html"/>
-<meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/fotos/foto.jpg"/>
+<meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/dados.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="4 datasets de corrida publicados no Kaggle"/>
 <meta property="og:locale" content="pt_BR"/>
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Dados abertos — 13 datasets publicados"/>
-<meta name="twitter:description" content="Mais de 1 milhão de registros tratados e publicados no Kaggle."/>
-<meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/fotos/foto.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Dados abertos — 4 datasets de corrida"/>
+<meta name="twitter:description" content="Mais de 1 milhão de registros de corrida tratados e publicados no Kaggle."/>
+<meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/dados.jpg"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -44,7 +47,7 @@
 
     <header class="page-hero">
       <p class="page-kicker">Dados abertos</p>
-      <h1 class="page-title">13 datasets públicos</h1>
+      <h1 class="page-title">4 datasets de corrida, abertos</h1>
       <p class="page-lede">
         Bases que eu tratei, documentei e publiquei sob licença aberta no Kaggle.
         Cada uma partiu de dados que existiam mas não eram consultáveis — páginas de
@@ -66,22 +69,22 @@
   <section class="wrap" aria-label="Volume publicado">
     <div class="proof">
       <div class="proof-item">
-        <div class="proof-value"><span data-count-to="13" data-count-formatted="13">13</span></div>
+        <div class="proof-value"><span data-count-to="4" data-count-formatted="4">4</span></div>
         <p class="proof-label">Datasets publicados
-          <span class="proof-note">Futebol · corrida · endurance</span></p>
+          <span class="proof-note">Maratona · corrida de rua · triatlo</span></p>
       </div>
       <div class="proof-item">
         <div class="proof-value">1<span class="unit">milhão+</span></div>
         <p class="proof-label">Registros tratados e abertos
-          <span class="proof-note">Só os três maiores somam 1.036.990</span></p>
+          <span class="proof-note">Só a Maratona de Chicago tem 931.958</span></p>
       </div>
       <div class="proof-item">
-        <div class="proof-value"><span data-count-to="142" data-count-formatted="142">142</span></div>
+        <div class="proof-value"><span data-count-to="247" data-count-formatted="247">247</span></div>
         <p class="proof-label">Downloads por outras pessoas
-          <span class="proof-note">644 visualizações · 25 votos</span></p>
+          <span class="proof-note">1.091 visualizações · 10 votos</span></p>
       </div>
       <div class="proof-item">
-        <div class="proof-value">0,90</div>
+        <div class="proof-value">0,91</div>
         <p class="proof-label">Índice de usabilidade médio
           <span class="proof-note">Métrica do Kaggle · máximo 1,00</span></p>
       </div>
@@ -99,7 +102,7 @@
       <div class="prose">
         <p>
           A parte cara de qualquer análise acontece antes do primeiro gráfico: entender o
-          formato de origem, reconciliar nomes que mudam entre temporadas, decidir o que
+          formato de origem, reconciliar nomes que mudam de uma edição para outra, decidir o que
           fazer com o campo ausente. Esse trabalho normalmente fica invisível — some dentro
           de um notebook que ninguém abre.
         </p>
@@ -109,80 +112,6 @@
           registrei; quem discordar de uma decisão minha pode refazer a análise por conta
           própria. É o mesmo princípio dos estudos de caso deste site, aplicado à matéria-prima.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ FUTEBOL ═══════════════ -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="section-label">Futebol — 9 datasets</p>
-        <h2 class="section-title">Partidas, jogadores e arbitragem</h2>
-        <p class="section-sub">
-          Estatísticas de partida e de jogador das principais ligas europeias e americanas,
-          padronizadas entre temporadas e reunidas em arquivo único por competição.
-        </p>
-      </div>
-
-      <div class="data-table-wrap reveal">
-        <table class="data-table">
-          <caption class="visually-hidden">Datasets de futebol publicados no Kaggle</caption>
-          <thead>
-            <tr>
-              <th scope="col">Dataset</th>
-              <th scope="col">Período</th>
-              <th scope="col">Volume</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/european-top-5-player-match-stats-202627" target="_blank" rel="noopener">European Top 5 — estatísticas de jogador</a></td>
-              <td>2026/27</td>
-              <td>5 ligas, jogador por partida</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/laliga-player-match-statistics-20202024" target="_blank" rel="noopener">LaLiga — estatísticas de jogador</a></td>
-              <td>2020–2024</td>
-              <td class="num">56.310 registros</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/laliga-disciplinary-cards-2020-2026" target="_blank" rel="noopener">LaLiga — cartões disciplinares</a></td>
-              <td>2020–2026</td>
-              <td class="num">11.500 cartões</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/serie-a-historical-match-statistics-20202026" target="_blank" rel="noopener">Serie A — estatísticas de partida</a></td>
-              <td>2020–2026</td>
-              <td class="num">2.281 partidas</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/premier-league-historical-match-2021-2526" target="_blank" rel="noopener">Premier League — estatísticas de partida</a></td>
-              <td>2020/21–2025/26</td>
-              <td class="num">2.280 partidas</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/laliga-historical-match-statistics-20212526" target="_blank" rel="noopener">LaLiga — estatísticas de partida</a></td>
-              <td>2020/21–2025/26</td>
-              <td class="num">2.280 partidas</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/ligue-1-historical-match-statistics-20202026" target="_blank" rel="noopener">Ligue 1 — estatísticas de partida</a></td>
-              <td>2020/21–2025/26</td>
-              <td class="num">2.077 partidas</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/champions-league-historical-match-20202026" target="_blank" rel="noopener">Champions League — estatísticas de partida</a></td>
-              <td>2020–2026</td>
-              <td class="num">1.383 partidas</td>
-            </tr>
-            <tr>
-              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/mls-historical-match-statistics-20202025" target="_blank" rel="noopener">MLS — estatísticas de partida</a></td>
-              <td>2020–2025</td>
-              <td>partida, equipe e arbitragem</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -302,8 +231,8 @@
           <div class="callout-body">
             <p class="callout-title">Uma linha significa uma coisa só</p>
             <p class="callout-text">
-              A granularidade é declarada e mantida: uma partida, um atleta numa prova, um
-              jogador numa partida, um cartão. Sem isso, qualquer soma que o usuário fizer
+              A granularidade é declarada e mantida: um atleta numa prova, uma edição, um
+              tempo parcial. Sem isso, qualquer soma que o usuário fizer
               conta o mesmo evento duas vezes.
             </p>
           </div>
@@ -311,11 +240,11 @@
         <div class="callout">
           <span class="callout-mark">2</span>
           <div class="callout-body">
-            <p class="callout-title">Temporadas padronizadas antes de serem unidas</p>
+            <p class="callout-title">Edições padronizadas antes de serem unidas</p>
             <p class="callout-text">
-              Arquivos de origem chegam com nomes de coluna, formatos de data e grafias de
-              equipe que mudam de um ano para outro. A reconciliação acontece antes da
-              junção — é o que permite comparar 2020 com 2026 sem nota de rodapé.
+              Arquivos de origem chegam com nomes de coluna, formatos de tempo e grafias de
+              prova e de categoria que mudam de um ano para outro. A reconciliação acontece
+              antes da junção — é o que permite comparar 2000 com 2025 sem nota de rodapé.
             </p>
           </div>
         </div>
@@ -348,7 +277,7 @@
         <div class="repo-bar-text">
           <p class="repo-bar-title">Tudo aberto, tudo conferível</p>
           <p class="repo-bar-sub">
-            Os 13 datasets estão no meu perfil do Kaggle, com licença, dicionário de colunas
+            Os datasets estão no meu perfil do Kaggle, com licença, dicionário de colunas
             e histórico de versões.
           </p>
         </div>
@@ -359,7 +288,7 @@
       </div>
 
       <p style="margin-top:1.25rem;font-size:var(--fs-xs);color:var(--ink-3);">
-        Números de download, visualização e usabilidade conferidos em 26 de setembro de 2026.
+        Números de download, visualização e usabilidade dos quatro datasets conferidos em 3 de dezembro de 2026.
       </p>
 
       <div class="btn-row" style="margin-top:3rem;">
@@ -378,8 +307,8 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Dados abertos — 13 datasets publicados",
-  "description": "13 datasets abertos publicados no Kaggle por Victor Ramos, com mais de 1 milhão de registros tratados em futebol e esportes de resistência.",
+  "name": "Dados abertos — 4 datasets de corrida",
+  "description": "4 datasets abertos de corrida e endurance publicados no Kaggle por Victor Ramos, com mais de 1 milhão de registros tratados.",
   "inLanguage": "pt-BR",
   "url": "https://oceanthief.github.io/victor-ramos-site/dados.html",
   "author": { "@type": "Person", "name": "Victor Ramos Alves de Matos" }

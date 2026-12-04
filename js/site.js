@@ -74,9 +74,24 @@
   var CONTENT_ID = lang === 'en' ? 'content' : 'conteudo';
 
   /* Caminho para a versão no outro idioma.
-     PT vive na raiz; EN vive em /en/. */
+     PT vive na raiz; EN vive em /en/. A página equivalente vem da tag
+     <link rel="alternate" hreflang> que cada página já declara no <head>;
+     sem ela (páginas que só existem em PT), vai para a seção certa da home. */
+  var SITE = 'https://oceanthief.github.io/victor-ramos-site/';
   var altHref = (function () {
-    if (lang === 'pt') { return root + 'en/index.html'; }
+    var siteRoot = lang === 'pt' ? root : root + '../';
+    var alvo = document.querySelector(
+      'link[rel="alternate"][hreflang="' + (lang === 'pt' ? 'en' : 'pt-BR') + '"]');
+    var href = alvo && alvo.getAttribute('href');
+    if (href && href.indexOf(SITE) === 0) {
+      var rel = href.slice(SITE.length);
+      if (rel === '' || rel.slice(-1) === '/') { rel += 'index.html'; }
+      return siteRoot + rel;
+    }
+    if (lang === 'pt') {
+      var secao = { trabalho: '#work', experiencia: '#experience' }[page] || '';
+      return root + 'en/index.html' + secao;
+    }
     return root + '../index.html';
   })();
 

@@ -8,7 +8,7 @@ Portfólio profissional de **Victor Ramos Alves de Matos** — Data & Business A
 ## Posicionamento
 
 O site comunica a interseção **Negócios × Dados × Tecnologia**: formação em contabilidade
-e finanças corporativas (CRC-MG 136287/O, 8 anos de experiência, ERP corporativo)
+e finanças corporativas (CRC-MG 136287/O, na contabilidade desde 2018, ERP corporativo)
 combinada com capacidades técnicas em SQL, Python, Power BI e engenharia de dados.
 
 O conteúdo é sincronizado com o currículo mais recente. Ao atualizar um emprego,
@@ -21,7 +21,7 @@ formação ou projeto, altere **os quatro lugares**: `cv.html`, `en/cv.html`,
 index.html                                  Home (hero, prova, projeto, posicionamento,
                                             stack, experiência, foco, contato)
 projetos.html                               Trabalho — índice de projetos
-dados.html                                  Dados abertos — os 13 datasets do Kaggle
+dados.html                                  Dados abertos — os 4 datasets de corrida do Kaggle
 projetos/chicago-marathon-analytics.html    Estudo de caso — concluído (Projeto 01)
 projetos/i-got-it.html                      Estudo de caso — produto no ar (Projeto 02)
 projetos/oceanthief-run.html                Estudo de caso — site de corrida no ar (Projeto 03)
@@ -113,7 +113,9 @@ cada dataset novo. Para reconferir:
 curl -s "https://www.kaggle.com/api/v1/datasets/list?user=ramostherunning"
 ```
 
-Some `downloadCount`, `viewCount`, `voteCount` e a média de `usabilityRating` do retorno.
+Some `downloadCount`, `viewCount`, `voteCount` e a média de `usabilityRating` **só dos 4 datasets
+de corrida** (Chicago, PJF, IRONMAN, Buenos Aires). Os datasets de futebol não aparecem no site
+desde 03/12/2026.
 Os volumes por dataset (registros, partidas, edições) saem do `subtitle` e da `description`
 de cada um. A data da última conferência aparece no rodapé da própria página, em pt e en —
 atualize-a junto com os números.
