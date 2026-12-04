@@ -18,7 +18,7 @@
   /* ---------- Dados ---------- */
   var SOCIAL = {
     github:   'https://github.com/Oceanthief',
-    linkedin: 'https://www.linkedin.com/in/victor-ramos-alves-de-matos-1b3007116/',
+    linkedin: 'https://www.linkedin.com/in/victor-ramos-alves-de-matos/',
     kaggle:   'https://www.kaggle.com/ramostherunning',
     email:    'victorramosdematos@hotmail.com'
   };
