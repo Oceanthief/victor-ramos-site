@@ -18,13 +18,16 @@
 <meta property="og:title" content="Victor Ramos — Data &amp; Business Analytics"/>
 <meta property="og:description" content="Business domain knowledge + analytics + engineering. SQL · Python · Power BI · Data Engineering."/>
 <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/en/"/>
-<meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/fotos/foto.jpg"/>
+<meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home-en.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Victor Ramos — Data &amp; Business Analytics"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:locale:alternate" content="pt_BR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Victor Ramos — Data &amp; Business Analytics"/>
 <meta name="twitter:description" content="Business × Data × Technology. SQL · Python · Power BI · Data Engineering."/>
-<meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/fotos/foto.jpg"/>
+<meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home-en.jpg"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -120,9 +123,9 @@
   <section class="wrap" aria-label="Key numbers">
     <div class="proof">
       <div class="proof-item">
-        <div class="proof-value"><span data-count-to="13" data-count-formatted="13">13</span></div>
+        <div class="proof-value"><span data-count-to="4" data-count-formatted="4">4</span></div>
         <p class="proof-label">
-          Open datasets published on Kaggle
+          Open running datasets published on Kaggle
           <span class="proof-note">Over 1 million cleaned records</span>
         </p>
       </div>
@@ -134,10 +137,10 @@
         </p>
       </div>
       <div class="proof-item">
-        <div class="proof-value"><span data-count-to="8" data-count-formatted="8">8</span><span class="unit">yrs</span></div>
+        <div class="proof-value">2018</div>
         <p class="proof-label">
-          In accounting, finance and corporate routines
-          <span class="proof-note">Since 2018</span>
+          The year I started in accounting
+          <span class="proof-note">Month-end close, reconciliation and corporate routines</span>
         </p>
       </div>
       <div class="proof-item">
@@ -377,7 +380,7 @@
           <h3>Juiz de Fora running ranking</h3>
           <p>
             Python pipeline that turns ~400 public PDFs from the city council into a DuckDB
-            database: word-coordinate extraction, 17,788 athletes identified with no ID in
+            database: word-coordinate extraction, 17.8k athletes identified with no ID in
             the source, and incremental updates with stable IDs.
           </p>
           <p>
@@ -448,35 +451,49 @@
         <p class="section-label">02 — Open data</p>
         <h2 class="section-title">What I clean, I publish</h2>
         <p class="section-sub">
-          Thirteen cleaned and documented datasets under open licences on Kaggle: whatever
-          I collect and clean, anyone can download, check and use.
+          Four running and endurance datasets, cleaned and documented under open licences
+          on Kaggle: whatever I collect and clean, anyone can download, check and use.
         </p>
       </div>
 
-      <div class="versus reveal">
-        <div class="versus-side versus-side--win">
-          <p class="versus-key">Football — 9 datasets</p>
-          <p class="versus-value">9</p>
-          <p class="versus-note">
-            Match- and player-level statistics from the Premier League, LaLiga, Serie A,
-            Ligue 1, Champions League and MLS — including <strong>56,310 player-match
-            records</strong> and 11.5k cards with referee, minute and reason.
-          </p>
-        </div>
-        <div class="versus-side">
-          <p class="versus-key">Running and endurance — 4 datasets</p>
-          <p class="versus-value">4</p>
-          <p class="versus-note">
-            Chicago Marathon (931,958 finishes), IRONMAN 70.3 São Paulo, Buenos Aires
-            Marathon and the <strong>Juiz de Fora street-running ranking</strong>,
-            extracted from official PDFs with pseudonymised athletes.
-          </p>
-        </div>
+      <div class="data-table-wrap reveal">
+        <table class="data-table data-table--compacta">
+          <caption class="visually-hidden">Running and endurance datasets published on Kaggle</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dataset</th>
+              <th scope="col">Period</th>
+              <th scope="col" class="num">Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/chicago-marathon-2000-2025" target="_blank" rel="noopener">Chicago Marathon</a></td>
+              <td>2000–2025 · 24 editions</td>
+              <td class="num">931,958 finishes</td>
+            </tr>
+            <tr>
+              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/pjf-de-corridas-de-rua-juiz-de-fora-20222026" target="_blank" rel="noopener">Juiz de Fora street races</a></td>
+              <td>2022–2026 · 50 races</td>
+              <td class="num">48,722 results</td>
+            </tr>
+            <tr>
+              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/ironman-70-3-so-paulo-results-2019-20222026" target="_blank" rel="noopener">IRONMAN 70.3 São Paulo</a></td>
+              <td>2019, 2022–2026</td>
+              <td class="num">10.4k+ results</td>
+            </tr>
+            <tr>
+              <td class="strong"><a href="https://www.kaggle.com/datasets/ramostherunning/buenos-aires-marathon-2026" target="_blank" rel="noopener">Buenos Aires Marathon</a></td>
+              <td>2026 · with splits</td>
+              <td class="num">14.2k athletes</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <p style="margin-top:2.5rem;">
         <a href="dados.html" class="arrow-link">
-          See the 13 datasets
+          See the datasets
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </p>
@@ -490,9 +507,9 @@
         <p class="section-label">03 — Positioning</p>
         <h2 class="section-title">Business × Data × Technology</h2>
         <p class="section-sub">
-          Before analysing a financial figure, I produced one. Eight years of accounting
-          and corporate routines teach you where a number comes from, where it breaks,
-          and what it means for the business.
+          Before analysing a financial figure, I produced one. In accounting since 2018,
+          I learned where a number comes from, where it breaks, and what it means for
+          the business.
         </p>
       </div>
 
@@ -595,7 +612,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="section-label">05 — Experience</p>
-        <h2 class="section-title">Eight years inside the numbers</h2>
+        <h2 class="section-title">Inside the numbers since 2018</h2>
         <p class="section-sub">
           From intern at a publicly listed company to full ownership of an accounting
           portfolio.
