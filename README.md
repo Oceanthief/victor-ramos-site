@@ -26,7 +26,7 @@ projetos/chicago-marathon-analytics.html    Estudo de caso — concluído (Proje
 projetos/i-got-it.html                      Estudo de caso — produto no ar (Projeto 02)
 projetos/oceanthief-run.html                Estudo de caso — site de corrida no ar (Projeto 03)
 imagens/i-got-it/                           Capturas do app em produção
-imagens/oceanthief-run/                     Capturas do site de corrida (24 e 27/11/2026)
+imagens/oceanthief-run/                     Capturas do site de corrida (24 e 27/11/2026; números ao vivo)
 experiencia.html                            Linha do tempo profissional + formação
 about.html                                  Sobre — narrativa de evolução
 estante.html                                Aprendizado (livros) — fora da nav principal
