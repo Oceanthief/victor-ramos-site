@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8"/>
+  <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Por que vale a pena programar para resolver problemas da própria rotina, e o processo que uso: a dor nas minhas palavras, o que seria fracasso, três caminhos comparados, o risco testado primeiro, etapas que vão ao ar e decisões registradas com o custo de estarem erradas. O exemplo é o Little Atlas, o app privado da minha família."/>
+  <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/programar-para-resolver-o-dia-a-dia.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Programar para resolver o dia a dia: o processo por trás do Little Atlas"/>
+  <meta property="og:description" content="Por que vale a pena escrever o app que você mesmo vai usar, e o processo que faz isso dar certo."/>
+  <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/posts/programar-para-resolver-o-dia-a-dia.html"/>
+  <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Victor Ramos — Data &amp; Business Analytics"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="article:author" content="Victor Ramos Alves de Matos"/>
+  <meta property="article:published_time" content="2026-12-17"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="author" content="Victor Ramos Alves de Matos"/>
+  <title>Programar para resolver o dia a dia: o processo por trás do Little Atlas — Victor Ramos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+</head>
+<body data-page="lab" data-lang="pt" data-root="../">
+
+<main id="conteudo">
+  <div class="wrap">
+    <article class="post-article prose">
+
+      <header class="post-header">
+        <h1>Programar para resolver o dia a dia: o processo por trás do Little Atlas</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-17">17 de dezembro de 2026</time> · Victor Ramos
+        </div>
+        <div class="post-tags">
+          <span class="chip">processo</span>
+          <span class="chip">produto</span>
+          <span class="chip">privacidade</span>
+          <span class="chip">Cloudflare</span>
+        </div>
+      </header>
+
+      <p>
+        Na minha casa, as fotos que importam ficavam espalhadas entre a galeria, o WhatsApp
+        e o celular de cada um. Os detalhes de um remédio — quantas gotas, de quê, até
+        quando — moravam na memória. E a pergunta "você já deu o remédio?" voltava todo dia.
+        Em vez de procurar mais um app, escrevi um: o <strong>Little Atlas</strong>, um app
+        privado da família, instalado em dois celulares.
+      </p>
+      <p>
+        Este texto não é sobre o app. É sobre o processo, que serve para qualquer problema
+        pequeno e real, e sobre por que eu recomendo programar para resolver a própria rotina.
+      </p>
+
+      <h2>Por que vale a pena</h2>
+      <ul>
+        <li><span><strong>Você é o usuário.</strong> O retorno chega no mesmo dia: se registrar uma nota leva mais de alguns toques, você mesmo para de registrar, e sabe disso sem pesquisa nenhuma.</span></li>
+        <li><span><strong>O problema é real.</strong> Exercício de curso tem enunciado limpo; a vida tem sinal ruim, dois celulares diferentes e duas pessoas mexendo na mesma coisa ao mesmo tempo.</span></li>
+        <li><span><strong>O escopo é pequeno, e o risco também.</strong> Dá para errar, voltar e aprender sem que ninguém perca dinheiro.</span></li>
+        <li><span><strong>O que se aprende vai para o trabalho.</strong> O mesmo jeito de trabalhar está nos <a href="automatizando-contabilidade-com-python.html">agentes que fazem a importação bancária no escritório</a>.</span></li>
+      </ul>
+
+      <h2>O processo, em seis passos</h2>
+
+      <h3>1. A dor nas suas palavras, antes de qualquer tecnologia</h3>
+      <p>
+        O documento do projeto começa pela lista do que incomodava, escrita do jeito que eu
+        falaria: fotos espalhadas, detalhes de remédio, o que acabou e precisa ser comprado,
+        compromissos que vêm pela frente, contas fixas com contrato e contato. Logo embaixo, o
+        critério de sucesso: os dois registram as coisas no momento em que acontecem, param de
+        perguntar um ao outro se o remédio já foi dado e acham qualquer foto ou documento em
+        segundos.
+      </p>
+      <p>
+        E uma regra para o app inteiro: <strong>um fato é registrado uma vez só</strong> e
+        aparece em todos os lugares a que pertence. Uma consulta, por exemplo, gera o
+        compromisso, a despesa, o documento e o lembrete de retorno.
+      </p>
+
+      <h3>2. O que seria fracasso, mesmo funcionando</h3>
+      <p>
+        Essa seção é a que mais guia as decisões depois. No Little Atlas, seria fracasso:
+      </p>
+      <ul>
+        <li><span>qualquer foto ou documento acessível por um link público, ou por alguém fora dos dois e-mails autorizados;</span></li>
+        <li><span>perder o histórico ao apagar algo por engano;</span></li>
+        <li><span>o app dar a entender que calcula ou recomenda dose — ele só registra o que o médico receitou;</span></li>
+        <li><span>registrar levar mais que alguns toques;</span></li>
+        <li><span>ficar preso a um serviço sem conseguir tirar os dados de lá.</span></li>
+      </ul>
+      <p>
+        Do lado dos <strong>não-objetivos</strong>, ficou escrito o que o app não vai fazer:
+        backup de todas as fotos do celular (só as escolhidas), widgets na tela inicial, e
+        algumas ideias boas que ficaram para depois, com os dados já guardados de um jeito que
+        permita criá-las.
+      </p>
+
+      <h3>3. Três caminhos, comparados pelo custo</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Os três caminhos considerados para construir o app</caption>
+          <thead>
+            <tr><th scope="col">Caminho</th><th scope="col">A favor</th><th scope="col">Contra</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">App instalado pelo navegador + Cloudflare (escolhido)</td><td>Um código só para Android e iPhone; custo zero no começo; eu já conhecia o esquema de outro projeto</td><td>O aviso de remédio é notificação, não alarme garantido</td></tr>
+            <tr><td class="strong">App pelo navegador + Firebase ou Supabase</td><td>Login e sincronização prontos</td><td>Plataforma nova, cobrança futura e as fotos presas lá</td></tr>
+            <tr><td class="strong">App Android nativo</td><td>Widgets e alarme de verdade</td><td>Umas três vezes mais trabalho e não roda no iPhone</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A escolha deixou uma porta aberta: se um dia o alarme de remédio fizer falta, dá para
+        criar um app Android pequeno só para isso, sem refazer o resto.
+      </p>
+
+      <h3>4. Teste primeiro o que pode derrubar o projeto</h3>
+      <p>
+        Antes de desenhar a primeira tela, três fatos precisavam ser provados no celular de
+        verdade: o login dentro do app instalado (o iPhone tem fama de entrar em laço de login
+        nesse caso), a digital ou o Face ID como chave de acesso, e o aviso chegando com a tela
+        bloqueada. No Android, passou nas três. O iPhone ficou para depois por decisão minha,
+        e está anotado como pendente — não esquecido.
+      </p>
+
+      <h3>5. Etapas que vão ao ar</h3>
+      <p>
+        Cada etapa tem um plano com as tarefas, termina publicada e tem paradas obrigatórias
+        quando algo depende de mim (publicar, criar segredos, configurar o acesso). A etapa 1,
+        a fundação, foi ao ar em 15 de dezembro de 2026: entrada, perfil, registro rápido com
+        fotos, fila sem internet e "Baixar tudo". A etapa 2, a saúde, um dia depois. A
+        próxima é a de memórias.
+      </p>
+
+      <h3>6. Registre as decisões, principalmente as que você não tomou</h3>
+      <p>
+        Eu programo com um assistente de IA (o Claude Code). A regra que mais me ajudou foi
+        esta: toda decisão que o assistente toma sem me perguntar vai para um arquivo, com o
+        porquê e <strong>o que custa se estiver errada</strong>. Assim eu posso contestar
+        qualquer uma depois, e nada fica decidido no escuro. Dois exemplos de lá:
+      </p>
+      <blockquote>
+        Uma rota que não existe, sem sessão, responde "trancado", e não "não encontrado":
+        quem não está destravado não descobre quais rotas existem.
+      </blockquote>
+      <blockquote>
+        A linha no banco só nasce depois que o arquivo foi gravado: nunca existe registro
+        apontando para um arquivo que não existe. Custo: um arquivo órfão se o banco falhar
+        logo depois, limpo numa etapa seguinte.
+      </blockquote>
+      <p>
+        As decisões que eu tomei ficam num bloco separado, com data. Quando mudo de ideia, a
+        decisão nova diz qual substitui.
+      </p>
+
+      <h2>Privacidade desde a primeira linha</h2>
+      <p>
+        Dados de família são o caso mais sensível que existe, então o desenho começou por aí:
+      </p>
+      <ul>
+        <li><span><strong>Duas portas.</strong> O login da Cloudflare deixa passar só dois e-mails; depois, a digital a cada abertura. A trava é conferida no servidor, não é só uma tela por cima, e o app tranca sozinho depois de cinco minutos fora.</span></li>
+        <li><span><strong>Nenhum arquivo com endereço público.</strong> Toda foto passa pelo Worker, que confere a sessão antes de entregar.</span></li>
+        <li><span><strong>Avisos discretos.</strong> Na tela bloqueada, o título é sempre "Little Atlas", sem nomes nem valores.</span></li>
+        <li><span><strong>Os dados são nossos.</strong> "Baixar tudo" entrega um ZIP com as notas, os registros e todas as fotos.</span></li>
+      </ul>
+
+      <h2>Duas pessoas, um celular sem sinal</h2>
+      <p>
+        Os problemas técnicos mais interessantes vieram da rotina, não de um tutorial. Sem
+        sinal, a nota e as fotos esperam numa fila no celular e sobem sozinhas quando a conexão
+        volta. Cada uma leva uma etiqueta única e o servidor não grava duas vezes a mesma; a
+        nota só sai do celular depois de o servidor confirmar, e se der problema fica marcada
+        para corrigir, nunca some sozinha.
+      </p>
+      <p>
+        Quando os dois editam a mesma nota, ninguém perde texto: o app mostra "Sua versão (não
+        salva)" e pede para escolher. E quando os dois marcam a mesma dose de remédio, os dois
+        celulares mostram "possível dose dupla" até alguém conferir. Nada é apagado sozinho.
+      </p>
+
+      <h2>Quando não vale a pena</h2>
+      <ul>
+        <li><span>Se um app pronto resolve quase tudo, use o app pronto.</span></li>
+        <li><span>A manutenção é sua: renovar chaves, atualizar dependências e testar de novo quando o celular atualiza.</span></li>
+        <li><span>Dado sensível pede cuidado que nenhum tutorial ensina. Se você não vai cuidar, não guarde.</span></li>
+      </ul>
+
+      <p>
+        O Little Atlas e o código dele são privados, porque guardam a vida da minha família.
+        O processo, não: é o mesmo que uso no escritório e nos projetos que estão
+        <a href="../projetos.html">no portfólio</a>. Dúvidas ou sugestões? Me encontre no
+        <a href="https://www.linkedin.com/in/victor-ramos-alves-de-matos/" target="_blank" rel="noopener">LinkedIn</a>.
+      </p>
+
+      <hr/>
+      <p><a href="../blog.html" class="arrow-link">← Voltar para o Lab</a></p>
+
+    </article>
+  </div>
+</main>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

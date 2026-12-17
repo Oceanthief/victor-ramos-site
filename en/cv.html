@@ -70,9 +70,10 @@
           Licensed accountant (CRC-MG), in accounting since 2019: month-end close,
           reconciliation, statutory filings and seven ERPs, from SAP and Oracle (at a publicly
           listed company) to AlterData and Domínio. I use SQL, Python and Power BI to turn that
-          financial data into analysis and automation: three Python automations run in an
-          accounting firm's month-end close, with 257 tests, and a pipeline of my own turned
-          about 400 public PDFs into an analytical database. Career direction: data analysis
+          financial data into analysis and automation: at the accounting firm, I built Python
+          agents that cut a month's bank import from about 2 days to 30 minutes for the first
+          company, and a pipeline of my own turned about 400 public PDFs into an analytical
+          database. Career direction: data analysis
           and business intelligence, combining business knowledge with technical skills.
         </p>
       </section>
@@ -84,7 +85,7 @@
           <dd>SQL · Power BI · DAX · Python · pandas · Advanced Excel · Data visualisation · Exploratory analysis</dd>
 
           <dt>Data engineering</dt>
-          <dd>ETL · Dimensional modelling (star schema) · DuckDB · pdfplumber · Git &amp; GitHub · GitHub Actions · pytest</dd>
+          <dd>ETL · Dimensional modelling (star schema) · DuckDB · pdfplumber · OCR (Tesseract) · Git &amp; GitHub · GitHub Actions · pytest</dd>
 
           <dt>Currently learning</dt>
           <dd>Databricks · Apache Spark</dd>
@@ -105,13 +106,13 @@
 
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <h3>Accounting Automations in Python</h3>
+            <h3>Accounting Automations and Agents in Python</h3>
             <span class="cv-entry-period">2026</span>
           </div>
-          <p class="cv-entry-org">Python · pandas · pytest · GitHub Actions · github.com/Oceanthief/automacoes-contabeis</p>
+          <p class="cv-entry-org">Python · pandas · pdfplumber · OCR · pytest · open version: github.com/Oceanthief/automacoes-contabeis</p>
           <ul>
-            <li>Three automations in use in an accounting firm's month-end close: they turn bank statements and management reports into journal entries ready for ERP import, with an audit trail at every step.</li>
-            <li>Reconciliation by subset sum (one debit settling several payments), entries without a confirmed account held for human review, and 257 automated tests in continuous integration.</li>
+            <li>One agent per client company: reads the statement (PDF, scanned image with OCR or Excel), checks the balance, reconciles it with the client's reports, produces the ERP import file and learns from the adjusted ledger.</li>
+            <li>Reconciliation by subset sum and no guessed accounts: without an approved rule, the file is held for human review. Open version with a fictitious month and 257 tests in continuous integration.</li>
           </ul>
         </div>
 
@@ -138,7 +139,7 @@
           <p class="cv-entry-org">Addcon Contabilidade · Juiz de Fora, Brazil</p>
           <ul>
             <li>Took full ownership of an operational accounting portfolio after a colleague left, becoming productive in the AlterData ERP within weeks.</li>
-            <li>Bank reconciliation routines and generation/import of accounting entries.</li>
+            <li>Bank reconciliation and import of accounting entries, now run with Python agents I built (see Projects).</li>
             <li>Documented the entire process in a step-by-step manual, standardising the routine and shortening onboarding for new assistants.</li>
           </ul>
         </div>
@@ -218,6 +219,14 @@
             <li>Teaching assistant in Labour Law &amp; Management and Commercial &amp; Corporate Management (Jun 2021 – Feb 2022).</li>
           </ul>
         </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Statistics for Data Science and AI in Python</h3>
+            <span class="cv-entry-period">Mar 2027 — May 2027 · starting</span>
+          </div>
+          <p class="cv-entry-org">University of São Paulo (ICMC-USP) · continuing education · 60 h · online</p>
+        </div>
       </section>
 
       <section class="cv-section">
@@ -234,7 +243,7 @@
           <dt>Google Data Analytics</dt>
           <dd>Professional Certificate — Coursera / Google · Oct – Dec 2025</dd>
           <dt>In progress</dt>
-          <dd>Power BI Complete and Databricks Developer (Udemy, since Jan 2026) · Data Analysis with SQL, Power BI and Python (Bruce Fonseca, since Oct 2025)</dd>
+          <dd>Power BI Complete and Databricks Developer (Udemy) · Data Analysis (Bruce Fonseca)</dd>
         </dl>
       </section>
 

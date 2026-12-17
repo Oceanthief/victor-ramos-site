@@ -72,9 +72,10 @@
           Contador com CRC ativo, na contabilidade desde 2019: fechamento, conciliação,
           obrigações acessórias e sete ERPs, de SAP e Oracle (em companhia de capital aberto)
           a AlterData e Domínio. Uso SQL, Python e Power BI para transformar esse dado
-          financeiro em análise e automação: três automações em Python rodam no fechamento
-          mensal de um escritório contábil, com 257 testes, e um pipeline próprio transformou
-          cerca de 400 PDFs públicos em um banco analítico. Direção de carreira: Análise de
+          financeiro em análise e automação: no escritório, construí agentes em Python que
+          levaram a importação bancária de um mês de cerca de 2 dias para 30 minutos na
+          primeira empresa, e um pipeline próprio transformou cerca de 400 PDFs públicos em
+          um banco analítico. Direção de carreira: Análise de
           Dados e Business Intelligence, unindo conhecimento de negócio e técnica.
         </p>
       </section>
@@ -87,7 +88,7 @@
           <dd>SQL · Power BI · DAX · Python · pandas · Excel avançado · Visualização de dados · Análise exploratória</dd>
 
           <dt>Engenharia de dados</dt>
-          <dd>ETL · Modelagem dimensional (star schema) · DuckDB · pdfplumber · Git e GitHub · GitHub Actions · pytest</dd>
+          <dd>ETL · Modelagem dimensional (star schema) · DuckDB · pdfplumber · OCR (Tesseract) · Git e GitHub · GitHub Actions · pytest</dd>
 
           <dt>Estudando agora</dt>
           <dd>Databricks · Apache Spark</dd>
@@ -109,13 +110,13 @@
 
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <h3>Automações Contábeis em Python</h3>
+            <h3>Automações e Agentes Contábeis em Python</h3>
             <span class="cv-entry-period">2026</span>
           </div>
-          <p class="cv-entry-org">Python · pandas · pytest · GitHub Actions · github.com/Oceanthief/automacoes-contabeis</p>
+          <p class="cv-entry-org">Python · pandas · pdfplumber · OCR · pytest · versão aberta: github.com/Oceanthief/automacoes-contabeis</p>
           <ul>
-            <li>Três automações em uso no fechamento mensal de um escritório contábil: convertem extratos bancários e relatórios de gestão em lançamentos prontos para importação no ERP, com trilha de auditoria em cada etapa.</li>
-            <li>Conciliação por soma de subconjuntos (um débito quitando vários pagamentos), lançamento sem conta confirmada bloqueado para revisão humana e 257 testes automatizados em integração contínua.</li>
+            <li>Um agente por empresa: lê o extrato (PDF, imagem com OCR ou Excel), confere pelo saldo, concilia com os relatórios do cliente, gera o TXT do ERP e aprende com o razão ajustado.</li>
+            <li>Conciliação por soma de subconjuntos e nenhuma conta adivinhada: sem regra aprovada, o arquivo fica bloqueado para revisão humana. Versão aberta com um mês fictício e 257 testes em integração contínua.</li>
           </ul>
         </div>
 
@@ -143,7 +144,7 @@
           <p class="cv-entry-org">Addcon Contabilidade · Juiz de Fora, MG</p>
           <ul>
             <li>Assumiu integralmente uma carteira contábil operacional após a saída de uma colega, adaptando-se ao ERP AlterData em poucas semanas.</li>
-            <li>Rotinas de conciliação bancária e geração/importação de lançamentos contábeis.</li>
+            <li>Conciliação bancária e importação de lançamentos, hoje feitas com agentes em Python que construiu (ver Projetos).</li>
             <li>Documentou o processo completo em manual passo a passo, padronizando a rotina e facilitando a integração de novos assistentes.</li>
           </ul>
         </div>
@@ -181,7 +182,7 @@
           </div>
           <p class="cv-entry-org">MRS Logística S.A. · Juiz de Fora, MG · companhia de capital aberto</p>
           <ul>
-            <li>Lançamentos contábeis, conciliação de contas e provisões em empresa de grande porte, com processos padronizados e controles formais.</li>
+            <li>Lançamentos, conciliação de contas e provisões em empresa de grande porte, com controles formais.</li>
             <li>ERP corporativo: SAP e Oracle.</li>
           </ul>
         </div>
@@ -224,6 +225,14 @@
             <li>Monitor acadêmico em Gestão e Legislação do Trabalho e Gestão Comercial e Societária (jun. 2021 – fev. 2022).</li>
           </ul>
         </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>Estatística para Ciência de Dados e IA em Python</h3>
+            <span class="cv-entry-period">Mar. 2027 — Mai. 2027 · a iniciar</span>
+          </div>
+          <p class="cv-entry-org">ICMC-USP · curso de atualização (extensão) · 60 h · a distância</p>
+        </div>
       </section>
 
       <!-- ───── CURSOS ───── -->
@@ -241,7 +250,7 @@
           <dt>Google Data Analytics</dt>
           <dd>Professional Certificate — Coursera / Google · out. – dez. 2025</dd>
           <dt>Em andamento</dt>
-          <dd>Power BI Completo e Databricks Developer (Udemy, desde jan. 2026) · Análise de Dados com SQL, Power BI e Python (Bruce Fonseca, desde out. 2025)</dd>
+          <dd>Power BI Completo e Databricks Developer (Udemy) · Análise de Dados (Bruce Fonseca)</dd>
         </dl>
       </section>
 
