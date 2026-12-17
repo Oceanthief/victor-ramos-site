@@ -1233,12 +1233,12 @@ a.project-card:hover {
   /* A seção pode quebrar entre páginas; só os itens internos ficam inteiros.
      Com a seção inteira presa, uma seção longa pulava de página e deixava
      a anterior quase vazia. */
-  .cv-section { break-inside: auto; padding: 8pt 0; }
+  .cv-section { break-inside: auto; padding: 7pt 0; }
   .cv-section > h2 { break-after: avoid; }
   /* Sem glifos alternativos na impressão: o 'l' estilizado do Inter (cv05)
      não tem mapeamento de texto no PDF e quebra a leitura por ATS. */
   body { font-feature-settings: normal; }
-  .cv-entry { break-inside: avoid; margin-bottom: 7pt; }
+  .cv-entry { break-inside: avoid; margin-bottom: 6pt; }
   .cv-head { break-after: avoid; }
   h1, h2, h3 { break-after: avoid; }
 
@@ -1392,4 +1392,11 @@ a.project-card:hover {
 @media (max-width: 420px) {
   .reading-now { grid-template-columns: 1fr; gap: var(--s-4); }
   .reading-now-cover { width: 104px; }
+}
+
+/* Print de desktop ao lado do mesmo estado no celular */
+.shot-grid--phone { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 640px) {
+  .shot-grid--phone { grid-template-columns: 1fr; }
+  .shot-grid--phone .shot--phone { max-width: 320px; }
 }

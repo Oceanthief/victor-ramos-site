@@ -5,7 +5,7 @@
 <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Trabalho — Projetos de dados de Victor Ramos</title>
-<meta name="description" content="Projetos de Data Analytics e engenharia de dados: Chicago Marathon Analytics (931.958 registros, star schema), I Got It e The Oceanthief Run, um site de corrida que se atualiza sozinho a cada treino."/>
+<meta name="description" content="Projetos de dados e produtos no ar: Chicago Marathon Analytics (931.958 registros, star schema), I Got It, The Oceanthief Run, os agentes de fechamento contábil que uso no escritório e o que está em construção."/>
 <meta name="author" content="Victor Ramos Alves de Matos"/>
 <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Victor Ramos"/>
 <meta property="og:title" content="Trabalho — Projetos de dados de Victor Ramos"/>
-<meta property="og:description" content="Chicago Marathon Analytics, I Got It e The Oceanthief Run: do dado bruto ao produto no ar."/>
+<meta property="og:description" content="Chicago Marathon Analytics, I Got It, The Oceanthief Run e os agentes de fechamento contábil: do dado bruto ao produto no ar."/>
 <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/projetos.html"/>
 <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="pt_BR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Trabalho — Projetos de dados de Victor Ramos"/>
-<meta name="twitter:description" content="Chicago Marathon Analytics, I Got It e The Oceanthief Run: do dado bruto ao produto no ar."/>
+<meta name="twitter:description" content="Chicago Marathon Analytics, I Got It, The Oceanthief Run e os agentes de fechamento contábil: do dado bruto ao produto no ar."/>
 <meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -147,23 +147,24 @@
             <a href="projetos/i-got-it.html">I Got It</a>
           </h2>
           <p class="project-tagline">
-            Plataforma de descoberta musical em produção. Busca por trecho de letra,
-            karaokê sincronizado, discografias e biografias — com roteador próprio sobre
-            a History API, cache em duas camadas com revalidação e o problema de SEO em
-            SPA resolvido por pré-renderização para robôs sociais.
+            Plataforma de descoberta musical em produção. Da letra se chega ao álbum, ao
+            artista e à próxima música, cruzando sete fontes pelo id (iTunes, Wikidata,
+            Wikipédia, MusicBrainz e duas de letras), com conjuntos de referência que medem
+            o acerto. Em dezembro de 2026 ganhou modo palco, créditos, linha do tempo da
+            carreira, prateleiras por gênero e uma liga musical com entrada pela digital.
           </p>
 
           <div class="project-metrics">
             <div>
-              <div class="project-metric-value">~12 mil</div>
+              <div class="project-metric-value">~34 mil</div>
               <div class="project-metric-label">Linhas de TypeScript</div>
             </div>
             <div>
-              <div class="project-metric-value">9</div>
-              <div class="project-metric-label">Rotas públicas</div>
+              <div class="project-metric-value">153</div>
+              <div class="project-metric-label">Arquivos de teste</div>
             </div>
             <div>
-              <div class="project-metric-value">5</div>
+              <div class="project-metric-value">7</div>
               <div class="project-metric-label">Fontes de dados</div>
             </div>
           </div>
@@ -172,14 +173,14 @@
             <span class="chip chip--accent">React 19</span>
             <span class="chip chip--accent">TypeScript</span>
             <span class="chip">Vite</span>
-            <span class="chip">Tailwind</span>
             <span class="chip">Vitest</span>
-            <span class="chip">PWA</span>
-            <span class="chip">Serverless</span>
+            <span class="chip">Vercel</span>
+            <span class="chip">Cloudflare Workers + D1</span>
+            <span class="chip">Passkeys</span>
           </div>
 
           <p style="margin-bottom:1.5rem;">
-            <span class="status-tag status-tag--live">No ar na Vercel</span>
+            <span class="status-tag status-tag--live">No ar · nova rodada de melhorias em construção</span>
           </p>
 
           <div class="btn-row">
@@ -192,9 +193,9 @@
         </div>
 
         <figure class="shot">
-          <img src="imagens/i-got-it/home.png" loading="lazy" width="1400" height="1000"
-               alt="Tela inicial do I Got It, com busca que aceita trechos de letra, música do dia e prateleiras de capas de álbuns."/>
-          <figcaption>Busca que aceita o trecho de letra que ficou na memória</figcaption>
+          <img src="imagens/i-got-it/musica.webp" loading="lazy" width="1400" height="1000"
+               alt="Página de Bohemian Rhapsody, do Queen, no I Got It: a letra em estrofes numeradas e, ao lado, a fonte da letra, a ficha técnica e os créditos lidos do MusicBrainz."/>
+          <figcaption>Página da música — letra, ficha técnica e créditos</figcaption>
         </figure>
       </article>
 
@@ -265,7 +266,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="section-label">Outros projetos</p>
-        <h2 class="section-title">Ferramentas e automações</h2>
+        <h2 class="section-title">Ferramentas, automações e o que está em construção</h2>
         <p class="section-sub">
           Publicados aqui com o estágio real de desenvolvimento — sem prometer o que
           ainda não está pronto.
@@ -315,32 +316,37 @@
         <article class="project-card">
           <div class="project-card-top">
             <p class="project-index" style="margin:0;">PROJETO 05</p>
-            <span class="status-tag status-tag--live">Em uso</span>
+            <span class="status-tag status-tag--live">Em uso no escritório</span>
           </div>
-          <h3>Automações contábeis</h3>
+          <h3>Agentes de fechamento contábil</h3>
           <p>
-            Três automações que uso no fechamento mensal de um escritório de contabilidade:
-            conciliação do extrato com o Contas Pagas (um débito bancário pode pagar vários
-            fornecedores, resolvido por soma de subconjuntos), classificação do extrato por
-            regras com revisão humana das pendências e lançamentos diários de aplicação e
-            resgate, todos gerando o TXT de importação do ERP.
+            As automações contábeis viraram um agente por empresa da carteira, acionado por
+            comando no Claude Code. Ele lê o extrato (PDF com texto, PDF em imagem com OCR ou
+            Excel), confere cada linha pelo saldo corrido, concilia com os relatórios do
+            cliente, classifica só com regras aprovadas pela contadora sênior e gera o TXT de
+            importação do ERP. O que não tem regra vira pendência e bloqueia o arquivo.
           </p>
           <p>
-            Nenhuma conta é adivinhada: o que não tem regra confirmada vira pendência e
-            bloqueia o TXT. Os dados de clientes ficam fora do Git, e cada projeto roda
-            com um mês fictício gerado no mesmo formato dos arquivos reais.
-            257 testes automatizados.
+            <strong>De cerca de 2 dias para 30 minutos.</strong> Foi o tempo da importação
+            bancária de um mês na primeira empresa em produção (nov/2026); outras duas estão
+            em validação. O código é privado porque roda com dados de clientes. A versão
+            aberta, com um mês fictício no mesmo formato dos arquivos reais, tem 257 testes.
           </p>
           <div class="stack-row">
             <span class="chip chip--accent">Python</span>
-            <span class="chip chip--accent">pandas</span>
-            <span class="chip">openpyxl</span>
+            <span class="chip chip--accent">Claude Code</span>
+            <span class="chip">pandas</span>
+            <span class="chip">pdfplumber</span>
+            <span class="chip">Tesseract (OCR)</span>
             <span class="chip">pytest</span>
-            <span class="chip">CI</span>
           </div>
           <div class="project-card-links">
+            <a href="posts/automatizando-contabilidade-com-python.html" class="arrow-link">
+              Como funciona, por dentro
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
             <a href="https://github.com/Oceanthief/automacoes-contabeis" class="arrow-link" target="_blank" rel="noopener">
-              Código no GitHub
+              Versão aberta no GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
             </a>
           </div>
@@ -359,7 +365,11 @@
             em Python e DuckDB sobre o Overture Maps faz o diagnóstico da base de lugares de
             Juiz de Fora.
           </p>
-          <p>Está na Fase 1: o que existe hoje é a base, o banco e a documentação, não um produto pronto.</p>
+          <p>
+            Construído em 11 fatias verticais. As seis primeiras estão concluídas (registrar uma
+            visita e ver o ponto no mapa, criar um lugar, sinalizar que ele fechou); a das
+            cidades já visitadas está em andamento. O beta aberto é a última fatia.
+          </p>
           <div class="stack-row">
             <span class="chip chip--accent">Next.js</span>
             <span class="chip chip--accent">Supabase / PostGIS</span>
@@ -371,6 +381,38 @@
             <a href="https://github.com/Oceanthief/lugora" class="arrow-link" target="_blank" rel="noopener">
               Código no GitHub
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-card-top">
+            <p class="project-index" style="margin:0;">PROJETO 07</p>
+            <span class="status-tag">Em construção</span>
+          </div>
+          <h3>Little Atlas</h3>
+          <p>
+            App privado da família, instalado em dois celulares, para registrar em segundos
+            notas, fotos e saúde e achar tudo depois. Entra-se por duas portas: o login da
+            Cloudflare e a digital a cada abertura, conferida no servidor. Nenhum arquivo tem
+            endereço público, os avisos na tela bloqueada não levam nomes, e o que é registrado
+            sem internet espera numa fila que nunca grava a mesma nota duas vezes.
+          </p>
+          <p>
+            Etapas 1 (fundação) e 2 (saúde) publicadas em dezembro de 2026. O app e o código são
+            privados; o processo está contado numa nota técnica.
+          </p>
+          <div class="stack-row">
+            <span class="chip chip--accent">Cloudflare Workers</span>
+            <span class="chip chip--accent">D1 · R2</span>
+            <span class="chip">PWA</span>
+            <span class="chip">Passkeys</span>
+            <span class="chip">JavaScript</span>
+          </div>
+          <div class="project-card-links">
+            <a href="posts/programar-para-resolver-o-dia-a-dia.html" class="arrow-link">
+              A nota técnica
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
         </article>

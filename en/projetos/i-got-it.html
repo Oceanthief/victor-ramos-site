@@ -5,7 +5,7 @@
 <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>I Got It — Case study · Victor Ramos</title>
-<meta name="description" content="A live music discovery platform: React 19 with strict TypeScript, a hand-written History API router, two-layer SWR caching, SEO solved inside a SPA, and a boundary between public metadata and licensed content."/>
+<meta name="description" content="A live music discovery platform: seven data sources matched by id, reference sets that measure accuracy and coverage, anonymous telemetry, a passkey music league and SEO solved inside a SPA."/>
 <meta name="author" content="Victor Ramos Alves de Matos"/>
 <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
@@ -15,7 +15,7 @@
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="Victor Ramos"/>
 <meta property="og:title" content="I Got It — Case study"/>
-<meta property="og:description" content="Live product: React 19, strict TypeScript, custom router, SWR caching and SEO solved inside a SPA."/>
+<meta property="og:description" content="Live product: seven data sources matched by id, tests that measure accuracy, a passkey league and SEO solved inside a SPA."/>
 <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/en/projetos/i-got-it.html"/>
 <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/i-got-it-en.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_US"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="I Got It — Case study"/>
-<meta name="twitter:description" content="Live product: React 19, strict TypeScript, custom router, SWR caching and SEO solved inside a SPA."/>
+<meta name="twitter:description" content="Live product: seven data sources matched by id, tests that measure accuracy, a passkey league and SEO solved inside a SPA."/>
 <meta name="twitter:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/i-got-it-en.jpg"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -49,13 +49,13 @@
       <p class="page-kicker">Project 02 — Case study</p>
       <h1 class="page-title">I Got It</h1>
       <p class="page-lede">
-        A music discovery platform where every song is a junction: the lyric leads to the
-        album, the album to the artist, the artist to the next discovery — and from any
-        point you get a link that stands on its own when shared.
+        A music discovery platform where every song is a crossroads: from the lyrics to the
+        album, from the album to the artist, from the artist to the next discovery — and
+        every page produces a link that works on its own when shared.
       </p>
 
       <p style="margin-top:1.5rem;">
-        <span class="status-tag status-tag--live">Live · evolving</span>
+        <span class="status-tag status-tag--live">Live · a new round of improvements in progress</span>
       </p>
 
       <div class="btn-row" style="margin-top:1.5rem;">
@@ -63,84 +63,184 @@
           Open the app
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
         </a>
-        <a href="#architecture" class="btn">The architecture</a>
-        <a href="#rights" class="btn btn--ghost">The rights question</a>
+        <a href="#data" class="btn">How the data is checked</a>
+        <a href="#rounds" class="btn btn--ghost">A league with no password</a>
       </div>
     </header>
 
     <div class="case-meta">
       <div class="case-meta-item">
         <p class="case-meta-key">Role</p>
-        <p class="case-meta-val">Solo project — product, architecture and deployment</p>
+        <p class="case-meta-val">Solo project — product, data, architecture and deployment</p>
       </div>
       <div class="case-meta-item">
         <p class="case-meta-key">Status</p>
-        <p class="case-meta-val">In production on Vercel</p>
+        <p class="case-meta-val">Live on Vercel; the league runs on a Cloudflare Worker</p>
       </div>
       <div class="case-meta-item">
         <p class="case-meta-key">Scale</p>
-        <p class="case-meta-val">~12k lines of TypeScript</p>
+        <p class="case-meta-val">~34k lines of TypeScript · 153 test files</p>
       </div>
       <div class="case-meta-item">
         <p class="case-meta-key">Stack</p>
-        <p class="case-meta-val">React 19 · TypeScript · Vite · Tailwind · Vitest</p>
+        <p class="case-meta-val">React 19 · TypeScript · Vite · Vercel · Cloudflare Workers + D1</p>
       </div>
     </div>
   </div>
 
-  <!-- THE PRODUCT -->
+  <!-- ═══════════════ THE PRODUCT ═══════════════ -->
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <p class="section-label">01 — The product</p>
-        <h2 class="section-title">From a search to the full context</h2>
+        <h2 class="section-title">From the lyrics to the artist, and on to the next song</h2>
         <p class="section-sub">
-          Search by title, by artist, or by the fragment of a lyric you still remember.
-          From there: full lyrics, synchronised karaoke, a 30-second preview, the
-          discography, the biography and the next track.
+          Search by title, artist or a line of lyrics you remember. From there: the lyrics
+          with their source credited, the song's details, who wrote and who produced it, who
+          else recorded it, the discography split by type and a timeline of the career.
         </p>
       </div>
 
       <figure class="shot reveal">
-        <img src="../../imagens/i-got-it/home.png" loading="lazy" width="1400" height="1000"
-             alt="I Got It home screen: a 'discover your next song' headline, a search field that accepts lyric fragments, a song-of-the-day card and a shelf of album covers."/>
-        <figcaption>Home — lyric-fragment search, song of the day and themed shelves</figcaption>
+        <img src="../../imagens/i-got-it/home.webp" loading="lazy" width="1400" height="1000"
+             alt="I Got It home page: the headline, a search box that accepts lines of lyrics, the album released on this day and the Top Brazil chart."/>
+        <figcaption>Home — search by lyrics, "On this day" and the Brazilian charts</figcaption>
       </figure>
 
       <div class="shot-grid reveal" style="margin-top:2.5rem;">
         <figure class="shot">
-          <img src="../../imagens/i-got-it/musica.png" loading="lazy" width="1400" height="1000"
-               alt="I Got It song page showing Bohemian Rhapsody by Queen, with album art, preview, save and share buttons, font-size and karaoke controls, and the full lyrics."/>
-          <figcaption>Song page — lyrics, karaoke, preview and sharing</figcaption>
+          <img src="../../imagens/i-got-it/musica.webp" loading="lazy" width="1400" height="1000"
+               alt="Song page for Queen's Bohemian Rhapsody: cover, buttons for preview, save, share, copy and print, the lyrics in numbered stanzas and, on the side, the lyrics source, the song details and the credits read from MusicBrainz."/>
+          <figcaption>Song page — lyrics, details and credits</figcaption>
         </figure>
         <figure class="shot">
-          <img src="../../imagens/i-got-it/artista.png" loading="lazy" width="1400" height="1000"
-               alt="I Got It artist page with biography, country of origin, discography and popular songs."/>
-          <figcaption>Artist page — biography, origin and discography</figcaption>
+          <img src="../../imagens/i-got-it/artista-linha.webp" loading="lazy" width="1400" height="1000"
+               alt="Queen's artist page: a timeline of 212 releases from 1973 to 2026, one row per type (albums, singles and EPs, live, compilations), and below it the discography tabs with the studio album covers."/>
+          <figcaption>Artist page — timeline and discography by type</figcaption>
         </figure>
       </div>
 
       <div class="prose" style="margin-top:2.5rem;">
+        <h3>What shipped in the December 2026 round</h3>
+        <ul>
+          <li><span><strong>Stage mode:</strong> full-screen lyrics, one stanza at a time, to read from a distance, with the phone on a shelf or the tablet on the piano. It is a URL (<code>?palco=1</code>): the phone's back button closes it and the page stays where it was.</span></li>
+          <li><span><strong>A library with no account:</strong> favourite songs and lines stay in the browser (IndexedDB), with JSON export and import. A favourite is a reference, never the lyrics.</span></li>
+          <li><span><strong>Genre shelves:</strong> eight pools of up to 400 albums, built by a script and reviewed in the diff, plus an album released on this day of the calendar.</span></li>
+          <li><span><strong>Credits and other versions:</strong> who wrote, who produced and who else recorded the song, read from MusicBrainz.</span></li>
+          <li><span><strong>Discography by type and a timeline:</strong> albums, singles and EPs, live and compilations, with one marker per year and type.</span></li>
+          <li><span><strong>Rounds:</strong> a music league among friends, signed in with a fingerprint (details <a href="#rounds">below</a>).</span></li>
+          <li><span><strong>Sharing:</strong> a 1080×1920 Stories image drawn in the browser and a link image of its own for every song and album.</span></li>
+          <li><span><strong>"How I Got It works":</strong> a page that draws the data path and has a "Check now" button that asks every source, right then, whether it is answering.</span></li>
+        </ul>
+      </div>
+
+      <div class="shot-grid shot-grid--phone reveal" style="margin-top:2.5rem;">
+        <figure class="shot">
+          <img src="../../imagens/i-got-it/palco.webp" loading="lazy" width="1400" height="1000"
+               alt="Stage mode on a computer: dark background, the first stanza of Bohemian Rhapsody in large type and, below, buttons for previous and next stanza, A−, A+ and full screen, with “Trecho 1 de 12” (section 1 of 12); the app is in Portuguese."/>
+          <figcaption>Stage mode — one stanza at a time</figcaption>
+        </figure>
+        <figure class="shot shot--phone">
+          <img src="../../imagens/i-got-it/m-palco.webp" loading="lazy" width="780" height="1688"
+               alt="The same stage mode on a 390-pixel-wide phone, with the lyrics wrapping into short lines and large buttons at the bottom."/>
+          <figcaption>On a phone</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DATA ═══════════════ -->
+  <section class="section section--tint" id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">02 — Data</p>
+        <h2 class="section-title">Measure before you claim</h2>
+        <p class="section-sub">
+          Underneath, a music app is a data problem: seven sources that disagree with each
+          other, no shared key between them and answers that fail silently.
+        </p>
+      </div>
+
+      <div class="prose">
+        <h3>Identity by id, not by name</h3>
         <p>
-          <strong>With no API key at all the app is fully functional</strong> — search,
-          lyrics, karaoke, discographies, previews, favourites and sharing all come from
-          public sources. The AI features (lyric interpretation, trivia, translation,
-          playlists) are an optional layer: when the key is absent they disappear without
-          breaking anything around them.
+          Looking artists up by name once put a Buddhist concept on Nirvana's page. Now the
+          store id leads to the Wikidata item that carries it (property P2850), and from there
+          to Wikipedia, the photo and MusicBrainz. The name search only runs when Wikidata has
+          no item, and its answer has to agree with the store's albums before it counts.
+        </p>
+
+        <h3>When the source does not say the type</h3>
+        <p>
+          The store labels every collection "Album": I measured 927 collections from ten
+          reference artists, and all 927 came back as "Album". The first rule reads the type
+          from the title and the track count (single, EP, live, compilation). It misses what
+          the title does not say, so when the artist has a MusicBrainz id, the official
+          releases there decide, and whatever the store lists with no match goes to its own
+          "Other" tab instead of being forced into a type.
+        </p>
+
+        <h3>"Not asked" is not "not there"</h3>
+        <p>
+          Every source answer falls into one of four states: <strong>answered</strong>,
+          <strong>didn't have it</strong>, <strong>unavailable</strong> or
+          <strong>error</strong>. The screen treats each one differently, and a failure never
+          becomes "doesn't exist": credits cut off by the deadline stay cached for 5 minutes,
+          not a whole day as "no work found".
+        </p>
+        <p>
+          Telemetry only counts totals per source and state; no IP, search term or visitor id
+          leaves the page. Speed measured on real devices (LCP, INP and CLS) is sent only as a
+          band: good, needs improvement or poor. The source-health page already exists, but
+          the counter storage is not switched on in production yet, and the page says so
+          instead of showing numbers.
+        </p>
+      </div>
+
+      <div class="data-table-wrap reveal" style="margin-top:2.5rem;">
+        <table class="data-table">
+          <caption class="visually-hidden">Reference sets the tests use to measure coverage and accuracy</caption>
+          <thead>
+            <tr><th scope="col">Reference set</th><th scope="col">What it measures</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">56 artists + 20 hard names</td><td>Whether the artist identity is right (Prince, Berlin, Ira!, Tom Jobim), offline, on recorded answers</td></tr>
+            <tr><td class="strong">102 songs</td><td>Coverage of songwriting and production credits</td></tr>
+            <tr><td class="strong">10 discographies</td><td>Whether each collection lands in the right type after matching the store with MusicBrainz</td></tr>
+            <tr><td class="strong">100 lyrics</td><td>How stage mode splits stanzas: 51 stay as they came, 29 have a stanza split, 20 become blocks of 3 or 4 lines</td></tr>
+            <tr><td class="strong">99 link images</td><td>The weight of each generated image: 45 to 165 KB, median 79 KB, as JPEG (as PNG they went past 300 KB)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="shot reveal" style="margin-top:2.5rem;">
+        <img src="../../imagens/i-got-it/genero.webp" loading="lazy" width="1400" height="1000"
+             alt="The Rock genre page: 400 albums by 400 artists, from 1956 to 2026, checked against the Brazilian store on 13/12/2026, with filters by decade (1950s: 1, 1960s: 3, 1970s: 35, 1980s: 40, 1990s: 43, 2000s: 57, 2010s: 70, 2020s: 151) and by layer (in the charts now: 392; from the catalogue: 8)."/>
+        <figcaption>Genre pool — 400 albums, counted by decade and by layer</figcaption>
+      </figure>
+
+      <div class="prose" style="margin-top:2.5rem;">
+        <p>
+          <strong>Why the pools exist.</strong> The home page used to draw 16 of 70
+          hand-picked songs, and 21.5% of what showed up had already shown up on the previous
+          visit. The pools widened the pool to eight genres of up to 400 albums each, read from
+          the charts of six countries and checked one by one against the Brazilian store. They
+          are files in git, not a production service: every change can be read line by line
+          before it ships.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE -->
+  <!-- ═══════════════ ARCHITECTURE ═══════════════ -->
   <section class="section" id="architecture">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-label">02 — Architecture</p>
+        <p class="section-label">03 — Architecture</p>
         <h2 class="section-title">Four layers and one boundary that matters</h2>
       </div>
 
-      <div class="pipeline reveal" role="img" aria-label="Application layers: interface, state, domain and infrastructure">
+      <div class="pipeline reveal" role="img" aria-label="App layers: interface, state, domain and infrastructure">
         <div class="pipeline-stage">
           <p class="pipeline-num">01</p>
           <p class="pipeline-name">Interface</p>
@@ -154,12 +254,12 @@
         <div class="pipeline-stage pipeline-stage--accent">
           <p class="pipeline-num">03</p>
           <p class="pipeline-name">Domain</p>
-          <p class="pipeline-detail">catalogue · lyrics<br/>optional AI</p>
+          <p class="pipeline-detail">catalogue · lyrics<br/>credits · versions</p>
         </div>
         <div class="pipeline-stage">
           <p class="pipeline-num">04</p>
           <p class="pipeline-name">Infrastructure</p>
-          <p class="pipeline-detail">L1+L2 cache<br/>serverless functions</p>
+          <p class="pipeline-detail">L1+L2 cache · 10 functions<br/>league Worker</p>
         </div>
       </div>
 
@@ -167,53 +267,49 @@
         <h3>The boundary between metadata and lyrics</h3>
         <p>
           The decision that organises everything else: <strong>metadata is public fact,
-          lyrics are licensed content</strong>, and the two live in separate services.
-          Artist, album, track, duration and cover art come from one place; the lyric
-          comes from another.
-        </p>
-        <p>
-          This is not architectural purism — it is what allows opening a full album
-          without firing a single lyric request, and swapping the lyrics provider without
-          touching navigation. A boundary drawn from a legal constraint turned out to be
-          the best technical decision in the project.
+          lyrics are licensed content</strong>, and they live in separate services. Artist,
+          album, track, duration and cover come from one place; lyrics from another. That is
+          what lets a whole album open without a single lyrics request, and the lyrics
+          provider change without touching navigation.
         </p>
 
-        <h3>A hand-written router, and the decision not to migrate</h3>
+        <h3>The server asks once for everyone</h3>
         <p>
-          The app uses a router written by hand on top of the History API, in roughly 120
-          lines. Any reviewer's obvious question is why not Next.js, or at least
-          react-router. The answer is written inside the app itself, on its
-          <em>About</em> page: migrating does not pay for itself, because the problem a
-          framework would solve — server rendering for SEO — is already solved another
-          way, and the current router fits in the head of whoever maintains it.
-        </p>
-        <p>
-          Legacy URL-escaped routes still resolve, and English aliases
-          (<code>/search</code>, <code>/favorites</code>, <code>/about</code>) coexist with
-          the Portuguese paths. No link already shared is broken.
+          The expensive questions moved to ten serverless functions, with answers kept on the
+          Vercel CDN: a song and its album for 7 days, an artist profile for 30 days when it
+          came back complete and briefly when a source was missing. The store hears about each
+          song once, not once per visitor. When the server does not answer, the browser runs
+          the same resolution directly against the source.
         </p>
 
-        <h3>Two-layer cache with revalidation</h3>
+        <h3>One rule, one place — and a test that enforces it</h3>
         <p>
-          Memory and local storage, with a <em>stale-while-revalidate</em> policy and LRU
-          eviction: the screen paints immediately with what already exists and refreshes
-          itself when the new response lands. A single point —
-          <code>useResource</code> — binds that contract to React, so no screen needs to
-          know a cache exists.
+          Dates, covers, SEO text and the reading of each source live in a single module,
+          shared by the browser, the server and the scripts. A test reads the shipped code and
+          fails when one of those rules gets a second copy.
+        </p>
+
+        <h3>A budget that fails pull requests</h3>
+        <p>
+          The entry script, the CSS and what the service worker downloads up front have a cap
+          in <code>budget.json</code>; CI fails the PR that goes over. Lighthouse stays out of
+          CI on purpose: on a shared runner the measured time varies more than most code
+          changes do, and it would fail honest PRs. It runs by hand, before and after, on the
+          same machine.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- SEO -->
+  <!-- ═══════════════ SEO IN A SPA ═══════════════ -->
   <section class="section section--tint">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-label">03 — The hard problem</p>
+        <p class="section-label">04 — The hard problem</p>
         <h2 class="section-title">SEO inside a client-side application</h2>
         <p class="section-sub">
-          Social crawlers do not execute JavaScript. A link pasted into WhatsApp would
-          show the app's generic title, not the song's.
+          Social crawlers do not run JavaScript. A link pasted into WhatsApp would show the
+          app's generic title, not the song's.
         </p>
       </div>
 
@@ -222,36 +318,63 @@
           <p class="versus-key">Google</p>
           <p class="versus-value">Runs JS</p>
           <p class="versus-note">
-            Tags written client-side are indexed normally: title, description, canonical,
-            Open Graph and structured data for song, album, artist and breadcrumb.
+            Tags written on the client are indexed normally: title, description, canonical,
+            Open Graph and structured data for song, album, artist and breadcrumbs.
           </p>
         </div>
         <div class="versus-side versus-side--win">
           <p class="versus-key">WhatsApp · X · Slack</p>
           <p class="versus-value">Does not</p>
           <p class="versus-note">
-            Those agents are routed to a <strong>serverless pre-rendering
-            function</strong>, which resolves the requested entity and returns HTML
-            already carrying the right tags for that song, album or artist.
+            These agents are routed to a <strong>serverless pre-rendering function</strong>
+            that resolves the requested entity and returns HTML with the right tags and image
+            for that song, album or artist.
           </p>
         </div>
       </div>
 
       <div class="prose" style="margin-top:2.5rem;">
         <p>
-          Both paths start from the <strong>same description</strong>. There is no crawler
-          version of the tags and a separate browser version — there is one, consumed two
-          ways. Without that, the two copies would diverge on the first change.
+          Both paths start from the <strong>same description</strong>. There is no version of
+          the tags for the crawler and another for the browser — there is one, consumed in two
+          ways. The link image (1200×630, with cover, title, artist and year) is drawn on the
+          server only from what the store confirms about the id, never from the text of the URL.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- RIGHTS -->
+  <!-- ═══════════════ ROUNDS ═══════════════ -->
+  <section class="section" id="rounds">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">05 — Rounds</p>
+        <h2 class="section-title">A music league with no e-mail and no password</h2>
+        <p class="section-sub">
+          Each round has a theme; everyone sends a song, everyone listens to the list without
+          knowing whose song is whose, and votes. It is the only part of the app with an
+          account, and the account is just a nickname and the public key of a passkey.
+        </p>
+      </div>
+
+      <div class="prose">
+        <ul>
+          <li><span><strong>Off Vercel.</strong> League data lives on a Cloudflare Worker with a D1 database. A Vercel rule forwards <code>/api/liga/*</code> to the Worker, so to the browser it is all the same address.</span></li>
+          <li><span><strong>A session that does not leak.</strong> An <code>HttpOnly</code>, <code>SameSite=Strict</code> cookie scoped to the league path; the database keeps only the sha256 of the token.</span></li>
+          <li><span><strong>Blind voting.</strong> The playlist comes out in the same order for everyone, shuffled by a hash. Until the round ends, no response says who sent what.</span></li>
+          <li><span><strong>A league only exists for its members.</strong> For anyone else the answer is the same as for a league that does not exist. The invite travels in the request body, never in the URL, which would end up in logs.</span></li>
+          <li><span><strong>Limits counted in the database.</strong> New accounts per hour, leagues per person and pending requests, with the network address kept only as a hash, for one hour.</span></li>
+          <li><span><strong>Tests without the cloud.</strong> D1 is swapped for an in-memory SQLite and the passkey library for a fake; everything runs in CI with the rest.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ RIGHTS ═══════════════ -->
   <section class="section" id="rights">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-label">04 — Rights and limits</p>
+        <p class="section-label">06 — Rights and limits</p>
         <h2 class="section-title">What the app refuses to do</h2>
       </div>
 
@@ -261,9 +384,8 @@
           <div class="callout-body">
             <p class="callout-title">Nothing is scraped from lyrics sites</p>
             <p class="callout-text">
-              All content comes from APIs that set out to serve it, and
-              <strong>every source is shown in the interface</strong>. The reader knows
-              where each piece of data came from.
+              All content comes from APIs meant to serve it, and <strong>every source shows
+              in the interface</strong>. Users know where each piece of data came from.
             </p>
           </div>
         </div>
@@ -273,9 +395,8 @@
           <div class="callout-body">
             <p class="callout-title">When the source says "excerpt only", it is an excerpt</p>
             <p class="callout-text">
-              Providers signal when they cannot release the full lyric. The app honours
-              the signal, shows only the permitted excerpt and <strong>sends the reader to
-              the source</strong> instead of working around the limit.
+              Providers flag when they cannot release the full lyrics. The app respects the
+              flag and <strong>does not redistribute protected content</strong>.
             </p>
           </div>
         </div>
@@ -285,9 +406,9 @@
           <div class="callout-body">
             <p class="callout-title">A preview is a preview</p>
             <p class="callout-text">
-              It is the 30 seconds the public licence allows. The full track is always a
-              link to the official platform — the app <strong>neither hosts nor serves
-              protected audio</strong>.
+              The 30 seconds the public licence allows. The full track is always a link to the
+              official platform — the app <strong>neither hosts nor serves protected
+              audio</strong>.
             </p>
           </div>
         </div>
@@ -295,13 +416,10 @@
         <div class="callout">
           <span class="callout-mark">4</span>
           <div class="callout-body">
-            <p class="callout-title">The API key never reaches the browser</p>
+            <p class="callout-title">Measure without watching</p>
             <p class="callout-text">
-              AI features go through a server-side proxy, restricted to its own origin and
-              rate-limited per IP. There is an escape hatch for fully static hosting that
-              would expose the key in the client — and it is
-              <strong>documented as insecure</strong>, precisely so nobody uses it
-              unknowingly.
+              Telemetry and on-device speed become <strong>totals and bands</strong>. No IP,
+              search term, song or visitor id reaches storage.
             </p>
           </div>
         </div>
@@ -309,60 +427,47 @@
     </div>
   </section>
 
-  <!-- SOURCES -->
+  <!-- ═══════════════ SOURCES ═══════════════ -->
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-label">05 — Data sources</p>
+        <p class="section-label">07 — Data sources</p>
         <h2 class="section-title">Where each piece of information comes from</h2>
       </div>
 
       <div class="data-table-wrap reveal">
         <table class="data-table">
-          <caption class="visually-hidden">Data sources used by the application</caption>
+          <caption class="visually-hidden">Data sources used by the app</caption>
           <thead>
             <tr><th scope="col">Source</th><th scope="col">What it provides</th></tr>
           </thead>
           <tbody>
-            <tr><td class="strong">Apple iTunes Search</td><td>Artists, discographies, tracklists, cover art and 30-second previews</td></tr>
-            <tr><td class="strong">LRCLIB · lyrics.ovh</td><td>Lyrics, including the synchronised versions that drive the karaoke</td></tr>
-            <tr><td class="strong">MusicBrainz · Cover Art Archive</td><td>Country of origin, year formed and high-resolution cover art</td></tr>
+            <tr><td class="strong">Apple iTunes Search · charts feed</td><td>Artists, discographies, tracklists, covers, 30-second previews and the "Top Brazil now" chart</td></tr>
+            <tr><td class="strong">LRCLIB · lyrics.ovh</td><td>Lyrics, with the source credited right below them</td></tr>
+            <tr><td class="strong">Wikidata</td><td>The artist's identity from the store id and the links to the other sources</td></tr>
             <tr><td class="strong">Wikipedia</td><td>Artist photos and biographies</td></tr>
-            <tr><td class="strong">Google Gemini <em>(optional)</em></td><td>Interpretation, trivia, translation and playlists</td></tr>
+            <tr><td class="strong">MusicBrainz · Cover Art Archive</td><td>Origin, career start, official releases with type and year, credits, other versions and the cover when the store's fails</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
-  <!-- ENGINEERING -->
+  <!-- ═══════════════ ENGINEERING ═══════════════ -->
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="section-label">06 — Code discipline</p>
-        <h2 class="section-title">What the overhaul changed</h2>
+        <p class="section-label">08 — Code discipline</p>
+        <h2 class="section-title">What keeps the changes safe</h2>
       </div>
 
       <div class="prose">
         <ul>
-          <li>
-            <strong>TypeScript became genuinely strict.</strong> Before
-            <code>strict: true</code> and the React types being installed, checking was
-            decorative: types were inferred from JavaScript and almost nothing was verified.
-          </li>
-          <li>
-            <strong>Design tokens centralised.</strong> No component carries a literal
-            colour — theme and palette live in one place, as on the site you are reading.
-          </li>
-          <li>
-            <strong>Tests where failure is silent.</strong> The suite covers exactly what
-            breaks quietly: path normalisation, SEO tag generation, cache policy and AI
-            response cleanup.
-          </li>
-          <li>
-            <strong>One command before shipping.</strong> <code>npm run check</code> runs
-            type checking and tests; the build refuses to complete if typing breaks.
-          </li>
+          <li><span><strong>Truly strict TypeScript</strong>, with the build refusing to ship if typing breaks.</span></li>
+          <li><span><strong>Tests where errors are silent:</strong> 153 test files, from paths and SEO tags to caching policy, stanza splitting and league rules.</span></li>
+          <li><span><strong>Reference sets</strong> recorded to run offline, and re-recorded every quarter to see what changed in the sources.</span></li>
+          <li><span><strong>A size cap in CI</strong> and Lighthouse by hand, with the measurement traps written down in the script itself.</span></li>
+          <li><span><strong>The "How it works" page is tied to the code:</strong> tests check that every function and source it mentions actually exists.</span></li>
         </ul>
       </div>
 
@@ -375,24 +480,24 @@
           </ul>
         </div>
         <div class="skill-group">
-          <h3>Architecture</h3>
+          <h3>Data</h3>
           <ul class="skill-list">
-            <li>Custom router</li><li>SWR + LRU cache</li>
-            <li>Domain layering</li><li>Graceful degradation</li>
+            <li class="is-core">7-source integration</li><li>Reference sets</li>
+            <li>Anonymous telemetry</li><li>Field Web Vitals</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3>Platform</h3>
           <ul class="skill-list">
-            <li class="is-core">Vite</li><li>Vercel</li>
-            <li>Serverless functions</li><li>Crawler pre-rendering</li>
+            <li class="is-core">Vercel</li><li>Serverless functions</li>
+            <li>Cloudflare Workers + D1</li><li>Passkeys (WebAuthn)</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3>Quality</h3>
           <ul class="skill-list">
             <li>Vitest</li><li>Testing Library</li>
-            <li>Typecheck in build</li><li>Structured data</li>
+            <li>Size budget in CI</li><li>Lighthouse</li>
           </ul>
         </div>
       </div>
@@ -401,7 +506,8 @@
         <div class="repo-bar-text">
           <p class="repo-bar-title">The app is live</p>
           <p class="repo-bar-sub">
-            Search a lyric fragment you remember and follow the path to the artist.
+            Search for a line of lyrics you remember and follow the path to the artist.
+            The code is private.
           </p>
         </div>
         <a href="https://i-got-it-eosin.vercel.app" class="btn btn--accent" target="_blank" rel="noopener">
@@ -427,11 +533,12 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "I Got It — Case study",
-  "description": "Live music discovery platform: React 19, strict TypeScript, a hand-written router, two-layer SWR caching and SEO solved inside a SPA.",
+  "description": "Live music discovery platform: seven data sources matched by id, reference sets that measure accuracy and coverage, anonymous telemetry, a passkey music league and SEO solved inside a SPA.",
   "author": { "@type": "Person", "name": "Victor Ramos Alves de Matos" },
   "inLanguage": "en",
+  "dateModified": "2026-12-17",
   "mainEntityOfPage": "https://oceanthief.github.io/victor-ramos-site/en/projetos/i-got-it.html",
-  "about": ["React", "TypeScript", "Software Engineering", "SEO", "Front-end Architecture"]
+  "about": ["React", "TypeScript", "Data integration", "Data quality", "SEO", "Passkeys"]
 }
 </script>
 <script src="../../js/site.js"></script>

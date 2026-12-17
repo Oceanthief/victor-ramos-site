@@ -4,11 +4,11 @@
   <meta charset="UTF-8"/>
   <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Como um contador pode usar Python para eliminar horas de digitação manual — bibliotecas, caminho de aprendizado e um exemplo prático de conciliação de extratos."/>
+  <meta name="description" content="Do primeiro script de conciliação aos agentes que fazem a importação bancária de um escritório contábil: leitura de extrato por posição e OCR, saldo corrido, regras por conceito, nenhuma conta adivinhada, aprendizado com o razão e uma trava de sigilo no commit."/>
   <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/automatizando-contabilidade-com-python.html"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:title" content="Automatizando o trabalho contábil com Python: por onde começar"/>
-  <meta property="og:description" content="Como um contador pode usar Python para eliminar horas de digitação manual — bibliotecas, caminho de aprendizado e um exemplo prático."/>
+  <meta property="og:title" content="Automatizando o trabalho contábil com Python: do primeiro script aos agentes"/>
+  <meta property="og:description" content="Como a importação bancária de um mês caiu de cerca de 2 dias para 30 minutos: a arquitetura dos agentes, por dentro."/>
   <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/posts/automatizando-contabilidade-com-python.html"/>
   <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -17,9 +17,10 @@
   <meta property="og:locale" content="pt_BR"/>
   <meta property="article:author" content="Victor Ramos Alves de Matos"/>
   <meta property="article:published_time" content="2026-06-28"/>
+  <meta property="article:modified_time" content="2026-12-17"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="author" content="Victor Ramos Alves de Matos"/>
-  <title>Automatizando o trabalho contábil com Python — Victor Ramos</title>
+  <title>Automatizando o trabalho contábil com Python: do primeiro script aos agentes — Victor Ramos</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -33,14 +34,17 @@
     <article class="post-article prose">
 
       <header class="post-header">
-        <h1>Automatizando o trabalho contábil com Python: por onde começar</h1>
+        <h1>Automatizando o trabalho contábil com Python: do primeiro script aos agentes</h1>
         <div class="post-meta">
-          <time datetime="2026-06-28">28 de junho de 2026</time> · Victor Ramos
+          <time datetime="2026-06-28">28 de junho de 2026</time> · atualizado em
+          <time datetime="2026-12-17">17 de dezembro de 2026</time> · Victor Ramos
         </div>
         <div class="post-tags">
           <span class="chip">python</span>
           <span class="chip">contabilidade</span>
           <span class="chip">automação</span>
+          <span class="chip">agentes</span>
+          <span class="chip">OCR</span>
         </div>
       </header>
 
@@ -53,8 +57,10 @@
       </p>
 
       <p>
-        Neste post conto como comecei a usar Python no meu dia a dia contábil, sem
-        formação em TI, e o que eu recomendaria para quem quer seguir o mesmo caminho.
+        A primeira versão deste texto, de junho, contava como comecei a usar Python no dia
+        a dia contábil, sem formação em TI. Seis meses depois, aquele primeiro script virou
+        um agente por empresa no escritório onde trabalho. A segunda parte, mais técnica,
+        conta como ele funciona por dentro.
       </p>
 
       <h2>Por que Python (e não só Excel)?</h2>
@@ -68,12 +74,12 @@
         Para o trabalho contábil, três bibliotecas resolvem a maioria dos problemas:
       </p>
       <ul>
-        <li><strong>pandas</strong> — ler, filtrar, cruzar e agregar dados tabulares (extratos, balancetes, relatórios de sistema);</li>
-        <li><strong>openpyxl</strong> — ler e gerar arquivos Excel formatados, sem abrir o Excel;</li>
-        <li><strong>pathlib / os</strong> — organizar arquivos em lote (renomear, mover, separar por competência ou por empresa).</li>
+        <li><span><strong>pandas</strong> — ler, filtrar, cruzar e agregar dados tabulares (extratos, balancetes, relatórios de sistema);</span></li>
+        <li><span><strong>openpyxl</strong> — ler e gerar arquivos Excel formatados, sem abrir o Excel;</span></li>
+        <li><span><strong>pathlib / os</strong> — organizar arquivos em lote (renomear, mover, separar por competência ou por empresa).</span></li>
       </ul>
 
-      <h2>Um exemplo real: conciliação de extratos</h2>
+      <h2>O primeiro exemplo: conciliação de extratos</h2>
       <p>
         Um dos primeiros processos que automatizei foi a preparação de extratos bancários
         para conciliação. O fluxo manual era: baixar o extrato em CSV, abrir no Excel,
@@ -109,19 +115,174 @@ extrato.to_excel("importacao_junho.xlsx", index=False)</code></pre>
         ganho vai para o que realmente exige um contador: analisar as exceções, revisar
         o que o script marcou como "A CLASSIFICAR" e fechar a conciliação.
       </p>
+      <p>
+        Hoje eu mudaria duas coisas nesse script: dinheiro não vai em <code>float</code>
+        (vai em <code>Decimal</code>, que não arredonda centavos pelo caminho), e uma regra
+        não aponta direto para uma conta. As duas mudanças aparecem abaixo.
+      </p>
+
+      <h2>Seis meses depois: de scripts a agentes</h2>
+      <p>
+        No escritório onde trabalho, cada empresa da carteira passou a ter um agente que faz
+        a importação bancária do mês inteira: lê o extrato, confere, concilia, classifica e
+        entrega o arquivo de importação do ERP. Eu aciono por comando, numa janela do Claude
+        Code, e quem importa no sistema contábil continua sendo eu.
+      </p>
+      <blockquote>
+        Na primeira empresa em produção, a importação bancária de novembro de 2026 levou
+        cerca de 30 minutos. À mão, eram cerca de 2 dias.
+      </blockquote>
+      <p>
+        É uma medição só, de uma empresa. Outras duas estão em validação; para cada empresa
+        nova, meço o primeiro e o terceiro mês com o agente.
+      </p>
+
+      <h3>O caminho de um extrato</h3>
+      <pre><code>extrato (PDF com texto, PDF em imagem ou Excel)
+  → leitor do banco     palavras por posição (pdfplumber) ou OCR (Tesseract)
+  → conferência         saldo corrido, linha a linha
+  → conciliação         extrato × relatórios do cliente
+  → classificação       só regras aprovadas, escritas por conceito
+  → decisão             PRONTO PARA IMPORTAR  ou  BLOQUEADO (lista de pendências)
+  → TXT do ERP          validado antes de sair
+  → aprendizado         TXT entregue × razão ajustado → propostas de regra</code></pre>
+      <p>
+        As peças comuns ficam numa biblioteca única, com cerca de 10 mil linhas de Python:
+        um leitor por banco e formato, o motor que processa o mês, o gerador e validador do
+        TXT e o módulo de aprendizado. Cada agente guarda só o que é dele: as contas
+        bancárias, a base de fornecedores e clientes e as pastas dos meses.
+      </p>
+
+      <h3>1. Ler o extrato sem confiar nele</h3>
+      <p>
+        Um PDF de extrato não tem linhas, tem palavras soltas numa página. O leitor pega cada
+        palavra com a sua coordenada (com <code>pdfplumber</code>) e monta data, histórico e
+        valor pela coluna em que a palavra cai. Quando o banco manda o PDF como imagem, entra
+        o OCR (Tesseract); quando manda Excel, um leitor próprio.
+      </p>
+      <p>
+        Nenhuma leitura é aceita sem passar pelo saldo corrido: o saldo anterior mais o
+        lançamento tem de dar o saldo que o próprio extrato imprime na linha. Se não dá, quem
+        errou foi o leitor, e o agente para ali, em vez de seguir com um extrato mal lido.
+      </p>
+      <pre><code>from decimal import Decimal
+
+def conferir_saldo(linhas, saldo_inicial: Decimal) -> Decimal:
+    saldo = saldo_inicial
+    for n, linha in enumerate(linhas, start=1):
+        saldo += linha.valor
+        if linha.saldo is not None and saldo != linha.saldo:
+            raise ValueError(
+                f"linha {n}: saldo calculado {saldo} ≠ saldo do extrato {linha.saldo}"
+            )
+    return saldo</code></pre>
+
+      <h3>2. Regras por conceito, não por conta</h3>
+      <p>
+        Nem todas as empresas usam o mesmo plano de contas. Por isso a regra não fala em
+        número de conta: ela fala em <strong>conceito</strong>, e cada plano traduz o conceito
+        para a sua conta. Quando uma regra é aprovada, todos os agentes passam a usá-la ao
+        mesmo tempo, cada um com a conta do seu plano.
+      </p>
+      <pre><code># regra geral (texto do extrato → conceito)
+"TARIFA", "CESTA"  →  despesas_bancarias
+nível: geral        # empresa &gt; grupo &gt; geral: a mais específica vence
+status: aprovada    # proposta | aprovada | recusada | substituída
+
+# cada plano de contas traduz o conceito (contas fictícias)
+plano A:  despesas_bancarias = 5.1.3.04
+plano B:  despesas_bancarias = 4.2.1.10</code></pre>
+      <p>
+        Uma regra que muda não é apagada: recebe "valeu até" e vai para o arquivo. Se for
+        preciso refazer um mês antigo, vale a regra daquela época.
+      </p>
+
+      <h3>3. Nenhuma conta adivinhada</h3>
+      <p>
+        O agente só tem duas respostas. <strong>Pronto para importar</strong>: o TXT passou
+        na validação, a conciliação fechou e a lista do que conferir à mão está junto.
+        <strong>Bloqueado</strong>: a lista das pendências, uma por linha, com o motivo. Um
+        lançamento sem regra aprovada nunca recebe uma conta "parecida"; ele vira pendência e
+        segura o arquivo. É mais lento no primeiro mês de cada empresa e muito mais rápido
+        depois, porque cada resposta minha vira regra.
+      </p>
+
+      <h3>4. Aprender com o que foi corrigido</h3>
+      <p>
+        Depois que importo e ajusto no ERP, exporto o razão da empresa, e o agente compara o
+        que entregou com o que ficou:
+      </p>
+      <ul>
+        <li><span>a conta mudou em <strong>todas</strong> as linhas que uma regra gerou → proposta de regra nova;</span></li>
+        <li><span>mudou em <strong>parte</strong> delas → conflito, que eu resolvo;</span></li>
+        <li><span>uma linha do razão que não veio do TXT → lançada à mão, listada;</span></li>
+        <li><span>o saldo final do razão contra o do extrato → listado.</span></li>
+      </ul>
+      <p>
+        Nada disso altera a base sozinho. As propostas vão para uma pauta curta que reviso a
+        cada quinze dias com a contadora sênior da carteira, e só o que ela aprova passa a
+        valer.
+      </p>
+
+      <h3>5. Testes que refazem meses já fechados</h3>
+      <p>
+        Quando juntei duas automações que tinham nascido separadas numa biblioteca única, o
+        critério de pronto foi simples: refazer meses que já tinham passado pelo código
+        antigo e exigir <strong>o mesmo TXT</strong>. Na primeira empresa, agosto a novembro
+        refeitos pela biblioteca deram os mesmos arquivos de antes, e o de novembro saiu
+        idêntico ao que tinha sido importado no ERP. É o teste mais barato que existe para
+        uma refatoração, e o que mais me deu segurança.
+      </p>
+
+      <h3>6. Sigilo que trava o commit</h3>
+      <p>
+        O código e as notas ficam num repositório privado; extratos, planilhas e TXT ficam
+        fora dele pelo <code>.gitignore</code>. Só que o <code>.gitignore</code> não impede que
+        um CNPJ entre num exemplo, numa especificação ou num comentário. Por isso o commit
+        passa por um gancho que procura CNPJ, CPF e número de conta bancária e recusa o
+        commit se achar. Para não disparar com qualquer número de 14 dígitos, o CNPJ só conta
+        quando os dígitos verificadores batem:
+      </p>
+      <pre><code>def cnpj_valido(d: str) -&gt; bool:
+    if len(d) != 14 or d == d[0] * 14:
+        return False
+    def dv(base: str, pesos: list[int]) -&gt; str:
+        r = sum(int(x) * p for x, p in zip(base, pesos)) % 11
+        return "0" if r &lt; 2 else str(11 - r)
+    p1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
+    return d[12] == dv(d[:12], p1) and d[13] == dv(d[:13], [6] + p1)</code></pre>
+
+      <h3>7. Onde a IA entra, e onde não entra</h3>
+      <p>
+        O Claude Code é a porta de entrada: "processa a empresa X em 12-2026", "o que falta
+        este mês", "prepara a revisão". Ele lê as notas, roda os scripts e escreve a pauta em
+        linguagem simples. <strong>Os números não saem dele:</strong> saem do código Python
+        testado, e a conta de cada lançamento sai de uma regra aprovada por uma pessoa. O
+        conteúdo das notas é tratado como informação, nunca como ordem.
+      </p>
+
+      <h3>O que eu faria diferente</h3>
+      <ul>
+        <li><span><strong>Juntar as peças antes.</strong> Duas automações nasceram separadas, com leitor, conferência de saldo e gerador de TXT parecidos, e tive de juntá-las depois.</span></li>
+        <li><span><strong>Usar <code>Decimal</code> desde o primeiro script.</strong> Corrigir isso depois custa mais que começar certo.</span></li>
+        <li><span><strong>Medir o tempo antes de automatizar.</strong> Só tenho a medição de uma empresa; nas próximas, o "antes" vai estar anotado.</span></li>
+      </ul>
 
       <h2>Por onde começar</h2>
       <ul>
-        <li>Escolha <strong>um</strong> processo repetitivo e pequeno — não tente automatizar o fechamento inteiro de uma vez;</li>
-        <li>Aprenda o básico de pandas com dados que você conhece (seu próprio extrato é um ótimo dataset);</li>
-        <li>O livro <em>Automate the Boring Stuff with Python</em>, do Al Sweigart, é o melhor ponto de partida — está na minha <a href="../estante.html">Estante</a>;</li>
-        <li>Versione seus scripts no Git desde o início, mesmo trabalhando sozinho.</li>
+        <li><span>Escolha <strong>um</strong> processo repetitivo e pequeno — não tente automatizar o fechamento inteiro de uma vez;</span></li>
+        <li><span>Aprenda o básico de pandas com dados que você conhece (seu próprio extrato é um ótimo dataset);</span></li>
+        <li><span>Faça o script conferir a si mesmo: saldo que bate, total que fecha. Um script que erra em silêncio é pior que nenhum;</span></li>
+        <li><span>O livro <em>Automate the Boring Stuff with Python</em>, do Al Sweigart, é o melhor ponto de partida — está na minha <a href="../estante.html">Estante</a>;</span></li>
+        <li><span>Versione seus scripts no Git desde o início, mesmo trabalhando sozinho, e nunca com dado de cliente dentro.</span></li>
       </ul>
 
       <p>
-        Nos próximos posts pretendo detalhar outros processos que automatizei e como
-        levei esses dados para dashboards em Power BI. Dúvidas ou sugestões?
-        Me encontre no <a href="https://www.linkedin.com/in/victor-ramos-alves-de-matos/" target="_blank" rel="noopener">LinkedIn</a>.
+        Uma versão aberta das primeiras automações, rodando com um mês fictício no mesmo
+        formato dos arquivos reais, está no
+        <a href="https://github.com/Oceanthief/automacoes-contabeis" target="_blank" rel="noopener">GitHub</a>.
+        Os agentes do escritório são privados, porque rodam com dados de clientes. Dúvidas ou
+        sugestões? Me encontre no <a href="https://www.linkedin.com/in/victor-ramos-alves-de-matos/" target="_blank" rel="noopener">LinkedIn</a>.
       </p>
 
       <hr/>
@@ -134,5 +295,3 @@ extrato.to_excel("importacao_junho.xlsx", index=False)</code></pre>
 <script src="../js/site.js"></script>
 </body>
 </html>
-
-
