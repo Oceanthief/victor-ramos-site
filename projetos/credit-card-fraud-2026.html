@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="UTF-8"/>
+<script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Fraude em cartão de crédito — Estudo de caso · Victor Ramos</title>
+<meta name="description" content="Estudo de ponta a ponta sobre fraude em cartão numa base pública sintética: auditoria, estatística, modelo com validação no tempo, custo de revisar alertas, tendências e comparação com fontes publicadas."/>
+<meta name="author" content="Victor Ramos Alves de Matos"/>
+<meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
+<link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html"/>
+<link rel="alternate" hreflang="pt-BR" href="https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html"/>
+<link rel="alternate" hreflang="en" href="https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Victor Ramos"/>
+<meta property="og:title" content="Fraude em cartão de crédito — Estudo de caso"/>
+<meta property="og:description" content="100.000 transações, um teste guardado até o fim e uma conferência com fontes publicadas."/>
+<meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html"/>
+<meta property="og:locale" content="pt_BR"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../style.css"/>
+<style>
+  /* Os gráficos são imagens fixas de fundo claro, também no tema escuro. */
+  .shot--chart img { background: #ffffff; border-radius: var(--radius); }
+</style>
+</head>
+<body data-page="trabalho" data-lang="pt" data-root="../">
+
+<main id="conteudo">
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Trilha de navegação">
+      <a href="../index.html">Início</a>
+      <span aria-hidden="true">/</span>
+      <a href="../projetos.html">Trabalho</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Fraude em cartão de crédito</span>
+    </nav>
+
+    <header class="page-hero">
+      <p class="page-kicker">Estudo de caso</p>
+      <h1 class="page-title">Fraude em cartão de crédito</h1>
+      <p class="page-lede">
+        Um estudo de ponta a ponta numa base pública de 100.000 transações:
+        auditoria, estatística, um modelo validado no tempo, o custo de revisar
+        alertas e uma conferência com o que o Federal Reserve, a autoridade
+        bancária europeia e a Abecs publicam. A base é sintética, e o estudo
+        mostra até onde ela vale.
+      </p>
+      <div class="btn-row" style="margin-top:2rem;">
+        <a href="#resultados" class="btn btn--primary">Ver os resultados</a>
+      </div>
+    </header>
+
+    <div class="case-meta">
+      <div class="case-meta-item">
+        <p class="case-meta-key">Papel</p>
+        <p class="case-meta-val">Projeto individual, da auditoria ao relatório</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Dados</p>
+        <p class="case-meta-val">Kaggle, sintéticos, calendário de 2024</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Volume</p>
+        <p class="case-meta-val">100.000 transações e 2.055 fraudes</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Ferramentas</p>
+        <p class="case-meta-val">Python, pandas, scikit-learn, statsmodels</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">01 — O problema</p>
+        <h2 class="section-title">Uma agulha no palheiro, com erros de custos diferentes</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Um alerta falso custa o tempo de quem revisa e o incômodo de um cliente
+          legítimo. Uma fraude que passa custa o valor perdido. Com uma base
+          pública, o projeto faz as perguntas de uma equipe de risco:
+        </p>
+        <ul>
+          <li>quanto é fraude e onde ela está;</li>
+          <li>se os sinais conhecidos aparecem;</li>
+          <li>se um modelo ajuda a achar fraude;</li>
+          <li>se vale revisar os alertas;</li>
+          <li>se o quadro muda ao longo do ano;</li>
+          <li>se os números se parecem com o mundo real.</li>
+        </ul>
+        <p>
+          A base é o <em>Credit Card Fraud Detection Dataset 2026</em>, do Kaggle,
+          com licença CC0. O autor declara que todos os registros foram gerados e
+          "calibrados" com números de mercado. A última seção confere essa
+          afirmação.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">02 — O método</p>
+        <h2 class="section-title">Plano antes do resultado, teste guardado até o fim</h2>
+        <p class="section-sub">
+          Cada fase teve um plano enviado ao Git antes da análise e um checkpoint
+          com as decisões no fim.
+        </p>
+      </div>
+      <div class="pipeline reveal" role="img" aria-label="Fases do projeto: auditoria, protocolo, exploração, estatística, modelos, decisão, séries e contexto">
+        <div class="pipeline-stage">
+          <p class="pipeline-num">01</p>
+          <p class="pipeline-name">Auditoria</p>
+          <p class="pipeline-detail">Calendário, integridade<br/>Nada removido</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">02</p>
+          <p class="pipeline-name">Protocolo</p>
+          <p class="pipeline-detail">Meses 1 a 10<br/>Teste: 11 e 12</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">03</p>
+          <p class="pipeline-name">Estatística</p>
+          <p class="pipeline-detail">Bootstrap por cliente<br/>Holm</p>
+        </div>
+        <div class="pipeline-stage pipeline-stage--accent">
+          <p class="pipeline-num">04</p>
+          <p class="pipeline-name">Modelos</p>
+          <p class="pipeline-detail">Validação no tempo<br/>Calibração</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">05</p>
+          <p class="pipeline-name">Decisão</p>
+          <p class="pipeline-detail">Fila de revisão<br/>Custos hipotéticos</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">06</p>
+          <p class="pipeline-name">Séries</p>
+          <p class="pipeline-detail">Backtest<br/>Cenários</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">07</p>
+          <p class="pipeline-name">Contexto</p>
+          <p class="pipeline-detail">Fontes com ficha<br/>Matriz de comparação</p>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          A auditoria achou um detalhe que muda tudo o que depende de data: o
+          arquivo diz 2026, mas o calendário interno é o de 2024. O dia da semana
+          bate com 2024 em todas as linhas, e 300 transações de 29 de
+          fevereiro aparecem como 28. Os meses 11 e 12 (16.707 transações)
+          ficaram guardados e foram abertos uma vez, com o modelo e a regra de
+          revisão já congelados.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">03 — Onde está a fraude</p>
+        <h2 class="section-title">Rara, cara e concentrada</h2>
+      </div>
+      <div class="prose">
+        <p>
+          No ano, 2,06% das transações são fraude, com intervalo de 95%
+          de 1,96% a 2,14%. Cada uma custa em média US$
+          136,18. Comerciantes em países de alto risco têm
+          4,9% das transações e 27% da perda.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_01_where_pt.svg" width="1200" height="780" loading="lazy" alt="Taxa de fraude por canal e por país do comerciante, meses 1 a 10. Loja física e comerciantes nos EUA têm as menores taxas; comerciantes em países de alto risco chegam a 11,1%."/>
+        <figcaption>Taxa de fraude por canal e por país do comerciante, com intervalo de 95%.</figcaption>
+      </figure>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          Os seis sinais que o autor declara aparecem todos, e as taxas
+          declaradas caem dentro dos intervalos. Mas dois encolhem quando os
+          outros fatores entram na conta. O efeito do varejo online some: a razão
+          de chances ajustada é 1,11, com intervalo de
+          0,97 a 1,26. A taxa mais alta acompanhava
+          o canal online, não a categoria.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_02_declared_pt.svg" width="1200" height="690" loading="lazy" alt="Taxa de fraude em seis sinais declarados pelo autor, comparada com a taxa declarada. Em todos os seis, a taxa declarada cai dentro do intervalo de 95% da base."/>
+        <figcaption>Os seis sinais declarados: taxa na base, intervalo de 95% e taxa declarada pelo autor.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">04 — O modelo</p>
+        <h2 class="section-title">O mais simples ganhou, e se manteve no teste</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Quatro candidatos foram comparados em quatro meses de validação, cada
+          um treinado só com os meses anteriores. A regra, fixada antes, só
+          trocaria a regressão logística por um modelo mais complexo se ele
+          ganhasse com folga e em quase todos os meses. Nenhum ganhou. No teste,
+          a logística teve precisão média de 0,163, 7,7 vezes
+          a de um modelo sem informação, e probabilidades calibradas.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_03_model_pt.svg" width="1200" height="630" loading="lazy" alt="Precisão média da regressão logística em cada mês fora da amostra: média de 0,155 na validação e de 0,163 no teste, contra cerca de 2,1% de um modelo sem informação."/>
+        <figcaption>Precisão média por mês: validação nos meses 7 a 10, teste nos meses 11 e 12.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">05 — A decisão</p>
+        <h2 class="section-title">Revisar pouco, na ordem certa</h2>
+        <p class="section-sub">
+          Uma equipe hipotética revisa no máximo 2% das transações. O alerta só
+          sinaliza; ninguém bloqueia cartão.
+        </p>
+      </div>
+      <div class="prose">
+        <p>
+          Ordenar a fila pela perda esperada (chance de fraude vezes o valor)
+          acha menos fraudes, mas acha as caras. No teste, revisando
+          1,93% das transações, a fila cobriu 56,9%
+          da perda, com intervalo de 43,3% a
+          67,4%.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_04_queue_pt.svg" width="1200" height="705" loading="lazy" alt="Parte da perda coberta e parte das fraudes encontradas por tamanho da fila, para as duas ordens. A ordem por perda esperada cobre mais perda; a ordem por probabilidade acha mais fraudes. No teste, a política congelada cobriu 56,9% da perda."/>
+        <figcaption>Fila de revisão: linhas da validação, quadrado do teste com intervalo de 95%.</figcaption>
+      </figure>
+      <div class="data-table-wrap" style="margin-top:2.5rem;">
+        <table class="data-table">
+          <caption class="visually-hidden">Saldo hipotético por mês em três cenários de custo</caption>
+          <thead><tr><th>Cenário</th><th class="num">Revisar um alerta (US$)</th><th class="num">Atrito por alerta falso (US$)</th><th class="num">Perda evitada</th><th class="num">Saldo hipotético por mês (US$)</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Favorável</td><td class="num">2</td><td class="num">0</td><td class="num">90%</td><td class="num">13.659</td></tr>
+            <tr><td class="strong">Central</td><td class="num">5</td><td class="num">2</td><td class="num">60%</td><td class="num">8.199</td></tr>
+            <tr><td class="strong">Conservador</td><td class="num">15</td><td class="num">10</td><td class="num">30%</td><td class="num">2.016</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          <strong>Isto não é economia.</strong> Os custos e a parte da perda que a
+          revisão evitaria são suposições, sem grupo de controle. O saldo fica
+          positivo nas 27 combinações de custo testadas, e a fila
+          deixa 86% das fraudes para outros controles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">06 — O ano e o mundo</p>
+        <h2 class="section-title">Estável no tempo, fora de escala no nível</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Nenhum dos 5 diagnósticos achou tendência ou padrão ao
+          longo do ano, e a melhor previsão foi a média do passado. Os cenários
+          de perda também tiveram uma falha registrada: novembro saiu da faixa.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_06_year_pt.svg" width="1200" height="600" loading="lazy" alt="Taxa de fraude por semana nas 52 semanas completas, oscilando em torno da média e quase sempre dentro da faixa do acaso, sem tendência."/>
+        <figcaption>Taxa de fraude por semana, com a faixa que o acaso produziria.</figcaption>
+      </figure>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          Ao lado de 18 fontes publicadas, cada número com página e
+          trecho conferidos, a base fica 16 a 30
+          vezes acima das medidas diretas do Federal Reserve. O autor atribui a
+          taxa da base ao Nilson Report ("2,0% a
+          2,5%"), mas o trecho público do Nilson dá 0,066%.
+          Os padrões batem na direção (mais risco online e no exterior); o nível
+          e a mistura da carteira, não.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../imagens/credit-card-fraud-2026/story_07_scale_pt.svg" width="1200" height="1073" loading="lazy" alt="Taxa de fraude da base e de fontes publicadas em escala logarítmica. A base fica perto de 2,10% por número; as medidas diretas do Federal Reserve ficam 16 a 30 vezes abaixo."/>
+        <figcaption>A base ao lado das fontes publicadas, em escala logarítmica.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="resultados">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">07 — Resultados</p>
+        <h2 class="section-title">O que a base mostrou</h2>
+      </div>
+      <div class="findings reveal">
+        <div class="finding">
+          <p class="finding-value">2,06%</p>
+          <p class="finding-text"><strong>das transações são fraude</strong>, com intervalo de 1,96% a 2,14% e perda média de US$ 136,18.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">6 de 6</p>
+          <p class="finding-text"><strong>sinais declarados confirmados</strong>, mas o efeito do varejo online some no modelo ajustado.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">0,163</p>
+          <p class="finding-text"><strong>de precisão média no teste</strong>, 7,7 vezes um modelo sem informação.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">56,9%</p>
+          <p class="finding-text"><strong>da perda coberta</strong> revisando 1,93% das transações, numa simulação com custos supostos.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">1,06</p>
+          <p class="finding-text"><strong>de razão da tendência no ano</strong>, intervalo de 0,89 a 1,26: nada muda.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">16 a 30 vezes</p>
+          <p class="finding-text"><strong>acima do mundo publicado</strong> nas comparações diretas com o Federal Reserve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">08 — Limites</p>
+        <h2 class="section-title">O que esta base não diz</h2>
+      </div>
+      <div class="prose">
+        <p>
+          A base ensina o método, não o mercado. Ela não diz quanto custa a
+          fraude, quanto um modelo economiza nem como o risco evolui numa
+          carteira real. O nível de fraude está muito acima do publicado, a
+          mistura da carteira é outra e a calibração declarada não confere com a
+          fonte citada. Com um ano só, não há sazonalidade anual. Os custos de
+          revisão são hipotéticos, e os detalhes de onde a revisão não chega
+          ficam só no repositório técnico, fora desta página.
+        </p>
+        <p>
+          <strong>O que eu levaria para dados reais:</strong> o teste guardado
+          até o fim, os planos registrados antes dos resultados e a fila
+          ordenada por perda esperada, medida num piloto com grupo de controle
+          antes de falar em economia.
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-top:3rem;">
+        <a href="../projetos.html" class="btn btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Todos os projetos
+        </a>
+        <a href="../index.html#contato" class="btn">Entrar em contato</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Fraude em cartão de crédito — Estudo de caso",
+  "description": "Estudo de ponta a ponta sobre fraude em cartão numa base pública sintética: auditoria, estatística, modelo, custo de revisar alertas, tendências e fontes publicadas.",
+  "author": { "@type": "Person", "name": "Victor Ramos Alves de Matos" },
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": "https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html",
+  "about": ["Ciência de dados", "Estatística", "Machine learning", "Risco de fraude", "Python"]
+}
+</script>
+<script src="../js/site.js"></script>
+</body>
+</html>

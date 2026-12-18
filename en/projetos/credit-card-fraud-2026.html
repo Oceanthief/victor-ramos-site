@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8"/>
+<script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Credit card fraud — Case study · Victor Ramos</title>
+<meta name="description" content="An end-to-end study of card fraud on a public synthetic dataset: audit, statistics, a model validated over time, the cost of reviewing alerts, trends and a comparison with published sources."/>
+<meta name="author" content="Victor Ramos Alves de Matos"/>
+<meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
+<link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html"/>
+<link rel="alternate" hreflang="pt-BR" href="https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html"/>
+<link rel="alternate" hreflang="en" href="https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Victor Ramos"/>
+<meta property="og:title" content="Credit card fraud — Case study"/>
+<meta property="og:description" content="100,000 transactions, a test held back until the end and a check against published sources."/>
+<meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html"/>
+<meta property="og:locale" content="en_US"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../../style.css"/>
+<style>
+  /* The charts are fixed images on a light background, in the dark theme too. */
+  .shot--chart img { background: #ffffff; border-radius: var(--radius); }
+</style>
+</head>
+<body data-page="trabalho" data-lang="en" data-root="../">
+
+<main id="content">
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#work">Work</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Credit card fraud</span>
+    </nav>
+
+    <header class="page-hero">
+      <p class="page-kicker">Case study</p>
+      <h1 class="page-title">Credit card fraud</h1>
+      <p class="page-lede">
+        An end-to-end study on a public dataset of 100,000 transactions:
+        audit, statistics, a model validated over time, the cost of reviewing
+        alerts, and a check against what the Federal Reserve, the European
+        Banking Authority and Abecs publish. The data is synthetic, and the
+        study shows how far it can be trusted.
+      </p>
+      <div class="btn-row" style="margin-top:2rem;">
+        <a href="#results" class="btn btn--primary">See the results</a>
+      </div>
+    </header>
+
+    <div class="case-meta">
+      <div class="case-meta-item">
+        <p class="case-meta-key">Role</p>
+        <p class="case-meta-val">Solo project, from audit to report</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Data</p>
+        <p class="case-meta-val">Kaggle, synthetic, 2024 calendar</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Volume</p>
+        <p class="case-meta-val">100,000 transactions and 2,055 frauds</p>
+      </div>
+      <div class="case-meta-item">
+        <p class="case-meta-key">Tools</p>
+        <p class="case-meta-val">Python, pandas, scikit-learn, statsmodels</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">01 — The problem</p>
+        <h2 class="section-title">A needle in a haystack, where mistakes cost different things</h2>
+      </div>
+      <div class="prose">
+        <p>
+          A false alert costs reviewer time and annoys a legitimate customer. A
+          missed fraud costs the money lost. Using a public dataset, the project
+          asks what a risk team would ask:
+        </p>
+        <ul>
+          <li>how much fraud there is, and where;</li>
+          <li>whether known signals show up;</li>
+          <li>whether a model helps find fraud;</li>
+          <li>whether reviewing alerts pays off;</li>
+          <li>whether the picture changes over the year;</li>
+          <li>whether the numbers resemble the real world.</li>
+        </ul>
+        <p>
+          The data is the <em>Credit Card Fraud Detection Dataset 2026</em>, from
+          Kaggle, under a CC0 licence. The author states that every record was
+          generated and "calibrated" to market figures. The last section checks
+          that claim.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">02 — The method</p>
+        <h2 class="section-title">Plan before results, test held back until the end</h2>
+        <p class="section-sub">
+          Each phase had a plan committed to Git before the analysis, and a
+          checkpoint with its decisions at the end.
+        </p>
+      </div>
+      <div class="pipeline reveal" role="img" aria-label="Project phases: audit, protocol, exploration, statistics, models, decision, time series and context">
+        <div class="pipeline-stage">
+          <p class="pipeline-num">01</p>
+          <p class="pipeline-name">Audit</p>
+          <p class="pipeline-detail">Calendar, integrity<br/>Nothing removed</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">02</p>
+          <p class="pipeline-name">Protocol</p>
+          <p class="pipeline-detail">Months 1 to 10<br/>Test: 11 and 12</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">03</p>
+          <p class="pipeline-name">Statistics</p>
+          <p class="pipeline-detail">Customer bootstrap<br/>Holm</p>
+        </div>
+        <div class="pipeline-stage pipeline-stage--accent">
+          <p class="pipeline-num">04</p>
+          <p class="pipeline-name">Models</p>
+          <p class="pipeline-detail">Time-based validation<br/>Calibration</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">05</p>
+          <p class="pipeline-name">Decision</p>
+          <p class="pipeline-detail">Review queue<br/>Hypothetical costs</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">06</p>
+          <p class="pipeline-name">Time series</p>
+          <p class="pipeline-detail">Backtest<br/>Scenarios</p>
+        </div>
+        <div class="pipeline-stage">
+          <p class="pipeline-num">07</p>
+          <p class="pipeline-name">Context</p>
+          <p class="pipeline-detail">Sources on record<br/>Comparability matrix</p>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          The audit found a detail that changes everything that depends on
+          dates: the file says 2026, but the internal calendar is 2024. The
+          weekday matches 2024 on every row, and 300 transactions from
+          29 February show up as the 28th. Months 11 and 12 (16,707
+          transactions) were held back and opened once, with the model and the
+          review rule already frozen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">03 — Where the fraud is</p>
+        <h2 class="section-title">Rare, expensive and concentrated</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Over the year, 2.06% of transactions are fraud, with a 95%
+          interval of 1.96% to 2.14%. Each one costs US$
+          136.18 on average. Merchants in high-risk countries
+          have 4.9% of transactions and 27% of the
+          loss.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_01_where_en.svg" width="1200" height="780" loading="lazy" alt="Fraud rate by channel and merchant country, months 1 to 10. In-store purchases and US merchants have the lowest rates; merchants in high-risk countries reach 11.1%."/>
+        <figcaption>Fraud rate by channel and merchant country, with a 95% interval.</figcaption>
+      </figure>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          All six signals the author declares show up, and the declared rates
+          fall inside the intervals. But two of them shrink once the other
+          factors are taken into account. The online retail effect disappears:
+          the adjusted odds ratio is 1.11, with an interval of
+          0.97 to 1.26. The higher rate went with the
+          online channel, not with the category.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_02_declared_en.svg" width="1200" height="690" loading="lazy" alt="Fraud rate in six signals declared by the author, next to the declared rate. In all six, the declared rate falls inside the 95% interval of the data."/>
+        <figcaption>The six declared signals: rate in the data, 95% interval and the author's declared rate.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">04 — The model</p>
+        <h2 class="section-title">The simplest one won, and it held on the test</h2>
+      </div>
+      <div class="prose">
+        <p>
+          Four candidates were compared over four validation months, each
+          trained only on earlier months. The rule, fixed in advance, would only
+          replace the logistic regression with a more complex model if it won
+          clearly and in almost every month. None did. On the test, the logistic
+          regression reached an average precision of 0.163,
+          7.7 times a no-information model, with calibrated
+          probabilities.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_03_model_en.svg" width="1200" height="630" loading="lazy" alt="Average precision of the logistic regression in each out-of-sample month: a mean of 0.155 on validation and 0.163 on the test, against about 2.1% for a no-information model."/>
+        <figcaption>Average precision by month: validation in months 7 to 10, test in months 11 and 12.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">05 — The decision</p>
+        <h2 class="section-title">Review little, in the right order</h2>
+        <p class="section-sub">
+          A hypothetical team reviews at most 2% of transactions. An alert only
+          flags; nobody blocks a card.
+        </p>
+      </div>
+      <div class="prose">
+        <p>
+          Ordering the queue by expected loss (the chance of fraud times the
+          amount) finds fewer frauds, but it finds the expensive ones. On the
+          test, reviewing 1.93% of transactions, the queue covered
+          56.9% of the loss, with an interval of
+          43.3% to 67.4%.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_04_queue_en.svg" width="1200" height="705" loading="lazy" alt="Share of loss covered and share of frauds found by queue size, for the two orders. Ordering by expected loss covers more loss; ordering by probability finds more frauds. On the test, the frozen policy covered 56.9% of the loss."/>
+        <figcaption>Review queue: lines from validation, square from the test with a 95% interval.</figcaption>
+      </figure>
+      <div class="data-table-wrap" style="margin-top:2.5rem;">
+        <table class="data-table">
+          <caption class="visually-hidden">Hypothetical balance per month in three cost scenarios</caption>
+          <thead><tr><th>Scenario</th><th class="num">Review an alert (US$)</th><th class="num">Friction per false alert (US$)</th><th class="num">Loss avoided</th><th class="num">Hypothetical balance per month (US$)</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">Favourable</td><td class="num">2</td><td class="num">0</td><td class="num">90%</td><td class="num">13,659</td></tr>
+            <tr><td class="strong">Central</td><td class="num">5</td><td class="num">2</td><td class="num">60%</td><td class="num">8,199</td></tr>
+            <tr><td class="strong">Conservative</td><td class="num">15</td><td class="num">10</td><td class="num">30%</td><td class="num">2,016</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          <strong>This is not a saving.</strong> The costs, and the share of the
+          loss a review would avoid, are assumptions, with no control group. The
+          balance stays positive in all 27 cost combinations
+          tested, and the queue leaves 86% of frauds to other
+          controls.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">06 — The year and the world</p>
+        <h2 class="section-title">Stable over time, off the scale in level</h2>
+      </div>
+      <div class="prose">
+        <p>
+          None of the 5 diagnostics found a trend or pattern over
+          the year, and the best forecast was the past average. The loss
+          scenarios also had a recorded failure: November fell outside the
+          band.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_06_year_en.svg" width="1200" height="600" loading="lazy" alt="Weekly fraud rate over the 52 complete weeks, moving around the average and almost always inside the chance band, with no trend."/>
+        <figcaption>Weekly fraud rate, with the band chance alone would produce.</figcaption>
+      </figure>
+      <div class="prose" style="margin-top:2rem;">
+        <p>
+          Next to 18 published sources, each figure checked against
+          its page and quote, the dataset sits 16 to
+          30 times above the Federal Reserve's direct measures.
+          The author credits the dataset's rate to the Nilson Report
+          ("2.0% to 2.5%"), but the public excerpt of
+          the Nilson Report gives 0.066%. The patterns agree in direction
+          (more risk online and abroad); the level and the portfolio mix do not.
+        </p>
+      </div>
+      <figure class="shot shot--chart reveal" style="margin-top:2rem;">
+        <img src="../../imagens/credit-card-fraud-2026/story_07_scale_en.svg" width="1200" height="1073" loading="lazy" alt="Fraud rate in the data and in published sources on a log scale. The data sits near 2.10% by number; the Federal Reserve's direct measures sit 16 to 30 times lower."/>
+        <figcaption>The data next to published sources, on a log scale.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">07 — Results</p>
+        <h2 class="section-title">What the data showed</h2>
+      </div>
+      <div class="findings reveal">
+        <div class="finding">
+          <p class="finding-value">2.06%</p>
+          <p class="finding-text"><strong>of transactions are fraud</strong>, with an interval of 1.96% to 2.14% and an average loss of US$ 136.18.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">6 of 6</p>
+          <p class="finding-text"><strong>declared signals confirmed</strong>, but the online retail effect disappears in the adjusted model.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">0.163</p>
+          <p class="finding-text"><strong>average precision on the test</strong>, 7.7 times a no-information model.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">56.9%</p>
+          <p class="finding-text"><strong>of the loss covered</strong> by reviewing 1.93% of transactions, in a simulation with assumed costs.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">1.06</p>
+          <p class="finding-text"><strong>trend ratio over the year</strong>, interval 0.89 to 1.26: nothing changes.</p>
+        </div>
+        <div class="finding">
+          <p class="finding-value">16 to 30 times</p>
+          <p class="finding-text"><strong>above the published world</strong> in direct comparisons with the Federal Reserve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-label">08 — Limits</p>
+        <h2 class="section-title">What this dataset does not say</h2>
+      </div>
+      <div class="prose">
+        <p>
+          The dataset teaches the method, not the market. It cannot say how much
+          fraud costs, how much a model saves or how risk evolves in a real
+          portfolio. The fraud level is far above the published one, the
+          portfolio mix is different and the declared calibration does not match
+          the cited source. With one year only, there is no annual season. The
+          review costs are hypothetical, and the details of where the review does
+          not reach stay in the technical repository only, off this page.
+        </p>
+        <p>
+          <strong>What I would take to real data:</strong> the test held back
+          until the end, plans committed before results, and a queue ordered by
+          expected loss, measured in a pilot with a control group before talking
+          about savings.
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-top:3rem;">
+        <a href="../index.html#work" class="btn btn--primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          All projects
+        </a>
+        <a href="../index.html#contact" class="btn">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Credit card fraud — Case study",
+  "description": "An end-to-end study of card fraud on a public synthetic dataset: audit, statistics, a model, the cost of reviewing alerts, trends and published sources.",
+  "author": { "@type": "Person", "name": "Victor Ramos Alves de Matos" },
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html",
+  "about": ["Data science", "Statistics", "Machine learning", "Fraud risk", "Python"]
+}
+</script>
+<script src="../../js/site.js"></script>
+</body>
+</html>

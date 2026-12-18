@@ -49,6 +49,14 @@
   </url>
 
   <url>
+    <loc>https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://oceanthief.github.io/victor-ramos-site/projetos/credit-card-fraud-2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html"/>
+  </url>
+
+  <url>
     <loc>https://oceanthief.github.io/victor-ramos-site/experiencia.html</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
@@ -109,6 +117,12 @@
   <url>
     <loc>https://oceanthief.github.io/victor-ramos-site/en/projetos/oceanthief-run.html</loc>
     <lastmod>2026-11-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://oceanthief.github.io/victor-ramos-site/en/projetos/credit-card-fraud-2026.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
 
