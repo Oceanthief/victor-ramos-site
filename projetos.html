@@ -5,7 +5,7 @@
 <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Trabalho — Projetos de dados de Victor Ramos</title>
-<meta name="description" content="Projetos de dados e produtos no ar: Chicago Marathon Analytics (931.958 registros, star schema), I Got It, The Oceanthief Run, os agentes de fechamento contábil que uso no escritório e o que está em construção."/>
+<meta name="description" content="Projetos de dados e produtos no ar: Chicago Marathon Analytics (931.958 registros, star schema), I Got It, The Oceanthief Run, os agentes de fechamento contábil que uso no escritório, um estudo de fraude em cartão de crédito e o que está em construção."/>
 <meta name="author" content="Victor Ramos Alves de Matos"/>
 <meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)"/>
@@ -412,6 +412,41 @@
           <div class="project-card-links">
             <a href="posts/programar-para-resolver-o-dia-a-dia.html" class="arrow-link">
               A nota técnica
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+
+
+        <article class="project-card">
+          <div class="project-card-top">
+            <p class="project-index" style="margin:0;">PROJETO 08</p>
+            <span class="status-tag status-tag--live">Concluído</span>
+          </div>
+          <h3>Fraude em cartão de crédito</h3>
+          <p>
+            Estudo de ponta a ponta numa base pública e sintética de 100.000 transações:
+            auditoria dos dados, testes estatísticos, um modelo validado no tempo, o custo
+            de revisar alertas e uma conferência com o que o Federal Reserve, a autoridade
+            bancária europeia e a Abecs publicam.
+          </p>
+          <p>
+            <strong>Um teste guardado até o fim.</strong> Cada fase teve o plano no Git antes
+            do resultado, e os dois últimos meses só foram abertos no fim, com a política já
+            congelada. Neles, a regressão logística teve precisão média de 0,163, 7,7 vezes a
+            de um modelo sem informação. A conferência com as fontes mostrou o limite da base:
+            ela fica 16 a 30 vezes acima das medidas diretas do Federal Reserve.
+          </p>
+          <div class="stack-row">
+            <span class="chip chip--accent">Python</span>
+            <span class="chip chip--accent">scikit-learn</span>
+            <span class="chip">pandas</span>
+            <span class="chip">statsmodels</span>
+            <span class="chip">pytest</span>
+          </div>
+          <div class="project-card-links">
+            <a href="projetos/credit-card-fraud-2026.html" class="arrow-link">
+              Ver estudo de caso
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>

@@ -25,8 +25,11 @@ dados.html                                  Dados abertos — os 4 datasets de c
 projetos/chicago-marathon-analytics.html    Estudo de caso — concluído (Projeto 01)
 projetos/i-got-it.html                      Estudo de caso — produto no ar (Projeto 02)
 projetos/oceanthief-run.html                Estudo de caso — site de corrida no ar (Projeto 03)
+projetos/credit-card-fraud-2026.html        Estudo de caso — fraude em cartão, concluído (Projeto 08)
 imagens/i-got-it/                           Capturas do app em produção
 imagens/oceanthief-run/                     Capturas do site de corrida (24 e 27/11/2026; números ao vivo)
+imagens/credit-card-fraud-2026/             Gráficos do estudo de fraude (SVG, PT e EN), gerados no
+                                            repositório do projeto, não aqui
 experiencia.html                            Linha do tempo profissional + formação
 about.html                                  Sobre — narrativa de evolução
 estante.html                                Aprendizado (livros) — fora da nav principal
@@ -43,6 +46,7 @@ en/                                         Versão em inglês
   projetos/chicago-marathon-analytics.html
   projetos/i-got-it.html
   projetos/oceanthief-run.html
+  projetos/credit-card-fraud-2026.html
 
 style.css                                   Sistema de design (tokens, componentes,
                                             dark mode, responsivo, impressão)
