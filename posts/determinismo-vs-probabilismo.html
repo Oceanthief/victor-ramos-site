@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8"/>
+  <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Uma discussão sobre regras, probabilidades, decisões de arquitetura e o custo de introduzir complexidade onde ela não é necessária, com um experimento sobre classificação de movimentações bancárias."/>
+  <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/determinismo-vs-probabilismo.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Determinismo vs. Probabilismo: por que nem todo problema precisa de inteligência artificial"/>
+  <meta property="og:description" content="Regras, probabilidades e o custo de introduzir complexidade onde ela não é necessária."/>
+  <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/posts/determinismo-vs-probabilismo.html"/>
+  <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Victor Ramos — Data &amp; Business Analytics"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="article:author" content="Victor Ramos Alves de Matos"/>
+  <meta property="article:published_time" content="2026-12-22"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="author" content="Victor Ramos Alves de Matos"/>
+  <title>Determinismo vs. Probabilismo: por que nem todo problema precisa de inteligência artificial — Victor Ramos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+</head>
+<body data-page="lab" data-lang="pt" data-root="../">
+
+<main id="conteudo">
+  <div class="wrap">
+    <article class="post-article prose">
+
+      <header class="post-header">
+        <h1>Determinismo vs. Probabilismo: por que nem todo problema precisa de inteligência artificial</h1>
+        <p class="post-sub">Uma discussão sobre regras, probabilidades, decisões de arquitetura e o custo de introduzir complexidade onde ela não é necessária.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-22">22 de dezembro de 2026</time> · 14 min de leitura · Victor Ramos
+        </div>
+        <div class="post-tags">
+          <span class="chip">Software Engineering</span>
+          <span class="chip">Artificial Intelligence</span>
+          <span class="chip">System Design</span>
+          <span class="chip">Decision Making</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Neste artigo">
+        <p class="toc-title">Neste artigo</p>
+        <ol>
+          <li><span><a href="#problema">O problema antes da tecnologia</a></span></li>
+          <li><span><a href="#determinismo">Determinismo</a></span></li>
+          <li><span><a href="#probabilismo">Probabilismo</a></span></li>
+          <li><span><a href="#overengineering">Quando a solução vira o problema</a></span></li>
+          <li><span><a href="#quando-ia">Quando a inteligência artificial faz sentido</a></span></li>
+          <li><span><a href="#hibrida">Arquitetura híbrida</a></span></li>
+          <li><span><a href="#framework">Seis perguntas antes de escolher</a></span></li>
+          <li><span><a href="#experimento">O experimento</a></span></li>
+          <li><span><a href="#fechamento">Em um parágrafo</a></span></li>
+          <li><span><a href="#referencias">Referências</a></span></li>
+        </ol>
+      </nav>
+
+      <h2 id="problema">O problema antes da tecnologia</h2>
+      <p>
+        Um extrato bancário tem milhares de linhas por mês, e cada uma precisa virar um lançamento
+        em alguma conta contábil. Estas oito linhas são inventadas, mas parecem com as que passam
+        pela mesa de quem trabalha em um escritório de contabilidade:
+      </p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Oito linhas de extrato usadas como exemplo ao longo do texto</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Descrição no extrato</th><th scope="col">Tipo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td><code>TARIFA MANUT CONTA</code></td><td>débito</td></tr>
+            <tr><td class="num">2</td><td><code>PIX RECEBIDO MARIA SOUZA</code></td><td>crédito</td></tr>
+            <tr><td class="num">3</td><td><code>DAS SIMPLES NACIONAL</code></td><td>débito</td></tr>
+            <tr><td class="num">4</td><td><code>DEB AUT CEMIG</code></td><td>débito</td></tr>
+            <tr><td class="num">5</td><td><code>RESG CDB</code></td><td>crédito</td></tr>
+            <tr><td class="num">6</td><td><code>PAGTO DIVERSOS 4471</code></td><td>débito</td></tr>
+            <tr><td class="num">7</td><td><code>PIX ENVIADO CARLOS PEREIRA</code></td><td>débito</td></tr>
+            <tr><td class="num">8</td><td><code>ZOOM VIDEO COMM</code></td><td>débito</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Cinco dessas linhas (1 a 5) qualquer contador classifica sem pensar. Duas (6 e 7) dependem
+        de saber o que aconteceu naquele mês: o <em>pagamento diverso</em> e o PIX para uma pessoa
+        podem ser fornecedor, salário ou aluguel, e o texto não diz qual. E uma (8) é um nome que
+        ninguém na empresa tinha visto antes.
+      </p>
+      <p>
+        Hoje, a pergunta que costuma vir primeiro é <em>qual IA eu uso para isso?</em> Existe uma
+        pergunta anterior, e ela decide quase tudo o que vem depois.
+      </p>
+
+      <div class="callout callout--accent">
+        <span class="callout-mark" aria-hidden="true">i</span>
+        <div class="callout-body">
+          <p class="callout-title">A tese</p>
+          <p class="callout-text">
+            A pergunta não é <strong>IA ou não IA</strong>. É <strong>que tipo de problema é este, e quanto custa errar?</strong>
+            Onde há regra e resposta correta, use regra. Onde há incerteza ou entrada sem estrutura,
+            use um modelo. Na maioria dos sistemas reais, o desenho certo mistura os dois, com um
+            humano onde o erro custa caro.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        Este texto não é contra inteligência artificial. Eu uso ferramentas de IA no trabalho, e o
+        experimento mais abaixo chama um modelo de linguagem de verdade. É um texto sobre a ordem das
+        perguntas: entender o problema antes de escolher a ferramenta.
+      </p>
+
+      <h2 id="determinismo">Determinismo</h2>
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">i</span>
+        <div class="callout-body">
+          <p class="callout-title">Sistema determinístico</p>
+          <p class="callout-text">
+            Dada a mesma entrada, produz <strong>sempre a mesma saída</strong>, e dá para apontar o
+            passo que levou até ela.
+          </p>
+        </div>
+      </div>
+      <p>
+        A calculadora é o exemplo mais simples: <code>2 + 2</code> dá 4 hoje, amanhã e em qualquer
+        computador. O mesmo vale para uma fórmula de planilha como <code>SOMASE</code>, para a
+        validação de um CNPJ (os dois últimos dígitos são o resultado de uma conta sobre os
+        anteriores) e para uma classificação contábil já estabelecida: a conta <em>Energia elétrica</em>
+        existe ou não existe no plano. Uma conciliação bate ou não bate. A contabilidade vive em
+        território determinístico, e isso é uma qualidade.
+      </p>
+      <p>Aplicado às linhas do extrato, o determinismo é uma lista de regras:</p>
+
+      <pre><code>import re
+
+REGRAS = [
+    ("R01", r"TARIFA|\bTAR\b",           "Despesas bancárias"),
+    ("R02", r"\bDAS\b|\bDARF\b|\bGPS\b", "Impostos e contribuições"),
+    ("R03", r"CEMIG|ENERGISA|CPFL",      "Energia elétrica"),
+]
+
+def classificar(descricao):
+    for regra_id, padrao, conta in REGRAS:
+        if re.search(padrao, descricao.upper()):
+            return conta, regra_id     # a resposta e o porquê
+    return None, None                  # não sei: vai para revisão</code></pre>
+
+      <p>
+        Essa é uma versão resumida das regras que usei no experimento. Três propriedades saem dela
+        quase de graça:
+      </p>
+      <ul>
+        <li><span><strong>Reprodutível.</strong> Rodar de novo, amanhã ou em outra máquina, dá o mesmo resultado.</span></li>
+        <li><span><strong>Auditável.</strong> Se alguém perguntar por que a linha 4 foi para <em>Energia elétrica</em>, a resposta é <code>R03</code>, não uma justificativa escrita depois.</span></li>
+        <li><span><strong>Testável.</strong> Cada linha de extrato conhecida vira um teste.</span></li>
+      </ul>
+      <p>
+        A linha mais importante do código é a última. Uma regra que não conhece o caso devolve
+        <em>não sei</em> em vez de chutar. É o que torna o sistema honesto, e é a mesma ideia dos agentes
+        que descrevo em <a href="automatizando-contabilidade-com-python.html">outro texto</a>: nenhuma
+        conta é adivinhada.
+      </p>
+      <p>
+        O determinismo também tem preço. Alguém precisa escrever e manter as regras. Em uma lista
+        pequena é fácil; em uma lista com centenas de regras que se atropelam, a ordem passa a
+        importar e uma regra nova quebra uma antiga. E nenhuma regra cobre o que ninguém previu.
+      </p>
+
+      <h2 id="probabilismo">Probabilismo</h2>
+      <p>
+        Algumas perguntas não têm resposta fechada. Não é que o código seja ruim: o mundo é incerto.
+        Qual será o faturamento do mês que vem? Esta transação é uma fraude? Vai chover amanhã? Em quanto
+        tempo eu termino uma maratona?
+      </p>
+      <p>
+        A última é um bom exemplo, porque existe uma fórmula conhecida para ela. A de Riegel estima o
+        tempo em uma distância nova a partir do tempo em outra:
+      </p>
+
+      <pre><code>def estimar_maratona(tempo_meia_em_min):
+    # Riegel: T2 = T1 * (D2 / D1) ** 1.06
+    return tempo_meia_em_min * (42.195 / 21.0975) ** 1.06
+
+estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
+
+      <p>
+        A função é determinística: o mesmo 100 devolve sempre 208,5. Mas a <em>pergunta</em> continua
+        incerta. O tempo real depende do calor, do ritmo nos primeiros quilômetros, do treino, do sono.
+        O número da fórmula é um ponto, e a resposta honesta é uma faixa. Previsão, no sentido de
+        Hyndman e Athanasopoulos, é uma distribuição de valores possíveis; o intervalo de previsão
+        diz o quanto confiar no ponto. E a largura do intervalo não sai da fórmula: sai de comparar
+        previsões antigas com o que de fato aconteceu.
+      </p>
+
+      <h3 id="nao-excludentes">Então IA e determinismo se excluem?</h3>
+      <p>Não, e esta é a distinção técnica que mais atrapalha a conversa:</p>
+      <ul>
+        <li><span><strong>Incerteza do mundo não é aleatoriedade do código.</strong> A função da maratona é determinística e a pergunta é incerta.</span></li>
+        <li><span><strong>Um modelo treinado é uma função.</strong> Uma regressão logística de fraude, depois de treinada, devolve a mesma probabilidade para a mesma entrada. Ela é probabilística no que diz (a saída é uma probabilidade) e determinística em como calcula.</span></li>
+        <li><span><strong>Modelos de linguagem sorteiam.</strong> Eles geram texto escolhendo entre as próximas palavras mais prováveis. Dá para reduzir esse sorteio, mas não dá para presumir que a mesma pergunta renderá sempre a mesma resposta. Por isso o experimento abaixo mede isso, em vez de supor.</span></li>
+      </ul>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Regras escritas à mão comparadas a modelos aprendidos dos dados</caption>
+          <thead>
+            <tr><th scope="col">&nbsp;</th><th scope="col">Regras</th><th scope="col">Modelo aprendido</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">De onde vem a lógica</td><td>Escrita por uma pessoa</td><td>Aprendida de exemplos</td></tr>
+            <tr><td class="strong">O que devolve</td><td>Uma resposta, ou "não sei"</td><td>Uma resposta com um grau de confiança</td></tr>
+            <tr><td class="strong">Como explicar</td><td>Aponta a regra</td><td>Aponta o padrão geral, não a linha</td></tr>
+            <tr><td class="strong">Como erra</td><td>No caso que ninguém previu</td><td>Em qualquer caso, às vezes com segurança</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">Deterministic vs. Probabilistic</span>
+          <span class="fig-badge">Diagrama conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 420 372" role="img" aria-labelledby="f1t f1d">
+          <title id="f1t">Regra fixa contra estimativa probabilística</title>
+          <desc id="f1d">Em cima, a linha TARIFA MANUT CONTA passa pela regra R01 e sai sempre como Despesas bancárias. Embaixo, a linha PAGTO DIVERSOS 4471 passa por um modelo, que devolve três probabilidades ilustrativas: 71 por cento para Pagamento de fornecedores, 19 para Folha de pagamento e 10 para Aluguel. Como 71 por cento fica abaixo do limite de decisão de 80 por cento, a linha vai para revisão humana.</desc>
+          <defs>
+            <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+          </defs>
+          <text x="12" y="20" class="lbl">DETERMINÍSTICO</text>
+          <rect x="12" y="34" width="128" height="40" rx="6" class="box"/>
+          <text x="76" y="58" text-anchor="middle" class="mono">TARIFA MANUT CONTA</text>
+          <line x1="140" y1="54" x2="158" y2="54" class="ln" marker-end="url(#ar1)"/>
+          <rect x="160" y="34" width="80" height="40" rx="6" class="box-ink"/>
+          <text x="200" y="58" text-anchor="middle" class="on-ink mono">regra R01</text>
+          <line x1="240" y1="54" x2="258" y2="54" class="ln" marker-end="url(#ar1)"/>
+          <rect x="260" y="34" width="148" height="40" rx="6" class="box"/>
+          <text x="334" y="58" text-anchor="middle">Despesas bancárias</text>
+          <text x="12" y="98" class="mute">Mesma entrada, mesma saída, sempre.</text>
+
+          <line x1="12" y1="120" x2="408" y2="120" class="axis"/>
+
+          <text x="12" y="146" class="lbl">PROBABILÍSTICO (valores ilustrativos)</text>
+          <rect x="12" y="160" width="128" height="40" rx="6" class="box"/>
+          <text x="76" y="184" text-anchor="middle" class="mono">PAGTO DIVERSOS 4471</text>
+          <line x1="140" y1="180" x2="158" y2="180" class="ln" marker-end="url(#ar1)"/>
+          <rect x="160" y="160" width="80" height="40" rx="6" class="box-acc"/>
+          <text x="200" y="184" text-anchor="middle">modelo</text>
+
+          <text x="12" y="236">Fornecedores</text>
+          <rect x="130" y="224" width="142" height="16" rx="2" class="bar"/>
+          <text x="404" y="236" text-anchor="end" class="mono">71%</text>
+          <text x="12" y="260">Folha</text>
+          <rect x="130" y="248" width="38" height="16" rx="2" class="bar"/>
+          <text x="404" y="260" text-anchor="end" class="mono">19%</text>
+          <text x="12" y="284">Aluguel</text>
+          <rect x="130" y="272" width="20" height="16" rx="2" class="bar"/>
+          <text x="404" y="284" text-anchor="end" class="mono">10%</text>
+          <line x1="290" y1="214" x2="290" y2="296" class="ln-acc dash"/>
+          <text x="296" y="226" class="acc mono">limite 80%</text>
+          <text x="12" y="326" class="acc">71% &lt; 80%: vai para revisão humana.</text>
+          <text x="12" y="348" class="mute">Mesma entrada, uma distribuição; alguém decide o limite.</text>
+        </svg>
+        <figcaption>
+          Regra: uma resposta e o motivo. Modelo: uma distribuição, e alguém precisa decidir a partir de
+          qual confiança a resposta vale. <strong>Diagrama conceitual</strong>: as porcentagens são
+          ilustrativas, não vêm de medição.
+        </figcaption>
+      </figure>
+
+      <h2 id="overengineering">Quando a solução vira o problema</h2>
+      <p>
+        John Ousterhout define complexidade, em <em>A Philosophy of Software Design</em>, como qualquer
+        coisa na estrutura de um sistema que torna difícil entendê-lo e modificá-lo. E observa que ela
+        raramente chega de uma vez: cada decisão parece razoável sozinha, e a soma é que pesa.
+      </p>
+      <p>
+        Pense nas linhas 1 a 5 do extrato. Um <code>if</code> resolve cada uma em microssegundos, de
+        graça, e com rastro. Mandar <code>TARIFA MANUT CONTA</code> a um modelo de linguagem é usar uma
+        máquina de interpretar texto para fazer um <code>if</code>. Funciona, provavelmente. Mas agora o
+        sistema depende de um serviço externo, de uma versão de modelo, de um prompt que virou código, de
+        uma forma de medir se ainda acerta e de uma conta no fim do mês. Nenhuma dessas peças existia antes.
+      </p>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">The Cost of Complexity</span>
+          <span class="fig-badge">Gráfico conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 420 300" role="img" aria-labelledby="f2t f2d">
+          <title id="f2t">Benefício e custo conforme a complexidade da solução cresce</title>
+          <desc id="f2d">Gráfico sem números. O benefício sobe rápido e depois se estabiliza. O custo total, que inclui operar, manter e auditar, sobe cada vez mais rápido e acaba passando o benefício. Uma faixa marca a zona de adequação, onde a distância entre benefício e custo é a maior.</desc>
+          <rect x="120" y="30" width="110" height="220" class="band"/>
+          <text x="175" y="272" text-anchor="middle" class="acc mono">zona de adequação</text>
+          <line x1="50" y1="250" x2="50" y2="24" class="axis"/>
+          <line x1="50" y1="250" x2="404" y2="250" class="axis"/>
+          <path d="M50 240 C120 90, 200 70, 400 62" class="curve-ink"/>
+          <path d="M50 235 C150 225, 250 170, 400 40" class="curve-acc"/>
+          <text x="236" y="52" class="mute">Benefício</text>
+          <text x="214" y="212" class="acc">Custo total</text>
+          <text x="214" y="228" class="acc mono">operar, manter, auditar</text>
+          <text x="404" y="292" text-anchor="end" class="mute">Complexidade da solução →</text>
+          <text x="14" y="136" class="mute" transform="rotate(-90 14 136)" text-anchor="middle">Valor e custo</text>
+        </svg>
+        <figcaption>
+          O ganho extra de cada camada de complexidade diminui, enquanto o custo de mantê-la não.
+          <strong>Esboço conceitual</strong>: os eixos não têm unidade e as curvas não vêm de medição.
+        </figcaption>
+      </figure>
+
+      <p>Comparando as duas formas de classificar o mesmo extrato:</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Regras em Python comparadas a um modelo de linguagem em oito critérios</caption>
+          <thead>
+            <tr><th scope="col">Critério</th><th scope="col">Regras em Python</th><th scope="col">Modelo de linguagem por linha</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Custo</td><td>Praticamente zero por linha; o custo está em escrever e manter</td><td>Pago por token, a cada linha, a cada execução</td></tr>
+            <tr><td class="strong">Latência</td><td>Local, em milissegundos</td><td>Uma chamada de rede por linha (medida no experimento)</td></tr>
+            <tr><td class="strong">Precisão</td><td>Alta no que cobre, nenhuma no que não cobre</td><td>Cobre quase tudo; erra de forma menos previsível</td></tr>
+            <tr><td class="strong">Reprodutibilidade</td><td>Total</td><td>Não garantida (medida no experimento)</td></tr>
+            <tr><td class="strong">Auditabilidade</td><td>Cada resposta aponta a regra</td><td>A explicação é gerada, não é o rastro da decisão</td></tr>
+            <tr><td class="strong">Manutenção</td><td>Lista de regras que cresce e precisa de dono</td><td>Prompt, versão do modelo e avaliação contínua</td></tr>
+            <tr><td class="strong">Privacidade</td><td>O dado fica na máquina</td><td>Descrições com nomes e CNPJs de terceiros saem para um serviço externo</td></tr>
+            <tr><td class="strong">Custo do erro</td><td>Erro previsível, em casos que dá para listar</td><td>Erro com cara de acerto</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        A última linha merece uma pausa. O NIST, no perfil de risco para IA generativa, chama de
+        <em>confabulation</em> a produção de conteúdo declarado com confiança, mas errado. Em contabilidade, uma
+        conta errada não gera mensagem de erro: ela distorce o balancete até alguém notar no fechamento.
+        Quanto mais um erro se parece com um acerto, mais cara é a verificação.
+      </p>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">i</span>
+        <div class="callout-body">
+          <p class="callout-title">Isso é um argumento por regras em tudo?</p>
+          <p class="callout-text">
+            Não. O guia <em>Rules of Machine Learning</em>, do Google, abre com um conselho que vale
+            para os dois lados: <strong>"Don't be afraid to launch a product without machine learning"</strong>,
+            e lembra que, se você acha que o aprendizado de máquina daria um ganho de 100%, uma heurística
+            costuma levar 50% do caminho. Heurística é o ponto de partida, não o destino. Quando ela
+            deixa de bastar, o texto a seguir mostra onde o modelo entra.
+          </p>
+        </div>
+      </div>
+
+      <h2 id="quando-ia">Quando a inteligência artificial faz sentido</h2>
+      <p>As regras perdem terreno em situações bem específicas:</p>
+      <ul>
+        <li><span><strong>A entrada não tem estrutura.</strong> PDF digitalizado, foto de nota, e-mail, contrato. Antes de classificar, é preciso ler.</span></li>
+        <li><span><strong>O conjunto de casos é aberto.</strong> A linha 8 do extrato é isso: sempre vai aparecer um nome novo, e uma lista de nomes conhecidos sempre estará atrasada.</span></li>
+        <li><span><strong>O padrão existe, mas ninguém sabe escrevê-lo.</strong> Fraude é o caso clássico: o sinal está na combinação de dezenas de detalhes pequenos.</span></li>
+        <li><span><strong>A pergunta é uma estimativa com histórico.</strong> Previsão de demanda, de caixa, de tempo de prova.</span></li>
+        <li><span><strong>O que importa é o desvio.</strong> Detecção de anomalias: o que sai do comportamento habitual.</span></li>
+      </ul>
+      <p>
+        Nos meus agentes de importação bancária, o pedaço que mais depende de probabilidade é a leitura por OCR dos
+        extratos em imagem. Tudo o que vem depois dele é conferido por regra: o saldo corrido é recalculado linha a
+        linha, e um extrato que não fecha é bloqueado. O modelo ajuda onde a regra não alcança, e uma
+        verificação determinística confere o que ele produziu. Esse desenho se repete no resto do texto.
+      </p>
+      <p>
+        Uma ideia de <em>Prediction Machines</em> ajuda a organizar isso. Segundo os autores, a IA, no
+        essencial, reduz o custo de fazer previsões, e previsão e julgamento são complementares: decidir o
+        que fazer com a previsão, e quanto custa errar, continua sendo trabalho de julgamento. Um modelo
+        pode sugerir a conta; quem decide se uma sugestão incerta vale o risco é o desenho do sistema, e
+        no limite uma pessoa.
+      </p>
+
+      <h2 id="hibrida">Arquitetura híbrida</h2>
+      <p>
+        Voltando às linhas 6, 7 e 8. A solução que combina o melhor de cada abordagem funciona como um funil:
+      </p>
+      <ol>
+        <li><span><strong>Regras primeiro.</strong> Resolvem o que se conhece, sem custo e com rastro.</span></li>
+        <li><span><strong>O modelo vê só o que sobrou.</strong> Menos chamadas, menos custo, menos superfície para erro.</span></li>
+        <li><span><strong>A saída do modelo é validada por código.</strong> A conta existe no plano? O sinal é compatível (despesa não entra como crédito)? Se não, nem passa.</span></li>
+        <li><span><strong>O humano fica com o que resta.</strong> E cada decisão dele pode virar uma regra nova.</span></li>
+      </ol>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">Hybrid Architecture</span>
+          <span class="fig-badge">Diagrama conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 420 420" role="img" aria-labelledby="f3t f3d">
+          <title id="f3t">Fluxo híbrido: regras, modelo, validação e revisão humana</title>
+          <desc id="f3d">As movimentações entram nas regras explícitas. O que as regras conhecem vai direto para classificado. O que sobra segue para o modelo. A saída do modelo passa por uma validação: a conta existe e o sinal é compatível. Se passar, é classificado. Se falhar, vai para revisão humana. Uma seta tracejada leva a decisão humana de volta às regras, como regra nova.</desc>
+          <defs>
+            <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+            <marker id="ar3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
+          </defs>
+          <rect x="60" y="12" width="180" height="40" rx="6" class="box"/>
+          <text x="150" y="36" text-anchor="middle">Movimentações</text>
+          <line x1="150" y1="52" x2="150" y2="84" class="ln" marker-end="url(#ar3)"/>
+
+          <rect x="60" y="86" width="180" height="40" rx="6" class="box-ink"/>
+          <text x="150" y="110" text-anchor="middle" class="on-ink">Regras explícitas</text>
+          <line x1="240" y1="106" x2="316" y2="106" class="ln" marker-end="url(#ar3)"/>
+          <text x="244" y="98" class="mute mono">conhecidos</text>
+          <rect x="318" y="86" width="92" height="40" rx="6" class="box"/>
+          <text x="364" y="110" text-anchor="middle">Classificado</text>
+
+          <line x1="150" y1="126" x2="150" y2="164" class="ln" marker-end="url(#ar3)"/>
+          <text x="158" y="150" class="mute mono">só o que sobrou</text>
+
+          <rect x="60" y="166" width="180" height="40" rx="6" class="box-acc"/>
+          <text x="150" y="190" text-anchor="middle">Modelo</text>
+          <line x1="150" y1="206" x2="150" y2="244" class="ln" marker-end="url(#ar3)"/>
+
+          <rect x="60" y="246" width="180" height="56" rx="6" class="box"/>
+          <text x="150" y="268" text-anchor="middle">Validação</text>
+          <text x="150" y="288" text-anchor="middle" class="mute mono">conta existe? sinal ok?</text>
+          <line x1="240" y1="274" x2="316" y2="274" class="ln" marker-end="url(#ar3)"/>
+          <text x="248" y="266" class="mute mono">passou</text>
+          <rect x="318" y="254" width="92" height="40" rx="6" class="box"/>
+          <text x="364" y="278" text-anchor="middle">Classificado</text>
+
+          <line x1="150" y1="302" x2="150" y2="340" class="ln" marker-end="url(#ar3)"/>
+          <text x="158" y="326" class="mute mono">falhou</text>
+          <rect x="60" y="342" width="180" height="40" rx="6" class="box"/>
+          <text x="150" y="366" text-anchor="middle">Revisão humana</text>
+
+          <path d="M60 362 H22 V106 H58" class="ln-acc dash" marker-end="url(#ar3a)"/>
+          <text x="262" y="366" class="acc mono">decisão vira</text>
+          <text x="262" y="382" class="acc mono">regra nova</text>
+        </svg>
+        <figcaption>
+          A regra decide primeiro. O modelo só vê o que sobrou, e o que ele disser passa por uma
+          validação feita por código antes de valer. <strong>Diagrama conceitual</strong> de arquitetura, não um resultado.
+        </figcaption>
+      </figure>
+
+      <p>Em Python, o miolo desse funil cabe em poucas linhas:</p>
+      <pre><code>def classificar_hibrido(mov, plano):
+    conta, regra = classificar(mov.descricao)         # 1. regras
+    if conta:
+        return Resultado(conta, origem=f"regra {regra}")
+
+    sugestao = perguntar_ao_modelo(mov, plano)        # 2. modelo, só no que sobrou
+    if sugestao not in plano:                         # 3. validação
+        return para_revisao(mov, motivo="conta inexistente")
+    if not sinal_compativel(sugestao, mov.sinal):
+        return para_revisao(mov, motivo="sinal incompatível")
+    return Resultado(sugestao, origem="modelo, validado")</code></pre>
+      <p>
+        Duas decisões importam mais do que o código. A primeira é o limite: o que o sistema aceita sem
+        olhar e o que ele manda para uma pessoa. A segunda é o laço de volta: se o humano sempre resolve
+        o mesmo tipo de linha, aquilo deve virar regra, e o modelo passa a ser chamado menos vezes com o
+        tempo. Sistemas com modelos em produção precisam de avaliação e monitoramento contínuos, tema
+        central dos livros de Chip Huyen; o modelo que acerta hoje pode piorar quando os dados mudam.
+      </p>
+
+      <h2 id="framework">Seis perguntas antes de escolher</h2>
+      <p>Um método simples, para fazer em ordem. Cada resposta "não" tem uma consequência prática:</p>
+      <ol>
+        <li><span><strong>O problema tem regras claras?</strong> Se você consegue explicar o critério a um estagiário em cinco minutos, ele provavelmente cabe em código. Escreva as regras.</span></li>
+        <li><span><strong>Existe uma resposta objetivamente correta?</strong> A conta de uma tarifa tem. "Quanto vou faturar" não tem: você está construindo uma estimativa, e estimativa pede intervalo e uma comparação com um método ingênuo.</span></li>
+        <li><span><strong>Um algoritmo convencional resolve?</strong> Ordenar, buscar, uma regressão linear, uma fórmula como a de Riegel. Teste o que é conhecido e barato antes de qualquer coisa nova. O método ingênuo é o piso: se o modelo sofisticado não o supera com folga, não se justifica.</span></li>
+        <li><span><strong>Qual é o custo de um erro?</strong> Erro barato e fácil de desfazer aceita mais automação. Erro caro ou silencioso pede validação por código e um humano no final.</span></li>
+        <li><span><strong>Existem dados e métricas para avaliar?</strong> Sem exemplos corretos e uma métrica definida, você não sabe se o modelo funciona. O guia do Google diz o mesmo na regra 2: primeiro, projete e implemente métricas.</span></li>
+        <li><span><strong>A IA oferece benefício mensurável?</strong> Compare com a solução simples, na mesma amostra. Se o ganho não aparece em número, fique com a solução simples.</span></li>
+      </ol>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">Should You Use AI?</span>
+          <span class="fig-badge">Árvore conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 420 540" role="img" aria-labelledby="f4t f4d">
+          <title id="f4t">Árvore de decisão: devo usar IA?</title>
+          <desc id="f4d">Seis perguntas em sequência. Se o problema tem regras claras, use regras. Se não existe resposta objetivamente correta, ou se um algoritmo convencional resolve, use algoritmo ou estatística clássica. Se o custo de erro for alto, a recomendação final exige humano no circuito. Se não há dados e métricas, ou se a IA não traz benefício mensurável, ainda não use IA. Se passar por todas, use IA com avaliação contínua, em arquitetura híbrida quando o erro custa caro.</desc>
+          <defs>
+            <marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+          </defs>
+
+          <rect x="16" y="16" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="35">1 O problema tem</text><text x="28" y="51">regras claras?</text>
+          <line x1="256" y1="38" x2="294" y2="38" class="ln" marker-end="url(#ar4)"/><text x="262" y="31" class="mono mute">sim</text>
+          <rect x="296" y="16" width="112" height="44" rx="6" class="box-ink"/><text x="352" y="43" text-anchor="middle" class="on-ink">Regras</text>
+          <line x1="136" y1="60" x2="136" y2="88" class="ln" marker-end="url(#ar4)"/><text x="144" y="79" class="mono mute">não</text>
+
+          <rect x="16" y="90" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="109">2 Existe resposta</text><text x="28" y="125">objetivamente correta?</text>
+          <line x1="256" y1="112" x2="294" y2="112" class="ln" marker-end="url(#ar4)"/><text x="262" y="105" class="mono mute">não</text>
+          <line x1="136" y1="134" x2="136" y2="162" class="ln" marker-end="url(#ar4)"/><text x="144" y="153" class="mono mute">sim</text>
+
+          <rect x="16" y="164" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="183">3 Um algoritmo</text><text x="28" y="199">convencional resolve?</text>
+          <line x1="256" y1="186" x2="294" y2="186" class="ln" marker-end="url(#ar4)"/><text x="262" y="179" class="mono mute">sim</text>
+          <rect x="296" y="90" width="112" height="118" rx="6" class="box"/>
+          <text x="352" y="138" text-anchor="middle">Algoritmo ou</text><text x="352" y="154" text-anchor="middle">estatística</text><text x="352" y="170" text-anchor="middle">clássica</text>
+          <line x1="136" y1="208" x2="136" y2="236" class="ln" marker-end="url(#ar4)"/><text x="144" y="227" class="mono mute">não</text>
+
+          <rect x="16" y="238" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="257">4 Qual o custo de</text><text x="28" y="273">um erro?</text>
+          <text x="264" y="256" class="acc mono">se alto: humano</text><text x="264" y="272" class="acc mono">decide no final</text>
+          <line x1="136" y1="282" x2="136" y2="310" class="ln" marker-end="url(#ar4)"/>
+
+          <rect x="16" y="312" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="331">5 Há dados e métricas</text><text x="28" y="347">para avaliar?</text>
+          <line x1="256" y1="334" x2="294" y2="334" class="ln" marker-end="url(#ar4)"/><text x="262" y="327" class="mono mute">não</text>
+          <line x1="136" y1="356" x2="136" y2="384" class="ln" marker-end="url(#ar4)"/><text x="144" y="375" class="mono mute">sim</text>
+
+          <rect x="16" y="386" width="240" height="44" rx="6" class="box"/>
+          <text x="28" y="405">6 A IA traz benefício</text><text x="28" y="421">mensurável?</text>
+          <line x1="256" y1="408" x2="294" y2="408" class="ln" marker-end="url(#ar4)"/><text x="262" y="401" class="mono mute">não</text>
+          <rect x="296" y="312" width="112" height="118" rx="6" class="box"/>
+          <text x="352" y="356" text-anchor="middle">Ainda não:</text><text x="352" y="372" text-anchor="middle">simplifique,</text><text x="352" y="388" text-anchor="middle">junte dados</text><text x="352" y="404" text-anchor="middle">e meça</text>
+          <line x1="136" y1="430" x2="136" y2="466" class="ln" marker-end="url(#ar4)"/><text x="144" y="453" class="mono mute">sim</text>
+
+          <rect x="16" y="468" width="392" height="56" rx="6" class="box-acc"/>
+          <text x="212" y="492" text-anchor="middle">IA com avaliação contínua</text>
+          <text x="212" y="510" text-anchor="middle" class="mute">híbrida e com humano, se o erro custar caro</text>
+        </svg>
+        <figcaption>
+          Um roteiro, não uma lei. As perguntas 1 a 3 procuram o caminho mais simples; as perguntas
+          4 a 6 definem se o custo da IA se justifica. <strong>Árvore conceitual</strong>, não um resultado.
+        </figcaption>
+      </figure>
+
+      <h2 id="experimento">O experimento</h2>
+      <p>
+        Dizer que regras são baratas e modelos são caros é fácil. Para ver quanto, comparei três
+        abordagens em 1.000 movimentações <strong>sintéticas</strong>, com um plano de contas fictício de 17 contas
+        e gabarito fixado na geração. Não há nenhum dado de cliente. O código e os dados estão no
+        <a href="https://github.com/Oceanthief/determinismo-experimento" target="_blank" rel="noopener">repositório do experimento</a>.
+      </p>
+      <ul>
+        <li><span><strong>A, regras:</strong> expressões regulares por conceito. O que não casa fica sem classificação.</span></li>
+        <li><span><strong>B, modelo de linguagem:</strong> o modelo recebe descrição, valor e sinal, e escolhe uma conta ou <code>REVISAO</code>.</span></li>
+        <li><span><strong>C, híbrido:</strong> regras primeiro; só o que sobrou vai ao modelo; a resposta passa pela validação (conta existe e sinal compatível); o que falhar vai para revisão humana.</span></li>
+      </ul>
+
+      <h3>Como os dados foram feitos</h3>
+      <p>
+        Havia um risco óbvio: se eu gerasse os dados a partir das mesmas regras, as regras ganhariam por
+        construção. Para reduzir isso, as regras foram escritas olhando um conjunto de desenvolvimento
+        (300 itens, outra semente) e <em>congeladas</em> antes de eu ver o conjunto de teste. O teste tem quatro
+        categorias, com ruído de texto realista (letras trocadas, cortes, prefixos do banco):
+      </p>
+      <ul>
+        <li><span><strong>Conhecidas (54%):</strong> o texto que as regras conhecem.</span></li>
+        <li><span><strong>Variações (19%):</strong> o mesmo conceito com abreviação ou erro de digitação.</span></li>
+        <li><span><strong>Ambíguas (16%):</strong> como as linhas 6 e 7. O texto não define a conta; o destino real foi sorteado. O comportamento correto é pedir revisão.</span></li>
+        <li><span><strong>Inéditas (11%):</strong> vocabulário que nenhuma regra viu, como a linha 8.</span></li>
+      </ul>
+      <p>
+        As hipóteses ficaram escritas antes da primeira execução, em um arquivo do repositório. Os
+        percentuais acima são os que o gerador de fato produziu na semente do teste.
+      </p>
+
+      <h3>Resultado das regras (A)</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Resultado da abordagem A, regras, em 1.000 movimentações sintéticas</caption>
+          <thead>
+            <tr><th scope="col">Categoria</th><th scope="col" class="num">Itens</th><th scope="col" class="num">Respondidos</th><th scope="col" class="num">Certos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Conhecidas</td><td class="num">540</td><td class="num">529</td><td class="num">529</td></tr>
+            <tr><td class="strong">Variações</td><td class="num">193</td><td class="num">128</td><td class="num">127</td></tr>
+            <tr><td class="strong">Ambíguas</td><td class="num">155</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="strong">Inéditas</td><td class="num">112</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="strong">Total</td><td class="num">1.000</td><td class="num">657</td><td class="num">656</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        As regras responderam 65,7% das linhas e acertaram 99,8% do que responderam. O único erro
+        foi uma variação com ruído que casou com a regra errada. As outras 34,3% ficaram sem resposta,
+        que é o comportamento esperado: nenhuma ambígua e nenhuma inédita foi respondida. Em três execuções, as
+        respostas foram idênticas, e as 1.000 linhas levaram cerca de 0,03 segundo no total.
+      </p>
+      <!--EXPERIMENTO-LLM-->
+
+      <p class="dg-note">
+        Limites. Os dados são sintéticos e o resultado vale para este gerador; dados reais têm outras
+        distribuições. As regras não usam correspondência aproximada, e uma versão com ela cobriria mais
+        variações com erro de digitação. O modelo, o preço e o comportamento dele mudam com o tempo.
+      </p>
+
+      <h2 id="fechamento">Em um parágrafo</h2>
+      <blockquote>
+        Use regra quando o problema tem regra e uma resposta correta. Use um modelo quando há
+        incerteza real, entrada sem estrutura ou casos que ninguém consegue listar. Combine os dois quando
+        o problema tem as duas faces, deixe o modelo só com o que a regra não resolve, valide o que ele
+        responde por código e deixe uma pessoa com o que custa caro errar.
+      </blockquote>
+      <p>
+        Por trás dessa resposta está uma ideia simples: complexidade é custo, e custo precisa de
+        justificativa. Um sistema simples que acerta e explica por que acertou vale mais do que um
+        sistema sofisticado que acerta quase sempre e não consegue dizer como. Isso não é nostalgia pela
+        regra: a escolha tecnológica madura é a que casa com o problema, e às vezes o problema pede um modelo.
+        O que não pede é a pergunta feita na ordem errada.
+      </p>
+
+      <h2 id="referencias">Referências</h2>
+      <p>Usadas para sustentar afirmações específicas deste texto, na ordem em que aparecem.</p>
+      <ol>
+        <li><span>Hyndman, R. J.; Athanasopoulos, G. <em>Forecasting: Principles and Practice</em>. 3ª ed. OTexts, 2021. Em <a href="https://otexts.com/fpp3/" target="_blank" rel="noopener">otexts.com/fpp3</a>. Previsão como distribuição, intervalos de previsão e métodos simples como referência de comparação.</span></li>
+        <li><span>Riegel, P. S. "Athletic Records and Human Endurance". <em>American Scientist</em>, 69(3), 285–290, 1981. A fórmula usada no exemplo da maratona; é uma regra empírica, não uma lei.</span></li>
+        <li><span>Ousterhout, J. <em>A Philosophy of Software Design</em>. Yaknyan Press, 2018 (2ª ed. 2021). Complexidade como custo que se acumula.</span></li>
+        <li><span>National Institute of Standards and Technology. <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em> (NIST AI 600-1), julho de 2024. Em <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" target="_blank" rel="noopener">nvlpubs.nist.gov</a>. Os riscos de <em>confabulation</em> e de <em>data privacy</em>.</span></li>
+        <li><span>Google. <em>Rules of Machine Learning</em>. Em <a href="https://developers.google.com/machine-learning/guides/rules-of-ml" target="_blank" rel="noopener">developers.google.com</a>. Regra 1 (lançar sem aprendizado de máquina), heurísticas como ponto de partida e regra 2 (métricas primeiro).</span></li>
+        <li><span>Agrawal, A.; Gans, J.; Goldfarb, A. <em>Prediction Machines: The Simple Economics of Artificial Intelligence</em>. Harvard Business Review Press, 2018. IA como redução do custo da previsão; previsão e julgamento como complementares.</span></li>
+        <li><span>Huyen, C. <em>Designing Machine Learning Systems</em>. O'Reilly, 2022; e <em>AI Engineering</em>. O'Reilly, 2025. Avaliação e monitoramento de sistemas de aprendizado de máquina em produção.</span></li>
+        <li><span>Huyen, C. <em>Machine Learning Systems Design</em> (notas, 2019). Em <a href="https://github.com/chiphuyen/machine-learning-systems-design" target="_blank" rel="noopener">github.com/chiphuyen</a>. Material complementar; a própria autora indica o livro de 2022 como versão mais completa e atual.</span></li>
+      </ol>
+
+      <hr/>
+      <p><a href="../blog.html" class="arrow-link">← Voltar para o Lab</a></p>
+
+    </article>
+  </div>
+</main>
+
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1400,3 +1400,100 @@ a.project-card:hover {
   .shot-grid--phone { grid-template-columns: 1fr; }
   .shot-grid--phone .shot--phone { max-width: 320px; }
 }
+
+/* ---------------------------------------------------------
+   ARTIGOS — subtítulo, sumário e figuras explicativas
+   (usado em posts/idempotencia-automacoes.html)
+   --------------------------------------------------------- */
+.art-sub { font-size: var(--fs-lg); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-2); margin-top: var(--s-4); max-width: 56ch; }
+
+.art-toc {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper-2); padding: var(--s-4) var(--s-5);
+}
+.art-toc summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--mono); font-size: var(--fs-micro);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
+}
+.art-toc summary::-webkit-details-marker { display: none; }
+.art-toc summary::after { content: ' +'; color: var(--accent); }
+.art-toc details[open] summary::after { content: ' −'; }
+.art-toc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.prose .art-toc ol { margin-top: var(--s-4); gap: var(--s-2); }
+.prose .art-toc li { font-size: var(--fs-base); line-height: 1.5; }
+.prose .art-toc a { color: var(--ink); }
+.prose .art-toc a:hover { color: var(--accent); }
+
+/* Figuras: o SVG herda as cores do tema (claro e escuro) */
+.art-fig svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.art-fig svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+.art-fig svg .m { font-family: var(--mono); font-size: 12px; fill: var(--ink-3); }
+.art-fig svg .b { font-weight: 600; }
+.art-fig svg .a { fill: var(--accent); }
+.art-fig svg .box { fill: var(--paper); stroke: var(--line-2); stroke-width: 1; }
+.art-fig svg .box-a { fill: var(--accent-2); stroke: var(--accent); stroke-width: 1; }
+.art-fig svg .box-d { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.art-fig svg .ln { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.art-fig svg .ln-a { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.art-fig svg .ah { fill: var(--ink-3); }
+.art-fig svg .ah-a { fill: var(--accent); }
+.art-fig svg .sep { stroke: var(--line); stroke-width: 1; }
+
+/* ---------------------------------------------------------
+   ARTIGO LONGO: sumário, subtítulo, figuras e diagramas
+   --------------------------------------------------------- */
+.post-sub { font-size: var(--fs-lg); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-2); max-width: 60ch; margin-bottom: var(--s-5); }
+.prose h2[id], .prose h3[id] { scroll-margin-top: 96px; }
+.toc {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2);
+  padding: var(--s-5);
+}
+.toc-title {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s-3);
+}
+.toc ol { gap: var(--s-2); }
+.toc li { font-size: var(--fs-base); }
+.toc a { color: var(--ink); }
+.toc a:hover { color: var(--accent); }
+
+.fig {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2);
+  padding: var(--s-5);
+}
+.fig-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); }
+.fig-title {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.fig-badge {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2);
+}
+.fig-badge--data { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-2); }
+.fig svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.fig figcaption { margin-top: var(--s-4); }
+
+.dg text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+.dg .mono { font-family: var(--mono); font-size: 11px; }
+.dg .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; fill: var(--ink-3); }
+.dg .mute { fill: var(--ink-2); }
+.dg .acc { fill: var(--accent); }
+.dg .box { fill: var(--paper); stroke: var(--line-2); stroke-width: 1.2; }
+.dg .box-acc { fill: var(--accent-2); stroke: var(--accent); stroke-width: 1.2; }
+.dg .box-ink { fill: var(--ink); stroke: var(--ink); }
+.dg .on-ink { fill: var(--paper); }
+.dg .ln { stroke: var(--ink-3); stroke-width: 1.4; fill: none; }
+.dg .ln-acc { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+.dg .dash { stroke-dasharray: 4 4; }
+.dg .curve-ink { stroke: var(--ink); stroke-width: 2.2; fill: none; }
+.dg .curve-acc { stroke: var(--accent); stroke-width: 2.2; fill: none; }
+.dg .band { fill: var(--accent-2); }
+.dg .axis { stroke: var(--line-2); stroke-width: 1.2; fill: none; }
+.dg .bar { fill: var(--ink); }
+.dg .bar-acc { fill: var(--accent); }
+.dg .mk { fill: var(--ink-3); }
+.dg .mk-a { fill: var(--accent); }
+.dg-note { font-size: var(--fs-xs); color: var(--ink-3); }
+.prose .data-table-wrap table caption { text-align: left; }
