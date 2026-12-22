@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8"/>
+  <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Como a criptografia protege informações em uma rede pública, por que confiamos na matemática por trás dela e o que a computação quântica muda, com exemplos em Python, TLS e criptografia pós-quântica."/>
+  <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/criptografia-matematica-invisivel.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Criptografia: a matemática invisível que protege a internet"/>
+  <meta property="og:description" content="Como protegemos informações em um ambiente público e por que a computação quântica está transformando o futuro da segurança digital."/>
+  <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/posts/criptografia-matematica-invisivel.html"/>
+  <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Victor Ramos — Data &amp; Business Analytics"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="article:author" content="Victor Ramos Alves de Matos"/>
+  <meta property="article:published_time" content="2026-12-22"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="author" content="Victor Ramos Alves de Matos"/>
+  <title>Criptografia: a matemática invisível que protege a internet — Victor Ramos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+</head>
+<body data-page="lab" data-lang="pt" data-root="../">
+
+<main id="conteudo">
+  <div class="wrap">
+    <article class="post-article prose">
+
+      <header class="post-header">
+        <h1>Criptografia: a matemática invisível que protege a internet</h1>
+        <p class="post-sub">Como protegemos informações em um ambiente público e por que a computação quântica está transformando o futuro da segurança digital.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-22">22 de dezembro de 2026</time> · 18 min de leitura · Victor Ramos
+        </div>
+        <div class="post-tags">
+          <span class="chip">Cryptography</span>
+          <span class="chip">Cybersecurity</span>
+          <span class="chip">Computer Science</span>
+          <span class="chip">Quantum Computing</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Neste artigo">
+        <p class="toc-title">Neste artigo</p>
+        <ol>
+          <li><span><a href="#cotidiano">A matemática invisível do cotidiano</a></span></li>
+          <li><span><a href="#o-que-e">O que é criptografia?</a></span></li>
+          <li><span><a href="#historia">Da cifra de César à criptografia moderna</a></span></li>
+          <li><span><a href="#simetrica-assimetrica">Criptografia simétrica e assimétrica</a></span></li>
+          <li><span><a href="#matematica">A matemática por trás da segurança</a></span></li>
+          <li><span><a href="#https">O que acontece quando acessamos um site HTTPS?</a></span></li>
+          <li><span><a href="#quantica">A computação quântica representa uma ameaça?</a></span></li>
+          <li><span><a href="#harvest">Harvest now, decrypt later</a></span></li>
+          <li><span><a href="#pos-quantica">Criptografia pós-quântica</a></span></li>
+          <li><span><a href="#experimento">Experimento: cifrar, resumir, assinar</a></span></li>
+          <li><span><a href="#fechamento">Em um parágrafo</a></span></li>
+          <li><span><a href="#referencias">Referências</a></span></li>
+        </ol>
+      </nav>
+
+      <h2 id="cotidiano">A matemática invisível do cotidiano</h2>
+      <p>
+        Uma pessoa senta em um café, conecta o celular ao Wi-Fi do lugar e paga um boleto. Em
+        poucos segundos, o aplicativo mostra "pagamento realizado". Entre o toque na tela e a
+        confirmação, os dados da operação atravessaram o roteador do café, a rede de uma operadora
+        e dezenas de equipamentos que ninguém ali conhece.
+      </p>
+      <p>
+        Qualquer um desses pontos poderia, em princípio, copiar o que passa por ele. E mesmo assim
+        o boleto é pago, a senha não vaza e o valor não muda no caminho. Isso acontece porque, na
+        maior parte do tempo, o que trafega não é a informação, e sim uma versão dela que só faz
+        sentido para quem tem o segredo certo.
+      </p>
+
+      <div class="callout callout--accent">
+        <span class="callout-mark" aria-hidden="true">i</span>
+        <div class="callout-body">
+          <p class="callout-title">A pergunta do texto</p>
+          <p class="callout-text">
+            Como enviar uma informação privada por uma rede pública, sem que terceiros consigam
+            <strong>ler</strong> o conteúdo, <strong>alterá-lo sem ser percebidos</strong> ou
+            <strong>se passar por quem não são</strong>?
+          </p>
+        </div>
+      </div>
+
+      <p>
+        A resposta é matemática aplicada, e este artigo percorre o caminho em ordem: o que a
+        criptografia faz, como a ideia evoluiu, por que confiamos nela, o que acontece quando você
+        abre um site seguro e por que os computadores quânticos entraram na conversa. No fim, há um
+        experimento pequeno em Python, com dados fictícios.
+      </p>
+      <p>
+        Para não misturar certeza com expectativa, os trechos que tratam de fatos, hipóteses e riscos
+        trazem um destes selos:
+      </p>
+      <ul>
+        <li><span><strong>Fato:</strong> comprovado e documentado em fonte primária.</span></li>
+        <li><span><strong>Hipótese:</strong> plausível e muito testada, mas não provada.</span></li>
+        <li><span><strong>Risco futuro:</strong> depende de algo que ainda não existe.</span></li>
+      </ul>
+
+      <h2 id="o-que-e">O que é criptografia?</h2>
+      <p>
+        Criptografia é o conjunto de técnicas para transformar uma informação de modo que só quem
+        tem um segredo consiga recuperá-la. Os nomes são poucos:
+      </p>
+      <ul>
+        <li><span><strong>Texto original</strong> (<em>plaintext</em>): a mensagem como ela é, legível.</span></li>
+        <li><span><strong>Texto cifrado</strong> (<em>ciphertext</em>): o resultado ilegível que viaja pela rede.</span></li>
+        <li><span><strong>Cifragem e decifragem:</strong> o caminho de ida e o de volta, feitos por um algoritmo.</span></li>
+        <li><span><strong>Chave:</strong> o segredo que o algoritmo usa. Com a chave certa, a decifragem funciona. Sem ela, o texto cifrado parece ruído.</span></li>
+      </ul>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">The Anatomy of Encryption</span>
+          <span class="fig-badge">Diagrama conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 480 330" role="img" aria-labelledby="f1t f1d">
+          <title id="f1t">Anatomia da criptografia: mensagem, chave, cifragem e decifragem</title>
+          <desc id="f1d">Em cima, a mensagem entra em uma etapa de cifragem que usa uma chave e produz o texto cifrado. O texto cifrado atravessa um canal público, onde qualquer pessoa pode copiá-lo. Embaixo, a etapa de decifragem usa a chave correspondente e devolve a mensagem original.</desc>
+          <defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <text x="20" y="18" text-anchor="start" class="lbl">REMETENTE</text>
+          <rect x="20" y="36" width="120" height="48" rx="6" class="box"/>
+          <text x="80" y="60" text-anchor="middle">Mensagem</text>
+          <line x1="145" y1="60" x2="171" y2="60" class="ln" marker-end="url(#f1a)"/>
+          <rect x="176" y="36" width="100" height="48" rx="6" class="box-ink"/>
+          <text x="226" y="60" text-anchor="middle" class="on-ink">Cifrar</text>
+          <line x1="281" y1="60" x2="307" y2="60" class="ln" marker-end="url(#f1a)"/>
+          <rect x="312" y="36" width="148" height="48" rx="6" class="box-acc"/>
+          <text x="386" y="60" text-anchor="middle">Texto cifrado</text>
+          <rect x="176" y="106" width="100" height="32" rx="6" class="box"/>
+          <text x="226" y="122" text-anchor="middle" class="mono">chave K</text>
+          <line x1="226" y1="104" x2="226" y2="90" class="ln-acc" marker-end="url(#f1b)"/>
+
+          <line x1="20" y1="166" x2="460" y2="166" class="axis dash"/>
+          <text x="240" y="158" text-anchor="middle" class="sm mute">canal público: qualquer um pode copiar</text>
+          <line x1="386" y1="90" x2="386" y2="196" class="ln" marker-end="url(#f1a)"/>
+
+          <text x="20" y="188" text-anchor="start" class="lbl">DESTINATÁRIO</text>
+          <rect x="312" y="200" width="148" height="48" rx="6" class="box-acc"/>
+          <text x="386" y="224" text-anchor="middle">Texto cifrado</text>
+          <line x1="307" y1="224" x2="281" y2="224" class="ln" marker-end="url(#f1a)"/>
+          <rect x="176" y="200" width="100" height="48" rx="6" class="box-ink"/>
+          <text x="226" y="224" text-anchor="middle" class="on-ink">Decifrar</text>
+          <line x1="171" y1="224" x2="145" y2="224" class="ln" marker-end="url(#f1a)"/>
+          <rect x="20" y="200" width="120" height="48" rx="6" class="box"/>
+          <text x="80" y="224" text-anchor="middle">Mensagem</text>
+          <rect x="176" y="270" width="100" height="32" rx="6" class="box"/>
+          <text x="226" y="286" text-anchor="middle" class="mono">chave K'</text>
+          <line x1="226" y1="268" x2="226" y2="254" class="ln-acc" marker-end="url(#f1b)"/>
+          <text x="20" y="318" text-anchor="start" class="acc">O algoritmo é público. O segredo é a chave.</text>
+        </svg>
+        <figcaption>
+          O ciclo completo: a mensagem vira texto cifrado com o auxílio de uma chave, atravessa um canal
+          que qualquer um pode observar e volta a ser mensagem no destino. Em criptografia simétrica
+          K e K' são a mesma chave; em assimétrica, são um par. Isso vem adiante.
+        </figcaption>
+      </figure>
+
+      <h3>Três promessas, não uma</h3>
+      <p>
+        "Esconder o conteúdo" é só uma das coisas que se espera da criptografia. Em geral, o que se
+        quer são três propriedades diferentes, e cada uma tem um equivalente no mundo físico:
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">As três propriedades da criptografia e seus equivalentes no mundo físico</caption>
+          <thead>
+            <tr><th scope="col">Propriedade</th><th scope="col">Pergunta que responde</th><th scope="col">No mundo físico</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Confidencialidade</td><td>Só quem deve consegue ler?</td><td>Carta dentro de um envelope fechado</td></tr>
+            <tr><td class="strong">Integridade</td><td>O conteúdo chegou sem ser alterado?</td><td>Lacre que se rompe se o envelope for aberto</td></tr>
+            <tr><td class="strong">Autenticidade</td><td>Veio mesmo de quem diz ter enviado?</td><td>Firma reconhecida em cartório</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        As três não vêm sempre juntas. Um sistema pode manter o conteúdo em segredo e deixar um
+        atacante trocar bits no meio do caminho sem ser notado. Por isso, o desenho moderno trata as
+        três como requisitos separados, e a maior parte das ferramentas atuais entrega mais de uma.
+      </p>
+
+      <h2 id="historia">Da cifra de César à criptografia moderna</h2>
+      <p>
+        A cifra mais famosa da Antiguidade é atribuída a Júlio César: cada letra é trocada pela que
+        está três posições à frente no alfabeto. A chave é o deslocamento. Em Python, cabe em poucas
+        linhas:
+      </p>
+      <pre><code>def cesar(texto, k):          # só letras A-Z maiúsculas, para simplificar
+    return "".join(chr((ord(c) - 65 + k) % 26 + 65) if c.isalpha() else c for c in texto)
+
+print(cesar("ATACAR AO AMANHECER", 3))   # DWDFDU DR DPDQKHFHU</code></pre>
+      <p>
+        Parece secreto, mas só há 25 chaves possíveis, então qualquer pessoa testa todas em
+        segundos. Mesmo sem isso, há um caminho mais elegante: a <strong>análise de frequência</strong>.
+        Em cada idioma, algumas letras aparecem muito mais do que outras. No exemplo acima, o
+        <code>D</code> aparece 6 vezes em 19 caracteres, e um leitor de português desconfia na hora
+        que ele esconde um <code>A</code>. Trocar uma letra por outra, mesmo com um alfabeto
+        embaralhado, preserva o padrão de frequência, e o padrão entrega a mensagem.
+      </p>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">!</span>
+        <div class="callout-body">
+          <p class="callout-title">Só para ilustrar</p>
+          <p class="callout-text">
+            A cifra de César é um exemplo histórico e <strong>não oferece nenhuma segurança real</strong>.
+            Nada neste artigo serve para proteger dados de verdade, exceto o que usa bibliotecas
+            revisadas, como mostrado no experimento final.
+          </p>
+        </div>
+      </div>
+
+      <h3>Máquinas melhores, o mesmo problema</h3>
+      <p>
+        No século XX, a ideia foi mecanizada. A máquina alemã Enigma usava rotores que trocavam o
+        alfabeto a cada tecla, de modo que a mesma letra virava letras diferentes ao longo do texto.
+        O espaço de chaves era enorme para a época. Ainda assim, foi quebrada, e a história de como
+        é bem documentada: matemáticos poloneses e depois a equipe de Bletchley Park exploraram
+        propriedades da máquina (uma letra nunca era cifrada nela mesma), padrões de uso e hábitos de
+        operadores. A matemática ajudou, mas o fator humano e as falhas de procedimento também
+        pesaram.
+      </p>
+      <p>
+        Simon Singh conta essa corrida entre quem faz códigos e quem os quebra em <em>The Code Book</em>,
+        e a lição que sobra dela é sempre a mesma: segredo no <em>método</em> não dura.
+      </p>
+
+      <h3>O princípio de Kerckhoffs</h3>
+      <p>
+        Em 1883, o criptógrafo Auguste Kerckhoffs formulou, para fins militares, uma regra que virou
+        base da área: um sistema criptográfico deve continuar seguro <strong>mesmo que tudo sobre ele,
+        exceto a chave, seja de conhecimento do inimigo</strong>. A razão é prática. Algoritmos vazam,
+        são engenharia-reversa e acabam nas mãos de quem quer atacar. Chaves, por outro lado, podem
+        ser trocadas quando há suspeita de vazamento.
+      </p>
+      <p>
+        É por isso que os algoritmos que protegem a internet são <strong>públicos</strong> e passam
+        por anos de ataques de especialistas antes de virarem padrão. O AES, por exemplo, saiu de uma
+        competição aberta do NIST iniciada em 1997 e foi padronizado em 2001. Esconder o algoritmo não
+        aumenta a segurança, só impede que ele seja examinado.
+      </p>
+
+      <h2 id="simetrica-assimetrica">Criptografia simétrica e assimétrica</h2>
+      <h3>Uma chave para os dois lados</h3>
+      <p>
+        Na <strong>criptografia simétrica</strong>, quem cifra e quem decifra usam a <em>mesma</em>
+        chave. É o modelo mais antigo e o mais rápido. O padrão atual é o <strong>AES</strong>, com
+        chaves de 128 ou 256 bits, presente em praticamente todo disco, Wi-Fi e conexão segura que
+        você usa. Ele é eficiente o suficiente para cifrar vídeo em tempo real.
+      </p>
+      <p>
+        O problema da simétrica não está na cifra, e sim em um passo anterior: como as duas pessoas
+        combinam a chave se o único canal que têm é público? Mandar a chave pela mesma rede que se
+        quer proteger derrota o propósito.
+      </p>
+
+      <h3>Duas chaves, uma pública e outra privada</h3>
+      <p>
+        A <strong>criptografia assimétrica</strong> (ou de chave pública) resolveu isso nos anos
+        1970. Cada pessoa tem um par de chaves ligadas matematicamente. A <strong>chave pública</strong>
+        pode ser divulgada para todo mundo. A <strong>chave privada</strong> nunca sai do dono.
+        Pense em um cadeado aberto que você distribui: qualquer pessoa pode fechá-lo sobre uma
+        mensagem para você, mas só você tem a chave que abre.
+      </p>
+      <p>
+        O par também funciona ao contrário, e isso gera as <strong>assinaturas digitais</strong>: você
+        gera uma marca a partir do conteúdo e da sua chave <em>privada</em>, e qualquer um que tenha a
+        sua chave <em>pública</em> consegue verificar que a marca é autêntica e que o conteúdo não
+        mudou. É a versão digital da firma reconhecida, e protege integridade e autenticidade.
+      </p>
+      <ul>
+        <li><span><strong>RSA</strong> (1977): baseia-se na dificuldade de fatorar números grandes. Chaves de 2048 bits são comuns hoje.</span></li>
+        <li><span><strong>Curvas elípticas (ECC)</strong>: usam um problema diferente, o logaritmo discreto em curvas. Entregam um nível de segurança parecido com o do RSA com chaves muito menores, por exemplo 256 bits contra 3072. Por isso dominam em celulares e em TLS moderno.</span></li>
+        <li><span><strong>Diffie-Hellman</strong> (1976): um método para duas pessoas combinarem uma chave secreta em público. Aparece de novo na seção do HTTPS.</span></li>
+      </ul>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">Symmetric vs. Asymmetric Encryption</span>
+          <span class="fig-badge">Diagrama conceitual</span>
+        </div>
+        <svg class="dg" viewBox="0 0 480 340" role="img" aria-labelledby="f2t f2d">
+          <title id="f2t">Criptografia simétrica comparada com a assimétrica</title>
+          <desc id="f2d">Em cima, o modelo simétrico: Alice e Bob possuem a mesma chave K e trocam texto cifrado; a dificuldade é combinar essa chave com segurança. Embaixo, o modelo assimétrico: Alice cifra com a chave pública de Bob e só a chave privada dele decifra; Alice também pode assinar com a própria chave privada e Bob verifica com a pública dela.</desc>
+          <defs><marker id="f2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <text x="20" y="18" text-anchor="start" class="lbl">SIMÉTRICA: UMA CHAVE COMPARTILHADA (EX.: AES)</text>
+          <rect x="20" y="34" width="100" height="56" rx="6" class="box"/>
+          <text x="70" y="52" text-anchor="middle">Alice</text>
+          <text x="70" y="73" text-anchor="middle" class="mono">chave K</text>
+          <rect x="360" y="34" width="100" height="56" rx="6" class="box"/>
+          <text x="410" y="52" text-anchor="middle">Bob</text>
+          <text x="410" y="73" text-anchor="middle" class="mono">chave K</text>
+          <text x="240" y="50" text-anchor="middle" class="sm mute">texto cifrado com K</text>
+          <line x1="126" y1="62" x2="354" y2="62" class="ln" marker-end="url(#f2a)"/>
+          <text x="240" y="86" text-anchor="middle" class="sm acc">rápida, mas: como combinar K?</text>
+          <line x1="20" y1="120" x2="460" y2="120" class="axis"/>
+
+          <text x="20" y="144" text-anchor="start" class="lbl">ASSIMÉTRICA: PAR DE CHAVES (EX.: RSA, ECC)</text>
+          <rect x="16" y="160" width="116" height="116" rx="6" class="box"/>
+          <text x="74" y="180" text-anchor="middle">Alice</text>
+          <text x="74" y="206" text-anchor="middle" class="mono">pública de Bob</text>
+          <text x="74" y="246" text-anchor="middle" class="mono">privada dela</text>
+          <rect x="348" y="160" width="116" height="116" rx="6" class="box"/>
+          <text x="406" y="180" text-anchor="middle">Bob</text>
+          <text x="406" y="206" text-anchor="middle" class="mono">privada dele</text>
+          <text x="406" y="246" text-anchor="middle" class="mono">pública dela</text>
+          <text x="240" y="196" text-anchor="middle" class="sm mute">cifrar: pública de Bob</text>
+          <line x1="138" y1="206" x2="342" y2="206" class="ln" marker-end="url(#f2a)"/>
+          <text x="240" y="236" text-anchor="middle" class="sm mute">assinar: privada de Alice</text>
+          <line x1="138" y1="246" x2="342" y2="246" class="ln-acc" marker-end="url(#f2b)"/>
+          <text x="240" y="300" text-anchor="middle" class="sm acc">resolve a distribuição de chaves, mas é mais lenta</text>
+          <text x="240" y="324" text-anchor="middle" class="sm mute">na prática, as duas trabalham juntas</text>
+        </svg>
+        <figcaption>
+          No modelo simétrico, as duas pontas partilham um segredo. No assimétrico, a chave pública
+          fica à vista e a privada nunca sai do dono: uma serve para cifrar para alguém, a outra para
+          provar quem assinou. Nenhum dos dois é "melhor": cada um resolve um problema diferente.
+        </figcaption>
+      </figure>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Comparação entre criptografia simétrica e assimétrica</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Simétrica</th><th scope="col">Assimétrica</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Chaves</td><td>Uma, compartilhada</td><td>Um par: pública e privada</td></tr>
+            <tr><td class="strong">Velocidade</td><td>Muito rápida</td><td>Bem mais lenta</td></tr>
+            <tr><td class="strong">Problema principal</td><td>Como combinar a chave</td><td>Garantir de quem é a chave pública</td></tr>
+            <tr><td class="strong">Exemplos</td><td>AES, ChaCha20</td><td>RSA, ECC, Diffie-Hellman, assinaturas</td></tr>
+            <tr><td class="strong">Uso típico</td><td>Cifrar os dados em si</td><td>Combinar chaves e assinar</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Na prática, as duas trabalham juntas</h3>
+      <p>
+        Os sistemas reais não escolhem uma: eles combinam. A assimétrica é usada <em>uma vez</em>,
+        no começo, para as duas pontas chegarem a uma chave secreta compartilhada ou para provarem
+        identidade. A partir daí, a simétrica cifra o volume de dados, porque é ordens de grandeza
+        mais rápida. O HTTPS, o e-mail cifrado e os aplicativos de mensagem seguem esse desenho
+        híbrido.
+      </p>
+
+      <h2 id="matematica">A matemática por trás da segurança</h2>
+      <h3>Fácil de fazer, difícil de desfazer</h3>
+      <p>
+        Toda criptografia de chave pública se apoia em uma assimetria: operações que um computador
+        faz rápido, mas que ninguém sabe <em>desfazer</em> rápido. O exemplo clássico é multiplicar
+        dois números primos. Multiplicar é imediato:
+      </p>
+      <pre><code>61 * 53        # 3233, em um piscar de olhos</code></pre>
+      <p>
+        Já o caminho de volta, partindo de 3233 e descobrindo que ele vem de 61 × 53, exige
+        <em>procurar</em>. O método mais simples tenta divisores até a raiz quadrada:
+      </p>
+      <pre><code>def fatorar(n):
+    d = 2
+    while d * d &lt;= n:
+        if n % d == 0:
+            return d, n // d
+        d += 1
+    return n, 1
+
+print(fatorar(3233))   # (53, 61)</code></pre>
+      <p>
+        Com 3233, o laço roda 52 vezes. Agora imagine o número usado em uma chave RSA de 2048 bits,
+        que tem <strong>617 dígitos decimais</strong> e é produto de dois primos de cerca de 1024
+        bits. Essa busca ingênua precisaria de algo na ordem de 2<sup>1024</sup> tentativas, um
+        número incomparavelmente maior do que a quantidade de átomos do universo observável, que
+        costuma ser estimada em torno de 2<sup>266</sup>. Os métodos mais inteligentes, como o crivo de corpos de
+        números, são muito mais rápidos que a busca ingênua, mas continuam inviáveis nesse tamanho. O
+        maior número de teste do desafio RSA já fatorado por métodos clássicos é o RSA-250, com 829
+        bits, resolvido em 2020 com muito poder computacional.
+      </p>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">F</span>
+        <div class="callout-body">
+          <p class="callout-title">Fato</p>
+          <p class="callout-text">
+            Multiplicar primos é rápido; fatorar o produto, com os algoritmos clássicos conhecidos,
+            fica proibitivo a partir de certo tamanho.
+          </p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">?</span>
+        <div class="callout-body">
+          <p class="callout-title">Hipótese</p>
+          <p class="callout-text">
+            Que <em>não exista</em> um atalho clássico eficiente para fatorar. Ninguém provou isso.
+            A confiança vem de décadas de tentativas públicas e fracassadas de encontrar um.
+          </p>
+        </div>
+      </div>
+
+      <h3>Complexidade em uma página</h3>
+      <p>
+        Os cientistas da computação medem a "dificuldade" de um problema pelo modo como o trabalho
+        cresce quando a entrada cresce. Em problemas considerados <em>tratáveis</em>, dobrar o
+        tamanho da entrada multiplica o trabalho por um fator pequeno (por exemplo, por 4, se o
+        custo for quadrático). Em problemas considerados <em>intratáveis</em>, o trabalho cresce de
+        forma explosiva: cada bit a mais dobra o custo.
+      </p>
+      <p>
+        A segurança dos sistemas modernos é desenhada para que o atacante caia no segundo caso e o
+        usuário legítimo no primeiro. O detalhe honesto é que "difícil" aqui significa <em>nenhum
+        algoritmo eficiente é conhecido</em>, e não <em>provou-se que não existe</em>. Na maior parte
+        da criptografia, essa prova não existe, e é por isso que a área trabalha com margens
+        generosas e com a disposição de trocar algoritmos quando algo muda. A computação quântica é
+        exatamente uma dessas mudanças.
+      </p>
+
+      <h3>RSA em miniatura</h3>
+      <p>
+        Dá para ver o mecanismo do RSA com números pequenos, usando só aritmética de relógio (o
+        resto da divisão, <code>%</code>). Com os primos 61 e 53, o módulo é <code>n = 3233</code>. A
+        chave pública é <code>e = 17</code> (junto com <code>n</code>) e a privada é
+        <code>d = 2753</code>, calculada a partir dos primos. Cifrar é elevar a mensagem a
+        <code>e</code> e tomar o resto; decifrar é elevar a <code>d</code>:
+      </p>
+      <pre><code>n, e, d = 3233, 17, 2753
+
+mensagem = 65
+cifrada  = pow(mensagem, e, n)   # 2790
+volta    = pow(cifrada, d, n)    # 65</code></pre>
+      <p>
+        Quem vê <code>n</code> e <code>e</code> não consegue calcular <code>d</code> sem fatorar
+        <code>n</code>. Com 3233, qualquer um fatora. Com 617 dígitos, ninguém.
+      </p>
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">!</span>
+        <div class="callout-body">
+          <p class="callout-title">Isto não é RSA de verdade</p>
+          <p class="callout-text">
+            O RSA "de livro" acima é inseguro: a versão real exige preenchimento aleatório (OAEP
+            para cifrar, PSS para assinar) e primos gerados com cuidado. Nunca implemente isso para
+            proteger dados. Use uma biblioteca revisada.
+          </p>
+        </div>
+      </div>
+
+      <h3>Combinar uma chave sem se encontrar</h3>
+      <p>
+        O Diffie-Hellman usa a mesma ideia com outro truque: a troca de "tintas". Com números
+        pequenos, <code>p = 23</code> e <code>g = 5</code> são públicos. Alice escolhe em segredo
+        <code>a = 6</code> e publica <code>5<sup>6</sup> mod 23 = 8</code>. Bob escolhe
+        <code>b = 15</code> e publica <code>5<sup>15</sup> mod 23 = 19</code>. Cada um combina o que
+        recebeu com o próprio segredo e chega ao <strong>mesmo número</strong>: Alice calcula
+        <code>19<sup>6</sup> mod 23 = 2</code>, Bob calcula <code>8<sup>15</sup> mod 23 = 2</code>.
+        Quem escutou 23, 5, 8 e 19 ainda precisa descobrir <code>a</code> ou <code>b</code>, o
+        chamado <em>logaritmo discreto</em>, que em números grandes é o problema difícil da vez.
+      </p>
+
+      <h2 id="https">O que acontece quando acessamos um site HTTPS?</h2>
+      <p>
+        O cadeado no navegador resume uma conversa curta, feita pelo protocolo <strong>TLS</strong>
+        (versão 1.3, descrita no RFC 8446), que usa quase tudo o que apareceu até aqui. Simplificando
+        muito, em cinco passos:
+      </p>
+      <ol>
+        <li><span><strong>Abertura.</strong> O navegador manda um <em>ClientHello</em> com os algoritmos que aceita e a sua metade de uma troca de chaves Diffie-Hellman, gerada na hora e descartada depois.</span></li>
+        <li><span><strong>Resposta.</strong> O servidor devolve um <em>ServerHello</em> com a metade dele. A partir daqui, os dois já conseguem calcular a mesma chave de sessão, e tudo o que vem depois no handshake já vai cifrado.</span></li>
+        <li><span><strong>Identidade.</strong> O servidor envia o <strong>certificado</strong> do site, um documento que liga o nome do site a uma chave pública e é assinado por uma autoridade certificadora em que o navegador já confia. Ele prova que tem a chave privada correspondente assinando a conversa até ali (<em>CertificateVerify</em>).</span></li>
+        <li><span><strong>Conferência.</strong> Cada lado manda uma mensagem <em>Finished</em>, um código de integridade sobre tudo o que foi dito. Se alguém tivesse adulterado qualquer passo, a conferência falharia.</span></li>
+        <li><span><strong>Dados.</strong> A conversa segue cifrada com uma cifra simétrica autenticada, como AES-GCM ou ChaCha20-Poly1305, usando as chaves derivadas.</span></li>
+      </ol>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">Behind HTTPS</span>
+          <span class="fig-badge">Diagrama simplificado</span>
+        </div>
+        <svg class="dg" viewBox="0 0 480 410" role="img" aria-labelledby="f3t f3d">
+          <title id="f3t">Comunicação protegida entre navegador e servidor em TLS 1.3</title>
+          <desc id="f3d">Cinco trocas entre navegador e servidor. Primeiro, o navegador envia ClientHello com sua parte da troca de chaves. Segundo, o servidor responde com ServerHello e a sua parte; a partir daí ambos derivam as chaves da sessão. Terceiro, já cifrado, o servidor envia o certificado e a prova de posse da chave. Quarto, os dois trocam mensagens Finished. Quinto, os dados da aplicação trafegam cifrados nos dois sentidos.</desc>
+          <defs><marker id="f3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <rect x="20" y="12" width="100" height="34" rx="6" class="box-ink"/>
+          <text x="70" y="29" text-anchor="middle" class="on-ink">Navegador</text>
+          <rect x="360" y="12" width="100" height="34" rx="6" class="box-ink"/>
+          <text x="410" y="29" text-anchor="middle" class="on-ink">Servidor</text>
+          <line x1="70" y1="50" x2="70" y2="352" class="axis dash"/>
+          <line x1="410" y1="50" x2="410" y2="352" class="axis dash"/>
+
+          <text x="240" y="76" text-anchor="middle">1 · ClientHello + metade da troca de chaves</text>
+          <line x1="76" y1="88" x2="404" y2="88" class="ln" marker-end="url(#f3a)"/>
+
+          <text x="240" y="116" text-anchor="middle">2 · ServerHello + outra metade</text>
+          <line x1="404" y1="128" x2="76" y2="128" class="ln" marker-end="url(#f3a)"/>
+
+          <rect x="76" y="146" width="328" height="30" rx="6" class="box-acc"/>
+          <text x="240" y="161" text-anchor="middle" class="sm">os dois derivam a mesma chave de sessão</text>
+
+          <text x="240" y="204" text-anchor="middle">3 · certificado + prova de posse da chave</text>
+          <line x1="404" y1="216" x2="76" y2="216" class="ln-acc" marker-end="url(#f3b)"/>
+
+          <text x="240" y="244" text-anchor="middle">4 · Finished (nos dois sentidos)</text>
+          <line x1="76" y1="256" x2="404" y2="256" class="ln-acc" marker-end="url(#f3b)"/>
+          <line x1="404" y1="268" x2="76" y2="268" class="ln-acc" marker-end="url(#f3b)"/>
+
+          <text x="240" y="296" text-anchor="middle">5 · dados da aplicação (AES-GCM ou ChaCha20)</text>
+          <line x1="76" y1="308" x2="404" y2="308" class="ln-acc" marker-end="url(#f3b)"/>
+          <line x1="404" y1="320" x2="76" y2="320" class="ln-acc" marker-end="url(#f3b)"/>
+
+          <line x1="20" y1="374" x2="48" y2="374" class="ln"/>
+          <text x="56" y="374" text-anchor="start" class="sm mute">em claro</text>
+          <line x1="150" y1="374" x2="178" y2="374" class="ln-acc"/>
+          <text x="186" y="374" text-anchor="start" class="sm mute">cifrado</text>
+          <text x="20" y="398" text-anchor="start" class="acc">Assimétrica para combinar e autenticar; simétrica para o resto.</text>
+        </svg>
+        <figcaption>
+          O handshake do TLS 1.3, simplificado. Só os dois primeiros passos trafegam em claro; tudo
+          depois do ServerHello vai cifrado. Detalhes que o diagrama omite: extensões, resumo de
+          sessão e a verificação de revogação do certificado.
+        </figcaption>
+      </figure>
+
+      <h3>Por que confiar no certificado?</h3>
+      <p>
+        Cifrar a conversa não adianta se você estiver falando com o servidor errado. A autenticação
+        resolve isso com uma cadeia de assinaturas: o navegador traz uma lista de autoridades
+        certificadoras confiáveis, cada certificado de site é assinado por uma delas (ou por um
+        intermediário que ela assinou), e a verificação é só uma assinatura digital, a mesma ideia da
+        seção anterior. O ponto fraco passa a ser <em>quem</em> está na lista de confiança, e não a
+        matemática.
+      </p>
+      <p>
+        Uma propriedade do TLS 1.3 vale registrar: como a troca de chaves usa valores gerados a cada
+        conexão, o RFC afirma que os mecanismos de chave pública oferecem <strong>sigilo futuro</strong>
+        (<em>forward secrecy</em>). Se a chave privada do servidor vazar amanhã, as conversas gravadas
+        ontem <em>não</em> podem ser decifradas por causa dela. O sigilo futuro protege contra roubo de
+        chave. Ele não protege contra uma quebra do próprio Diffie-Hellman, e é nesse ponto que a
+        computação quântica entra.
+      </p>
+      <p class="dg-note">
+        O RFC 8446 é de agosto de 2018. A página do RFC Editor indica que ele foi substituído pelo
+        RFC 9846; o desenho geral aqui descrito é o do 8446, e a redação atual deve ser conferida no
+        documento mais recente.
+      </p>
+
+      <h2 id="quantica">A computação quântica representa uma ameaça?</h2>
+      <h3>Bits e qubits</h3>
+      <p>
+        Um bit vale 0 ou 1. Um <strong>qubit</strong> pode estar em uma combinação dos dois estados
+        (<em>superposição</em>), e vários qubits podem ficar entrelaçados. Um computador quântico
+        não é um computador comum "mais rápido" e também não testa todas as respostas ao mesmo
+        tempo: seus algoritmos organizam as operações de modo que as respostas erradas se
+        cancelem e a certa se reforce (<em>interferência</em>). Isso só funciona para problemas com
+        uma estrutura específica.
+      </p>
+
+      <h3>O estado atual das máquinas</h3>
+      <p>
+        Os processadores quânticos de hoje são ruidosos: os qubits perdem o estado rápido e as
+        operações têm erros. Rodar algoritmos longos exige <strong>correção de erros</strong>, que
+        usa muitos qubits físicos para formar um único qubit lógico confiável. Houve avanços reais
+        nessa direção: o Google divulgou em 2024 (e publicou na <em>Nature</em> em 2025) um experimento em que aumentar o
+        tamanho do código de correção <em>diminuiu</em> a taxa de erro, um marco chamado "abaixo do
+        limiar". Mas é um passo no caminho, não a chegada.
+      </p>
+      <p>
+        Um dado ajuda a calibrar. As demonstrações de fatoração com o algoritmo de Shor em hardware
+        real envolveram números minúsculos, como 15 e 21, e alguns desses experimentos usaram
+        circuitos simplificados com conhecimento prévio da resposta. Nenhuma máquina fatorou uma
+        chave RSA de uso real, nem chegou perto.
+      </p>
+
+      <h3>O algoritmo de Shor</h3>
+      <p>
+        Em 1994, Peter Shor mostrou que um computador quântico suficientemente grande e com correção
+        de erros poderia <strong>fatorar inteiros e resolver o logaritmo discreto em tempo
+        polinomial</strong>, isto é, de forma eficiente. Os dois são exatamente os problemas em que se
+        apoiam RSA, Diffie-Hellman e curvas elípticas.
+      </p>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">F</span>
+        <div class="callout-body">
+          <p class="callout-title">Fato</p>
+          <p class="callout-text">
+            O algoritmo de Shor existe, está demonstrado matematicamente e, rodando em uma máquina
+            adequada, quebraria RSA e ECC. <strong>Hoje não existe essa máquina</strong>, e nada
+            que está em uso na internet foi quebrado por computação quântica.
+          </p>
+        </div>
+      </div>
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">?</span>
+        <div class="callout-body">
+          <p class="callout-title">Hipótese</p>
+          <p class="callout-text">
+            Quando uma máquina assim existirá é incerto, e as estimativas vão mudando com o
+            progresso dos algoritmos. Em 2025, Craig Gidney estimou que fatorar um RSA de 2048 bits
+            exigiria menos de um milhão de qubits ruidosos e menos de uma semana, sob premissas
+            específicas de taxa de erro e de arquitetura. É menos do que estimativas anteriores, e
+            ainda é ordens de grandeza acima das máquinas atuais.
+          </p>
+        </div>
+      </div>
+
+      <h3>Quem sofre e quem não sofre</h3>
+      <p>
+        O impacto não é igual para todo mundo. O outro algoritmo quântico relevante, o de Grover
+        (1996), acelera buscas, mas só de forma <em>quadrática</em>: uma chave de 256 bits passa a
+        oferecer algo equivalente a 128 bits contra um atacante quântico. Isso se resolve com chaves
+        maiores, sem trocar de algoritmo.
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Impacto esperado da computação quântica por tipo de criptografia</caption>
+          <thead>
+            <tr><th scope="col">Tipo</th><th scope="col">Exemplos</th><th scope="col">Algoritmo quântico</th><th scope="col">Efeito</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">Assimétrica</td><td>RSA, Diffie-Hellman, ECC</td><td>Shor</td><td>Quebra total, se a máquina existir. Precisa ser substituída.</td></tr>
+            <tr><td class="strong">Simétrica</td><td>AES</td><td>Grover</td><td>Margem reduzida pela metade. AES-256 segue forte.</td></tr>
+            <tr><td class="strong">Hashes</td><td>SHA-256, SHA-3</td><td>Grover</td><td>Efeito limitado. Saídas maiores compensam.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Por isso, a pergunta do título tem uma resposta em duas camadas: <strong>sim</strong>, é uma
+        ameaça séria a uma família específica de algoritmos, a de chave pública; e <strong>não</strong>,
+        não é o fim da criptografia nem hoje algo capaz de abrir o que circula na rede.
+      </p>
+
+      <h2 id="harvest">Harvest now, decrypt later</h2>
+      <p>
+        Há um detalhe que faz o risco ser presente, mesmo sem a máquina: um adversário com acesso à
+        rede pode <strong>gravar hoje</strong> tráfego cifrado e <strong>guardá-lo</strong> até que
+        exista tecnologia para abri-lo. A estratégia é chamada de <em>harvest now, decrypt later</em>
+        (colher agora, decifrar depois). O que protegia o dado na época deixa de proteger no futuro.
+      </p>
+      <p>
+        Quem deve se preocupar é quem lida com informação que precisa continuar secreta por muito
+        tempo. Uma regra de bolso, atribuída ao pesquisador Michele Mosca, resume o raciocínio: se
+        o tempo que o dado precisa ficar em segredo <strong>mais</strong> o tempo que a organização
+        leva para migrar for <strong>maior</strong> do que o tempo até existir uma máquina capaz, o
+        dado já está em risco hoje.
+      </p>
+      <ul>
+        <li><span><strong>Dados financeiros e fiscais:</strong> documentos contábeis, extratos e contratos têm prazos de guarda de anos, e o sigilo importa durante todo esse tempo.</span></li>
+        <li><span><strong>Informação governamental:</strong> segredos de Estado e dados de cidadãos costumam ter décadas de sensibilidade.</span></li>
+        <li><span><strong>Saúde e dados pessoais:</strong> um prontuário não perde sensibilidade em cinco anos.</span></li>
+        <li><span><strong>Arquivos confidenciais de longo prazo:</strong> propriedade intelectual, acordos e backups de acervos.</span></li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">!</span>
+        <div class="callout-body">
+          <p class="callout-title">Risco futuro</p>
+          <p class="callout-text">
+            O risco é condicional: depende de existir a máquina e de o atacante já ter coletado o
+            dado. O que ele afeta é o <strong>estabelecimento de chave</strong> (Diffie-Hellman, ECC,
+            RSA): se a troca for quebrada depois, a chave de sessão é recuperada e o AES que cifrou a
+            conversa deixa de proteger. O próprio AES-256, por si, segue considerado resistente.
+          </p>
+        </div>
+      </div>
+      <p>
+        Esse é o motivo de a migração para a criptografia pós-quântica começar <em>antes</em> da
+        ameaça: quem espera a máquina aparecer já chega atrasado para tudo o que foi gravado nesse
+        intervalo. Um sinal de que o raciocínio já virou política: em página atualizada em
+        dezembro de 2026, o NIST afirma que os novos padrões podem e devem ser colocados em uso
+        agora.
+      </p>
+
+      <h2 id="pos-quantica">Criptografia pós-quântica</h2>
+      <p>
+        A <strong>criptografia pós-quântica</strong> (PQC) não usa computadores quânticos: são
+        algoritmos comuns, rodando em máquinas comuns, baseados em problemas matemáticos para os
+        quais não se conhece ataque eficiente nem clássico nem quântico. Ela não deve ser confundida
+        com <em>criptografia quântica</em>, como a distribuição quântica de chaves, que é outra coisa.
+      </p>
+
+      <h3>Reticulados em uma imagem</h3>
+      <p>
+        A família mais adotada se baseia em <strong>reticulados</strong> (<em>lattices</em>). Imagine
+        uma grade regular de pontos, como as casas de um tabuleiro, só que em centenas de dimensões,
+        gerada por vetores "tortos". Dado um ponto qualquer do espaço, achar o ponto da grade mais
+        próximo dele é fácil se você conhece uma boa base de vetores (a chave privada) e dificílimo
+        se só tem uma base ruim (a chave pública). Os problemas formais por trás disso, como o
+        <em>Learning With Errors</em>, são estudados há décadas e, até hoje, não têm ataque quântico
+        eficiente conhecido. Como no restante da criptografia, isso é uma hipótese bem testada, não um
+        teorema.
+      </p>
+
+      <h3>Os padrões do NIST</h3>
+      <p>
+        Em 2016, o NIST abriu um processo público, aberto a submissões de todo o mundo, para escolher
+        algoritmos resistentes a ataques quânticos. Em agosto de 2024, publicou os três primeiros
+        padrões:
+      </p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden">Os três primeiros padrões pós-quânticos do NIST</caption>
+          <thead>
+            <tr><th scope="col">Padrão</th><th scope="col">Nome</th><th scope="col">Para quê</th><th scope="col">Base matemática</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="strong">FIPS&nbsp;203</td><td>ML-KEM (antes, Kyber)</td><td>Combinar chaves (encapsulamento)</td><td>Reticulados</td></tr>
+            <tr><td class="strong">FIPS&nbsp;204</td><td>ML-DSA (antes, Dilithium)</td><td>Assinaturas digitais</td><td>Reticulados</td></tr>
+            <tr><td class="strong">FIPS&nbsp;205</td><td>SLH-DSA (antes, SPHINCS+)</td><td>Assinaturas, como alternativa conservadora</td><td>Funções hash</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        O <strong>SLH-DSA</strong> merece destaque: sua segurança depende só de propriedades de
+        funções hash, não de reticulados. Se um dia aparecer um ataque contra reticulados, ele seria
+        uma espécie de apólice de seguro. O custo são assinaturas bem maiores e mais lentas.
+      </p>
+      <p>
+        O processo continua. O NIST selecionou o <strong>HQC</strong> em março de 2025, baseado em
+        códigos corretores de erros, como um segundo mecanismo de troca de chaves, e informa que a
+        padronização do Falcon (para assinaturas) segue em andamento. Em outubro de 2026, o NIST
+        publicou a versão final do relatório IR 8547, sobre a transição, e declara que removerá
+        algoritmos vulneráveis a computadores quânticos de seus padrões até 2035, com sistemas de
+        alto risco migrando bem antes.
+      </p>
+
+      <figure class="fig">
+        <div class="fig-head">
+          <span class="fig-title">The Post-Quantum Transition</span>
+          <span class="fig-badge">Linha do tempo</span>
+        </div>
+        <svg class="dg" viewBox="0 0 480 360" role="img" aria-labelledby="f4t f4d">
+          <title id="f4t">A transição da criptografia clássica para a pós-quântica</title>
+          <desc id="f4d">Linha do tempo de 1990 a 2040 com quatro marcos: 1994, Shor publica o algoritmo; 2016, o NIST abre o processo de padronização; 2024, publicação dos FIPS 203, 204 e 205; 2035, meta do NIST para remover algoritmos vulneráveis dos seus padrões. Abaixo, três faixas: a criptografia clássica em uso, um período de modo híbrido e os padrões pós-quânticos, que começam em 2024.</desc>
+          <line x1="20" y1="150" x2="460" y2="150" class="axis"/>
+          <line x1="55" y1="150" x2="55" y2="142" class="ln"/>
+          <circle cx="55" cy="150" r="5" class="box-ink"/>
+          <text x="20" y="96" text-anchor="start" class="sm acc">1994</text>
+          <text x="20" y="114" text-anchor="start">Shor publica</text>
+          <text x="20" y="130" text-anchor="start">o algoritmo</text>
+          <line x1="249" y1="150" x2="249" y2="142" class="ln"/>
+          <circle cx="249" cy="150" r="5" class="box-ink"/>
+          <text x="249" y="96" text-anchor="middle" class="sm acc">2016</text>
+          <text x="249" y="114" text-anchor="middle">NIST abre o</text>
+          <text x="249" y="130" text-anchor="middle">processo</text>
+          <line x1="319" y1="150" x2="319" y2="172" class="ln-acc"/>
+          <circle cx="319" cy="150" r="5" class="box-acc"/>
+          <text x="319" y="184" text-anchor="middle" class="sm acc">2024</text>
+          <text x="319" y="202" text-anchor="middle">FIPS 203, 204, 205</text>
+          <line x1="416" y1="150" x2="416" y2="142" class="ln"/>
+          <circle cx="416" cy="150" r="5" class="box-ink"/>
+          <text x="460" y="96" text-anchor="end" class="sm acc">2035</text>
+          <text x="460" y="114" text-anchor="end">NIST remove</text>
+          <text x="460" y="130" text-anchor="end">os vulneráveis</text>
+
+          <rect x="20" y="236" width="396" height="26" rx="4" class="box"/>
+          <text x="30" y="249" text-anchor="start" class="sm">Clássico: RSA, ECC, Diffie-Hellman</text>
+          <text x="310" y="283" text-anchor="end" class="sm mute">Modo híbrido</text>
+          <rect x="319" y="272" width="97" height="22" rx="4" class="box-acc"/>
+          <text x="310" y="307" text-anchor="end" class="sm mute">Padrões pós-quânticos</text>
+          <rect x="319" y="296" width="141" height="22" rx="4" class="box-ink"/>
+          <text x="20" y="346" text-anchor="start" class="acc">Dados gravados hoje valem depois: a transição começa antes.</text>
+        </svg>
+        <figcaption>
+          Marcos, não previsão. As datas vêm do artigo de Shor, do início do processo do NIST, dos
+          FIPS 203 a 205 e da meta de 2035 declarada pelo NIST. O diagrama não estima quando haverá um
+          computador quântico capaz de quebrar RSA, porque isso ainda é incerto. O modo híbrido combina
+          um algoritmo clássico e um pós-quântico, de modo que o conjunto resista se qualquer um falhar.
+        </figcaption>
+      </figure>
+
+      <h3>O desafio de migrar o que já existe</h3>
+      <p>
+        Trocar um algoritmo parece simples no papel e custa caro na prática. Os obstáculos que
+        aparecem em quase todo relato sobre o tema:
+      </p>
+      <ul>
+        <li><span><strong>Inventário.</strong> Muita organização não sabe onde usa criptografia de chave pública: certificados, VPNs, firmware, bibliotecas, dispositivos de terceiros. Não dá para trocar o que não se enxerga.</span></li>
+        <li><span><strong>Tamanho.</strong> Chaves e assinaturas pós-quânticas são maiores do que as de curvas elípticas, o que pressiona protocolos, certificados e dispositivos com pouca memória.</span></li>
+        <li><span><strong>Legado e ciclo de vida.</strong> Equipamentos industriais, cartões e dispositivos embarcados duram décadas e nem sempre aceitam atualização.</span></li>
+        <li><span><strong>Agilidade criptográfica.</strong> Sistemas que trocam algoritmos por configuração, sem reescrever tudo, migram mais rápido. É uma boa prática independentemente da ameaça quântica.</span></li>
+        <li><span><strong>Modo híbrido.</strong> Combinar um algoritmo clássico com um pós-quântico reduz o risco de apostar tudo em algoritmos jovens. O NIST reconhece essa opção, e ela é mais custosa em computação e em tamanho.</span></li>
+      </ul>
+
+      <h2 id="experimento">Experimento: cifrar, resumir, assinar</h2>
+      <p>
+        Um pequeno script em Python mostra, com dados fictícios, os conceitos principais: cifrar e
+        decifrar uma mensagem, ver o efeito de uma pequena alteração em um hash e assinar e verificar.
+        O código completo está no repositório do site:
+        <a href="https://github.com/Oceanthief/victor-ramos-site/blob/main/scripts/cripto_demo.py" target="_blank" rel="noopener"><code>scripts/cripto_demo.py</code></a>.
+        Ele usa a biblioteca <code>cryptography</code> e o módulo <code>hashlib</code>, ambos
+        revisados e mantidos por comunidades grandes. <strong>Nenhum algoritmo foi escrito à mão.</strong>
+      </p>
+
+      <div class="callout">
+        <span class="callout-mark" aria-hidden="true">!</span>
+        <div class="callout-body">
+          <p class="callout-title">Demonstração educacional, não implementação de produção</p>
+          <p class="callout-text">
+            Aqui as chaves vivem na memória e somem ao fim do programa. Em produção, as chaves ficam
+            em um cofre ou serviço de gestão de chaves, têm rotação, controle de acesso e backup,
+            e o protocolo ao redor (TLS, por exemplo) já existe pronto. O código mostra o <em>conceito</em>.
+          </p>
+        </div>
+      </div>
+
+      <h3>1. Cifragem e decifragem (AES-256-GCM)</h3>
+      <pre><code>import os
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+mensagem = "Transferir R$ 100,00 para Maria (dados fictícios)".encode("utf-8")
+
+chave = AESGCM.generate_key(bit_length=256)   # 32 bytes aleatórios
+nonce = os.urandom(12)                        # único por mensagem
+cifrado = AESGCM(chave).encrypt(nonce, mensagem, None)
+print(AESGCM(chave).decrypt(nonce, cifrado, None).decode())
+
+adulterado = bytearray(cifrado)
+adulterado[0] ^= 1                            # um bit alterado no caminho
+AESGCM(chave).decrypt(nonce, bytes(adulterado), None)   # levanta InvalidTag</code></pre>
+      <p>
+        O modo GCM é uma cifra <em>autenticada</em>: além de esconder o conteúdo, ele detecta
+        qualquer alteração. Trocar um único bit faz a decifragem falhar com <code>InvalidTag</code>
+        em vez de devolver lixo. É confidencialidade e integridade juntas. A regra do
+        <code>nonce</code> é importante: <strong>nunca o reutilize com a mesma chave</strong>.
+      </p>
+
+      <h3>2. Hash e o efeito avalanche (SHA-256)</h3>
+      <pre><code>import hashlib
+
+h1 = hashlib.sha256(b"Pagar R$ 100,00").digest()
+h2 = hashlib.sha256(b"Pagar R$ 900,00").digest()
+bits = sum(bin(a ^ b).count("1") for a, b in zip(h1, h2))
+print(bits)   # 125 de 256 bits diferentes</code></pre>
+      <p>
+        Uma função hash resume qualquer entrada em 256 bits. Trocar <code>1</code> por <code>9</code>
+        mudou 125 dos 256 bits, cerca da metade, o que se espera de uma função bem desenhada. É o
+        <em>efeito avalanche</em>: não há como "chegar perto" de um hash alterando pouco a entrada. Isso
+        torna o hash útil como impressão digital de um conteúdo.
+      </p>
+      <p>
+        Já usei essa ideia em outro texto do Lab, com outra finalidade: em
+        <a href="idempotencia-automacoes.html">Idempotência: como impedir que uma automação processe a mesma informação duas vezes</a>
+        (<a href="https://github.com/Oceanthief/victor-ramos-site/blob/main/posts/idempotencia-automacoes.html" target="_blank" rel="noopener">código-fonte no GitHub</a>),
+        o SHA-256 gera a chave que identifica uma linha de extrato. Lá o hash <em>identifica</em>; aqui
+        ele serve de base para <em>proteger</em> a integridade.
+      </p>
+
+      <h3>3. Assinatura digital (Ed25519)</h3>
+      <pre><code>from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+privada = Ed25519PrivateKey.generate()
+publica = privada.public_key()
+assinatura = privada.sign(mensagem)
+
+publica.verify(assinatura, mensagem)          # passa em silêncio
+try:
+    publica.verify(assinatura, mensagem.replace(b"100", b"900"))
+except InvalidSignature:
+    print("assinatura inválida")</code></pre>
+      <p>
+        Quem tem a chave pública consegue verificar que a assinatura foi feita pela chave privada
+        correspondente e que o conteúdo é exatamente o mesmo. Mudar de R$ 100 para R$ 900 invalida
+        tudo. É a autenticidade e a integridade do boleto da abertura, sem que ninguém precise
+        compartilhar um segredo.
+      </p>
+      <p class="dg-note">
+        Saída real da execução em 22/12/2026, com a versão 50.0.0 da <code>cryptography</code>: a
+        decifragem funcionou, o byte adulterado foi recusado com <code>InvalidTag</code>, os dois hashes
+        diferiram em 125 de 256 bits e a assinatura alterada foi rejeitada. Os valores cifrados mudam a
+        cada execução, porque a chave e o <code>nonce</code> são aleatórios; o hash é sempre o mesmo para
+        a mesma entrada.
+      </p>
+      <p>
+        Fora do escopo, de propósito: este experimento não implementa nenhum algoritmo pós-quântico.
+        Quem quiser testar o ML-KEM deve usar uma biblioteca mantida e atual, e não código copiado de
+        um artigo.
+      </p>
+
+      <h2 id="fechamento">Em um parágrafo</h2>
+      <blockquote>
+        A criptografia moderna não esconde o método: ela aposta em problemas matemáticos fáceis de
+        executar e caríssimos de reverter, usa algoritmos públicos e examinados por anos, combina
+        chaves públicas para o começo da conversa com chaves compartilhadas para o resto e mede
+        seu risco pelo tempo que o dado precisa durar em segredo. A computação quântica ameaça uma
+        família específica de algoritmos, não toda a criptografia, e a resposta já tem padrões
+        publicados. O trabalho que sobra é de engenharia: inventariar, trocar e manter a agilidade
+        de trocar de novo.
+      </blockquote>
+      <p>
+        Há uma ideia por trás disso que serve para além do tema. A segurança digital não é um
+        estado que se alcança, mas um acordo entre a matemática disponível, a engenharia que a
+        implementa e a tecnologia dos atacantes, e cada um desses três muda. Foi assim da cifra de
+        César ao RSA, e provavelmente será assim da transição pós-quântica para o que vier depois.
+        Confiar na criptografia, nesse sentido, é confiar em um processo aberto de teste e correção,
+        e não em um segredo.
+      </p>
+
+      <h2 id="referencias">Referências</h2>
+      <p>
+        Consultadas para sustentar afirmações específicas. As páginas do NIST e do RFC Editor foram
+        lidas em 22/12/2026.
+      </p>
+      <h3>Livros</h3>
+      <ol>
+        <li><span>Wong, D. <em>Real-World Cryptography</em>. Manning, 2021. Visão prática de primitivas, TLS e criptografia pós-quântica.</span></li>
+        <li><span>Aumasson, J.-P. <em>Serious Cryptography</em>. No Starch Press, 2017. Funcionamento de cifras, hashes, RSA e curvas elípticas.</span></li>
+        <li><span>Singh, S. <em>The Code Book</em>. Doubleday, 1999. História da criptografia, de César à Enigma e à chave pública.</span></li>
+        <li><span>Katz, J.; Lindell, Y. <em>Introduction to Modern Cryptography</em>. 3ª ed. CRC Press, 2020. Fundamentos formais, princípio de Kerckhoffs e noções de segurança.</span></li>
+      </ol>
+      <h3>Fontes técnicas</h3>
+      <ol start="5">
+        <li><span>NIST. <em>Post-Quantum Cryptography</em> (projeto). Em <a href="https://csrc.nist.gov/Projects/Post-Quantum-Cryptography" target="_blank" rel="noopener">csrc.nist.gov</a>. FIPS 203, 204 e 205, Falcon em padronização e a meta de 2035.</span></li>
+        <li><span>NIST. <em>What Is Post-Quantum Cryptography?</em> Em <a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography" target="_blank" rel="noopener">nist.gov</a>. Explicação geral e distinção entre PQC e criptografia quântica.</span></li>
+        <li><span>NIST. <em>NIST IR 8547: Transition to Post-Quantum Cryptography Standards</em>, versão final de outubro de 2026. Em <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener">csrc.nist.gov</a>.</span></li>
+        <li><span>NIST. <em>HQC Announced as a 4th Round Selection</em>, março de 2025. Em <a href="https://csrc.nist.gov/news/2025/hqc-announced-as-a-4th-round-selection" target="_blank" rel="noopener">csrc.nist.gov</a>.</span></li>
+        <li><span>Rescorla, E. <em>The Transport Layer Security (TLS) Protocol Version 1.3</em>. RFC 8446, IETF, agosto de 2018. Em <a href="https://www.rfc-editor.org/rfc/rfc8446" target="_blank" rel="noopener">rfc-editor.org</a>. Handshake, sigilo futuro e cifras AEAD. A página indica sua substituição pelo RFC 9846.</span></li>
+        <li><span>Shor, P. W. "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer". <em>SIAM Journal on Computing</em>, 26(5), 1997 (apresentado em 1994).</span></li>
+        <li><span>Gidney, C. <em>How to factor 2048 bit RSA integers with less than a million noisy qubits</em>. arXiv:2505.15917, 2025. Em <a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">arxiv.org</a>. As premissas (taxa de erro, ciclo, arquitetura) estão no resumo do artigo.</span></li>
+        <li><span>Google Quantum AI. "Quantum error correction below the surface code threshold". <em>Nature</em>, 638, 2025. arXiv:2408.13687. Em <a href="https://arxiv.org/abs/2408.13687" target="_blank" rel="noopener">arxiv.org</a>.</span></li>
+        <li><span>Monz, T. et al. "Realization of a scalable Shor algorithm". arXiv:1507.08852, 2015. Em <a href="https://arxiv.org/abs/1507.08852" target="_blank" rel="noopener">arxiv.org</a>. Fatoração do 15 com a versão escalável do algoritmo.</span></li>
+        <li><span>Smolin, J.; Smith, G.; Vargo, A. "Pretending to factor large numbers on a quantum computer". arXiv:1301.7007, 2013. Em <a href="https://arxiv.org/abs/1301.7007" target="_blank" rel="noopener">arxiv.org</a>. Por que certas demonstrações com circuitos compilados provam pouco.</span></li>
+      </ol>
+      <p class="dg-note">
+        Observação sobre as fontes: os livros foram usados como fundamentação conceitual, sem
+        citação de páginas. O Kerckhoffs (1883), o AES (competição de 1997, padrão de 2001), o Diffie-Hellman
+        (1976), o RSA (1977), o Grover (1996) e o RSA-250 (2020) são fatos históricos e técnicos
+        amplamente documentados, e não foram relidos nas fontes primárias para este texto.
+      </p>
+
+      <hr/>
+      <p><a href="../blog.html" class="arrow-link">← Voltar para o Lab</a></p>
+
+    </article>
+  </div>
+</main>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
