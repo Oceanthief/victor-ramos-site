@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Uma discussão sobre regras, probabilidades, decisões de arquitetura e o custo de introduzir complexidade onde ela não é necessária, com um experimento sobre classificação de movimentações bancárias."/>
+  <meta name="description" content="Uma discussão sobre regras, probabilidades, decisões de arquitetura e o custo de introduzir complexidade onde ela não é necessária, com um experimento sobre classificação de movimentações bancárias por regras."/>
   <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/determinismo-vs-probabilismo.html"/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Determinismo vs. Probabilismo: por que nem todo problema precisa de inteligência artificial"/>
@@ -113,9 +113,8 @@
       </div>
 
       <p>
-        Este texto não é contra inteligência artificial. Eu uso ferramentas de IA no trabalho, e o
-        experimento mais abaixo chama um modelo de linguagem de verdade. É um texto sobre a ordem das
-        perguntas: entender o problema antes de escolher a ferramenta.
+        Este texto não é contra inteligência artificial. Eu uso ferramentas de IA no trabalho. É um texto
+        sobre a ordem das perguntas: entender o problema antes de escolher a ferramenta.
       </p>
 
       <h2 id="determinismo">Determinismo</h2>
@@ -205,7 +204,7 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
       <ul>
         <li><span><strong>Incerteza do mundo não é aleatoriedade do código.</strong> A função da maratona é determinística e a pergunta é incerta.</span></li>
         <li><span><strong>Um modelo treinado é uma função.</strong> Uma regressão logística de fraude, depois de treinada, devolve a mesma probabilidade para a mesma entrada. Ela é probabilística no que diz (a saída é uma probabilidade) e determinística em como calcula.</span></li>
-        <li><span><strong>Modelos de linguagem sorteiam.</strong> Eles geram texto escolhendo entre as próximas palavras mais prováveis. Dá para reduzir esse sorteio, mas não dá para presumir que a mesma pergunta renderá sempre a mesma resposta. Por isso o experimento abaixo mede isso, em vez de supor.</span></li>
+        <li><span><strong>Modelos de linguagem sorteiam.</strong> Eles geram texto escolhendo entre as próximas palavras mais prováveis. Dá para reduzir esse sorteio, mas não dá para presumir que a mesma pergunta renderá sempre a mesma resposta. Por isso, no experimento, isso aparece como algo a medir, e não como suposição.</span></li>
       </ul>
 
       <div class="data-table-wrap">
@@ -321,9 +320,9 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
           </thead>
           <tbody>
             <tr><td class="strong">Custo</td><td>Praticamente zero por linha; o custo está em escrever e manter</td><td>Pago por token, a cada linha, a cada execução</td></tr>
-            <tr><td class="strong">Latência</td><td>Local, em milissegundos</td><td>Uma chamada de rede por linha (medida no experimento)</td></tr>
+            <tr><td class="strong">Latência</td><td>Local, em milissegundos</td><td>Uma chamada de rede por linha</td></tr>
             <tr><td class="strong">Precisão</td><td>Alta no que cobre, nenhuma no que não cobre</td><td>Cobre quase tudo; erra de forma menos previsível</td></tr>
-            <tr><td class="strong">Reprodutibilidade</td><td>Total</td><td>Não garantida (medida no experimento)</td></tr>
+            <tr><td class="strong">Reprodutibilidade</td><td>Total</td><td>Não garantida</td></tr>
             <tr><td class="strong">Auditabilidade</td><td>Cada resposta aponta a regra</td><td>A explicação é gerada, não é o rastro da decisão</td></tr>
             <tr><td class="strong">Manutenção</td><td>Lista de regras que cresce e precisa de dono</td><td>Prompt, versão do modelo e avaliação contínua</td></tr>
             <tr><td class="strong">Privacidade</td><td>O dado fica na máquina</td><td>Descrições com nomes e CNPJs de terceiros saem para um serviço externo</td></tr>
@@ -535,15 +534,18 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
 
       <h2 id="experimento">O experimento</h2>
       <p>
-        Dizer que regras são baratas e modelos são caros é fácil. Para ver quanto, comparei três
-        abordagens em 1.000 movimentações <strong>sintéticas</strong>, com um plano de contas fictício de 17 contas
-        e gabarito fixado na geração. Não há nenhum dado de cliente. O código e os dados estão no
+        Dizer que regras são baratas e que modelos custam mais é fácil. Eu queria ver isso medido, então
+        desenhei uma comparação de três abordagens sobre 1.000 movimentações <strong>sintéticas</strong>, com um plano de contas
+        fictício de 17 contas e gabarito fixado na geração. Não há nenhum dado de cliente. Executei a
+        primeira. As duas que usam um modelo de linguagem têm código pronto no repositório, mas
+        <strong>não foram executadas</strong>, e por isso este texto não traz número nenhum sobre elas.
+        O código e os dados estão no
         <a href="https://github.com/Oceanthief/determinismo-experimento" target="_blank" rel="noopener">repositório do experimento</a>.
       </p>
       <ul>
-        <li><span><strong>A, regras:</strong> expressões regulares por conceito. O que não casa fica sem classificação.</span></li>
-        <li><span><strong>B, modelo de linguagem:</strong> o modelo recebe descrição, valor e sinal, e escolhe uma conta ou <code>REVISAO</code>.</span></li>
-        <li><span><strong>C, híbrido:</strong> regras primeiro; só o que sobrou vai ao modelo; a resposta passa pela validação (conta existe e sinal compatível); o que falhar vai para revisão humana.</span></li>
+        <li><span><strong>A, regras (executada):</strong> expressões regulares por conceito. O que não casa fica sem classificação.</span></li>
+        <li><span><strong>B, modelo de linguagem (não executada):</strong> o modelo recebe descrição, valor e sinal, e escolhe uma conta ou <code>REVISAO</code>.</span></li>
+        <li><span><strong>C, híbrido (não executada):</strong> regras primeiro; só o que sobrou vai ao modelo; a resposta passa pela validação (conta existe e sinal compatível); o que falhar vai para revisão humana.</span></li>
       </ul>
 
       <h3>Como os dados foram feitos</h3>
@@ -586,7 +588,28 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
         que é o comportamento esperado: nenhuma ambígua e nenhuma inédita foi respondida. Em três execuções, as
         respostas foram idênticas, e as 1.000 linhas levaram cerca de 0,03 segundo no total.
       </p>
-      <!--EXPERIMENTO-LLM-->
+      <h3>O que falta medir (B e C)</h3>
+      <p>
+        O resultado de A mostra onde a pergunta do texto se coloca: 34,3% das linhas ficaram sem resposta,
+        incluindo todas as ambíguas e todas as inéditas. Para B e C, o plano mede, nas mesmas 1.000
+        linhas: cobertura, precisão sobre o que respondeu, <strong>erro silencioso</strong> (respondeu errado sem
+        avisar), fração enviada à revisão humana, tempo, custo (tokens pelo preço público do modelo) e
+        consistência em três execuções da mesma entrada.
+      </p>
+      <p>
+        As hipóteses foram escritas antes de qualquer execução, em um arquivo do repositório. São
+        expectativas, não resultados:
+      </p>
+      <ul>
+        <li><span>O modelo puro responde quase tudo, e nas ambíguas responde com segurança onde o texto não define a conta.</span></li>
+        <li><span>O híbrido reduz o erro silencioso em relação ao modelo puro, porque o modelo vê menos linhas e a validação barra respostas incompatíveis com o sinal.</span></li>
+        <li><span>O modelo custa mais e demora mais do que as regras por ordens de grandeza, e não repete a resposta de forma perfeita.</span></li>
+        <li><span>Nas ambíguas, nenhuma abordagem acerta de forma confiável; o comportamento correto é pedir revisão.</span></li>
+      </ul>
+      <p>
+        Se um dia isso rodar e contrariar alguma delas, o texto muda. Enquanto isso, trate essas quatro linhas
+        como o que eu espero, e não como o que descobri.
+      </p>
 
       <p class="dg-note">
         Limites. Os dados são sintéticos e o resultado vale para este gerador; dados reais têm outras
