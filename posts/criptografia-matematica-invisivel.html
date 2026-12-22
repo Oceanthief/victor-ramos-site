@@ -123,7 +123,7 @@
           <span class="fig-title">The Anatomy of Encryption</span>
           <span class="fig-badge">Diagrama conceitual</span>
         </div>
-        <svg class="dg" viewBox="0 0 480 330" role="img" aria-labelledby="f1t f1d">
+        <svg class="dg" viewBox="0 0 480 336" role="img" aria-labelledby="f1t f1d">
           <title id="f1t">Anatomia da criptografia: mensagem, chave, cifragem e decifragem</title>
           <desc id="f1d">Em cima, a mensagem entra em uma etapa de cifragem que usa uma chave e produz o texto cifrado. O texto cifrado atravessa um canal público, onde qualquer pessoa pode copiá-lo. Embaixo, a etapa de decifragem usa a chave correspondente e devolve a mensagem original.</desc>
           <defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
@@ -141,7 +141,7 @@
           <line x1="226" y1="104" x2="226" y2="90" class="ln-acc" marker-end="url(#f1b)"/>
 
           <line x1="20" y1="166" x2="460" y2="166" class="axis dash"/>
-          <text x="240" y="158" text-anchor="middle" class="sm mute">canal público: qualquer um pode copiar</text>
+          <text x="240" y="156" text-anchor="middle" class="sm mute">canal público: qualquer um pode copiar</text>
           <line x1="386" y1="90" x2="386" y2="196" class="ln" marker-end="url(#f1a)"/>
 
           <text x="20" y="188" text-anchor="start" class="lbl">DESTINATÁRIO</text>
@@ -156,7 +156,7 @@
           <rect x="176" y="270" width="100" height="32" rx="6" class="box"/>
           <text x="226" y="286" text-anchor="middle" class="mono">chave K'</text>
           <line x1="226" y1="268" x2="226" y2="254" class="ln-acc" marker-end="url(#f1b)"/>
-          <text x="20" y="318" text-anchor="start" class="acc">O algoritmo é público. O segredo é a chave.</text>
+          <text x="20" y="322" text-anchor="start" class="acc">O algoritmo é público. O segredo é a chave.</text>
         </svg>
         <figcaption>
           O ciclo completo: a mensagem vira texto cifrado com o auxílio de uma chave, atravessa um canal
@@ -294,14 +294,14 @@ print(cesar("ATACAR AO AMANHECER", 3))   # DWDFDU DR DPDQKHFHU</code></pre>
           <desc id="f2d">Em cima, o modelo simétrico: Alice e Bob possuem a mesma chave K e trocam texto cifrado; a dificuldade é combinar essa chave com segurança. Embaixo, o modelo assimétrico: Alice cifra com a chave pública de Bob e só a chave privada dele decifra; Alice também pode assinar com a própria chave privada e Bob verifica com a pública dela.</desc>
           <defs><marker id="f2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
           <text x="20" y="18" text-anchor="start" class="lbl">SIMÉTRICA: UMA CHAVE COMPARTILHADA (EX.: AES)</text>
-          <rect x="20" y="34" width="100" height="56" rx="6" class="box"/>
-          <text x="70" y="52" text-anchor="middle">Alice</text>
-          <text x="70" y="73" text-anchor="middle" class="mono">chave K</text>
-          <rect x="360" y="34" width="100" height="56" rx="6" class="box"/>
-          <text x="410" y="52" text-anchor="middle">Bob</text>
-          <text x="410" y="73" text-anchor="middle" class="mono">chave K</text>
+          <rect x="16" y="34" width="116" height="56" rx="6" class="box"/>
+          <text x="74" y="52" text-anchor="middle">Alice</text>
+          <text x="74" y="73" text-anchor="middle" class="mono">chave K</text>
+          <rect x="348" y="34" width="116" height="56" rx="6" class="box"/>
+          <text x="406" y="52" text-anchor="middle">Bob</text>
+          <text x="406" y="73" text-anchor="middle" class="mono">chave K</text>
           <text x="240" y="50" text-anchor="middle" class="sm mute">texto cifrado com K</text>
-          <line x1="126" y1="62" x2="354" y2="62" class="ln" marker-end="url(#f2a)"/>
+          <line x1="138" y1="62" x2="342" y2="62" class="ln" marker-end="url(#f2a)"/>
           <text x="240" y="86" text-anchor="middle" class="sm acc">rápida, mas: como combinar K?</text>
           <line x1="20" y1="120" x2="460" y2="120" class="axis"/>
 
@@ -735,7 +735,7 @@ volta    = pow(cifrada, d, n)    # 65</code></pre>
           <span class="fig-title">The Post-Quantum Transition</span>
           <span class="fig-badge">Linha do tempo</span>
         </div>
-        <svg class="dg" viewBox="0 0 480 360" role="img" aria-labelledby="f4t f4d">
+        <svg class="dg" viewBox="0 76 480 284" role="img" aria-labelledby="f4t f4d">
           <title id="f4t">A transição da criptografia clássica para a pós-quântica</title>
           <desc id="f4d">Linha do tempo de 1990 a 2040 com quatro marcos: 1994, Shor publica o algoritmo; 2016, o NIST abre o processo de padronização; 2024, publicação dos FIPS 203, 204 e 205; 2035, meta do NIST para remover algoritmos vulneráveis dos seus padrões. Abaixo, três faixas: a criptografia clássica em uso, um período de modo híbrido e os padrões pós-quânticos, que começam em 2024.</desc>
           <line x1="20" y1="150" x2="460" y2="150" class="axis"/>
@@ -766,7 +766,7 @@ volta    = pow(cifrada, d, n)    # 65</code></pre>
           <rect x="319" y="296" width="141" height="22" rx="4" class="box-ink"/>
           <text x="389.5" y="307" text-anchor="middle" class="sm on-ink">Pós-quântico</text>
           <line x1="319" y1="156" x2="319" y2="172" class="ln-acc dash"/>
-          <line x1="319" y1="210" x2="319" y2="272" class="ln-acc dash"/>
+          <line x1="319" y1="216" x2="319" y2="272" class="ln-acc dash"/>
           <text x="20" y="346" text-anchor="start" class="acc">Dados gravados hoje valem depois: a transição começa antes.</text>
         </svg>
         <figcaption>
