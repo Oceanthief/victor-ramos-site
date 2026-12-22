@@ -36,6 +36,8 @@ estante.html                                Aprendizado (livros) — fora da nav
 blog.html                                   Lab — notas técnicas
 posts/                                      Artigos (um HTML por post)
                                             (inclui determinismo-vs-probabilismo.html, com diagramas SVG inline)
+                                            (inclui criptografia-matematica-invisivel.html: 4 diagramas SVG inline;
+                                            experimento em scripts/cripto_demo.py)
 cv.html                                     Currículo web (fonte do PDF)
 curriculo.pdf                               PDF gerado de cv.html (scripts/gerar_pdf.py)
 curriculo-en.pdf                            PDF gerado de en/cv.html
