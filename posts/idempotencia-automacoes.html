@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8"/>
+  <script>!function(){try{var t=localStorage.getItem("theme");t?document.documentElement.setAttribute("data-theme",t):window.matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.setAttribute("data-theme","dark")}catch(e){}}();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Por que toda automação vai rodar duas vezes um dia, e como projetar para que isso não custe caro: identidade da informação, chave de deduplicação, restrição no banco e onde a ideia quebra. Com código em Python e SQLite."/>
+  <link rel="canonical" href="https://oceanthief.github.io/victor-ramos-site/posts/idempotencia-automacoes.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Idempotência: como impedir que uma automação processe a mesma informação duas vezes"/>
+  <meta property="og:description" content="Rodar de novo não pode custar caro: como projetar rotinas que aguentam repetição, falha no meio do caminho e dedo nervoso no botão."/>
+  <meta property="og:url" content="https://oceanthief.github.io/victor-ramos-site/posts/idempotencia-automacoes.html"/>
+  <meta property="og:image" content="https://oceanthief.github.io/victor-ramos-site/imagens/og/home.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Victor Ramos — Data &amp; Business Analytics"/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta property="article:author" content="Victor Ramos Alves de Matos"/>
+  <meta property="article:published_time" content="2026-12-22"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="author" content="Victor Ramos Alves de Matos"/>
+  <title>Idempotência: como impedir que uma automação processe a mesma informação duas vezes — Victor Ramos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23111111'/><text x='50' y='72' font-size='62' font-family='Inter,sans-serif' font-weight='600' fill='%23F5F4EF' text-anchor='middle'>V</text></svg>"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+</head>
+<body data-page="lab" data-lang="pt" data-root="../">
+
+<main id="conteudo">
+  <div class="wrap">
+    <article class="post-article prose">
+
+      <header class="post-header">
+        <h1>Idempotência: como impedir que uma automação processe a mesma informação duas vezes</h1>
+        <p class="art-sub">Rodar de novo não pode custar caro. Como projetar rotinas que aguentam repetição, falha no meio do caminho e dedo nervoso no botão.</p>
+        <div class="post-meta" style="margin-top:var(--s-5);">
+          <time datetime="2026-12-22">22 de dezembro de 2026</time> · 14 min de leitura · Victor Ramos
+        </div>
+        <div class="post-tags">
+          <span class="chip">idempotência</span>
+          <span class="chip">automação</span>
+          <span class="chip">engenharia de dados</span>
+          <span class="chip">python</span>
+          <span class="chip">sql</span>
+        </div>
+      </header>
+
+      <p>
+        Imagine uma rotina que importa o extrato do banco toda manhã. Numa terça, a conexão
+        cai no meio da importação. Quem cuida da rotina vê o erro, não sabe até que linha ela
+        chegou e roda de novo. Na quarta, o saldo no sistema está R$ 12 mil acima do saldo
+        do banco.
+      </p>
+      <p>
+        Não havia bug na conta. A rotina fez duas vezes o que mandaram fazer, e a segunda
+        vez somou por cima da primeira. O cenário é ilustrativo, montado para este texto,
+        mas o mecanismo é o mesmo de qualquer carga que alguém já reexecutou por desconfiança.
+      </p>
+      <p>
+        Este texto é sobre como projetar para que fazer duas vezes dê o mesmo resultado que
+        fazer uma. O nome técnico é <strong>idempotência</strong>, e o raciocínio por trás
+        dele é mais útil do que a palavra.
+      </p>
+
+      <nav class="art-toc" aria-label="Sumário">
+        <details open>
+          <summary>Sumário</summary>
+          <ol>
+            <li><span><a href="#reexecucao">Rodar de novo é normal</a></span></li>
+            <li><span><a href="#conceito">A ideia, sem jargão</a></span></li>
+            <li><span><a href="#evitar">Antes de construir: dá para evitar o problema?</a></span></li>
+            <li><span><a href="#identidade">O que faz duas informações serem a mesma?</a></span></li>
+            <li><span><a href="#pratica">Na prática: importando um extrato</a></span></li>
+            <li><span><a href="#memoria">Onde a memória mora</a></span></li>
+            <li><span><a href="#quebra">Onde isso quebra</a></span></li>
+            <li><span><a href="#custo">Quanto custa, e quando não vale</a></span></li>
+            <li><span><a href="#fechamento">Rodar de novo sem medo</a></span></li>
+          </ol>
+        </details>
+      </nav>
+
+      <h2 id="reexecucao">Rodar de novo é normal</h2>
+      <p>
+        A reação natural é garantir que a rotina rode uma vez só. Não dá, porque quem
+        reexecuta quase nunca é um descuido. Costuma ser uma destas situações:
+      </p>
+      <ul>
+        <li><span><strong>Queda no meio.</strong> A rotina gravou parte dos dados e a conexão, o servidor ou o computador caiu.</span></li>
+        <li><span><strong>Confirmação perdida.</strong> Tudo foi gravado, mas a resposta de "deu certo" não chegou a quem pediu.</span></li>
+        <li><span><strong>Nova tentativa automática.</strong> Muitas bibliotecas, filas e agendadores repetem sozinhos quando algo falha.</span></li>
+        <li><span><strong>Execuções sobrepostas.</strong> A das 8h ainda não terminou quando a das 8h30 começa.</span></li>
+        <li><span><strong>Gente.</strong> Clique duplo, o mesmo arquivo colocado de novo na pasta, um "vou rodar outra vez só para garantir".</span></li>
+      </ul>
+      <p>
+        Filas também entram nessa lista. O Amazon SQS, em sua fila padrão, entrega cada
+        mensagem pelo menos uma vez, e a própria documentação avisa que uma cópia pode
+        chegar mais de uma vez. Quem consome precisa estar pronto para isso.
+      </p>
+      <p>
+        O que torna tudo isso perigoso é um ponto cego. Veja os três desfechos possíveis de
+        uma rotina simples, que lê, grava e confirma:
+      </p>
+
+      <figure>
+        <div class="schema-figure art-fig">
+          <svg viewBox="0 0 760 300" role="img" aria-labelledby="f1t f1d">
+            <title id="f1t">Três desfechos de uma execução</title>
+            <desc id="f1d">Três trilhas com os passos ler, gravar e confirmar. Na trilha A tudo funciona e há um registro. Na B a rotina cai antes de gravar e não há registro. Na C ela cai depois de gravar, há um registro e uma nova execução cria o segundo.</desc>
+            <defs>
+              <marker id="ah1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker>
+            </defs>
+
+            <text class="b" x="0" y="44">A · Tudo certo</text>
+            <text class="m" x="0" y="62">nenhum problema</text>
+            <rect class="box" x="200" y="30" width="100" height="36" rx="6"/><text x="250" y="53" text-anchor="middle">Ler</text>
+            <line class="ln" x1="300" y1="48" x2="328" y2="48" marker-end="url(#ah1)"/>
+            <rect class="box" x="330" y="30" width="100" height="36" rx="6"/><text x="380" y="53" text-anchor="middle">Gravar</text>
+            <line class="ln" x1="430" y1="48" x2="458" y2="48" marker-end="url(#ah1)"/>
+            <rect class="box" x="460" y="30" width="100" height="36" rx="6"/><text x="510" y="53" text-anchor="middle">Confirmar</text>
+            <text class="b" x="590" y="44">1 registro</text>
+            <text class="m" x="590" y="62">estado correto</text>
+
+            <line class="sep" x1="0" y1="96" x2="760" y2="96"/>
+
+            <text class="b" x="0" y="134">B · Cai antes de gravar</text>
+            <text class="m" x="0" y="152">sem efeito nenhum</text>
+            <rect class="box" x="200" y="120" width="100" height="36" rx="6"/><text x="250" y="143" text-anchor="middle">Ler</text>
+            <line class="ln" x1="300" y1="138" x2="328" y2="138" marker-end="url(#ah1)"/>
+            <rect class="box-d" x="330" y="120" width="100" height="36" rx="6"/><text class="a b" x="380" y="143" text-anchor="middle">Gravar ✕</text>
+            <rect class="box-d" x="460" y="120" width="100" height="36" rx="6"/><text class="m" x="510" y="143" text-anchor="middle">Confirmar</text>
+            <text class="b" x="590" y="134">0 registros</text>
+            <text class="m" x="590" y="152">rodar de novo é seguro</text>
+
+            <line class="sep" x1="0" y1="186" x2="760" y2="186"/>
+
+            <text class="b" x="0" y="224">C · Cai depois de gravar</text>
+            <text class="m" x="0" y="242">gravou, mas ninguém soube</text>
+            <rect class="box" x="200" y="210" width="100" height="36" rx="6"/><text x="250" y="233" text-anchor="middle">Ler</text>
+            <line class="ln" x1="300" y1="228" x2="328" y2="228" marker-end="url(#ah1)"/>
+            <rect class="box-a" x="330" y="210" width="100" height="36" rx="6"/><text x="380" y="233" text-anchor="middle">Gravar</text>
+            <line class="ln" x1="430" y1="228" x2="458" y2="228" marker-end="url(#ah1)"/>
+            <rect class="box-d" x="460" y="210" width="100" height="36" rx="6"/><text class="a b" x="510" y="233" text-anchor="middle">Confirmar ✕</text>
+            <text class="b a" x="590" y="224">1 registro</text>
+            <text class="m a" x="590" y="242">rodar de novo → 2</text>
+
+            <text class="m" x="0" y="286">Quem vê só o erro não sabe se está em B ou em C.</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figura 1.</strong> Do lado de quem reexecuta, os casos B e C se parecem: houve erro e não houve confirmação. Só um deles é seguro repetir.</figcaption>
+      </figure>
+
+      <p>
+        O caixa eletrônico mostra o mesmo dilema. Se a tela trava depois de você pedir um
+        saque, a resposta certa não é perguntar à máquina o que ela acha que fez. É olhar o
+        saldo e o comprovante, ou seja, o <em>estado</em>. A pergunta "deu certo?" não tem
+        resposta confiável. "Como as coisas estão agora?" tem.
+      </p>
+      <p>
+        Há duas saídas. Nunca reexecutar, o que deixa dado faltando no caso B. Ou reexecutar
+        sempre que houver dúvida e fazer com que isso seja inofensivo. A segunda é a que
+        aguenta a vida real.
+      </p>
+
+      <h2 id="conceito">A ideia, sem jargão</h2>
+      <p>
+        Pense no interruptor de uma sala. Apertar "ligar" uma vez acende a luz. Apertar dez
+        vezes deixa a luz acesa, do mesmo jeito. Agora pense numa campainha: cada toque
+        faz soar um som a mais.
+      </p>
+      <p>
+        O interruptor é <strong>idempotente</strong>: repetir a mesma ação, com a mesma
+        entrada, deixa o sistema no mesmo estado que executá-la uma vez. A campainha não é.
+        Na matemática, uma função <code>f</code> é idempotente quando
+        <code>f(f(x)) = f(x)</code>.
+      </p>
+
+      <figure>
+        <div class="schema-figure art-fig">
+          <svg viewBox="0 0 700 345" role="img" aria-labelledby="f2t f2d">
+            <title id="f2t">Operação idempotente e não idempotente</title>
+            <desc id="f2d">À esquerda, ligar a luz três vezes deixa a luz acesa. À direita, somar 1 ao contador três vezes leva o contador de 0 a 3.</desc>
+            <defs>
+              <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker>
+            </defs>
+
+            <line class="sep" x1="350" y1="10" x2="350" y2="335"/>
+
+            <text class="b" x="175" y="24" text-anchor="middle">Define o estado</text>
+            <rect class="box" x="100" y="50" width="150" height="34" rx="6"/><text x="175" y="72" text-anchor="middle">luz apagada</text>
+            <line class="ln" x1="175" y1="84" x2="175" y2="118" marker-end="url(#ah2)"/><text class="m" x="187" y="106">ligar</text>
+            <rect class="box-a" x="100" y="120" width="150" height="34" rx="6"/><text x="175" y="142" text-anchor="middle">luz acesa</text>
+            <line class="ln" x1="175" y1="154" x2="175" y2="188" marker-end="url(#ah2)"/><text class="m" x="187" y="176">ligar</text>
+            <rect class="box-a" x="100" y="190" width="150" height="34" rx="6"/><text x="175" y="212" text-anchor="middle">luz acesa</text>
+            <line class="ln" x1="175" y1="224" x2="175" y2="258" marker-end="url(#ah2)"/><text class="m" x="187" y="246">ligar</text>
+            <rect class="box-a" x="100" y="260" width="150" height="34" rx="6"/><text x="175" y="282" text-anchor="middle">luz acesa</text>
+            <text class="m" x="175" y="326" text-anchor="middle">f(f(x)) = f(x)</text>
+
+            <text class="b" x="525" y="24" text-anchor="middle">Altera o estado</text>
+            <rect class="box" x="450" y="50" width="150" height="34" rx="6"/><text x="525" y="72" text-anchor="middle">contador: <tspan class="a b">0</tspan></text>
+            <line class="ln" x1="525" y1="84" x2="525" y2="118" marker-end="url(#ah2)"/><text class="m" x="537" y="106">somar 1</text>
+            <rect class="box" x="450" y="120" width="150" height="34" rx="6"/><text x="525" y="142" text-anchor="middle">contador: <tspan class="a b">1</tspan></text>
+            <line class="ln" x1="525" y1="154" x2="525" y2="188" marker-end="url(#ah2)"/><text class="m" x="537" y="176">somar 1</text>
+            <rect class="box" x="450" y="190" width="150" height="34" rx="6"/><text x="525" y="212" text-anchor="middle">contador: <tspan class="a b">2</tspan></text>
+            <line class="ln" x1="525" y1="224" x2="525" y2="258" marker-end="url(#ah2)"/><text class="m" x="537" y="246">somar 1</text>
+            <rect class="box" x="450" y="260" width="150" height="34" rx="6"/><text x="525" y="282" text-anchor="middle">contador: <tspan class="a b">3</tspan></text>
+            <text class="m" x="525" y="326" text-anchor="middle">f(f(x)) ≠ f(x)</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figura 2.</strong> À esquerda, o estado final é o mesmo a partir da segunda repetição. À direita, cada repetição muda o resultado.</figcaption>
+      </figure>
+
+      <p>Três confusões comuns merecem ser desfeitas logo:</p>
+      <ul>
+        <li><span><strong>Não é "devolver sempre a mesma resposta".</strong> A segunda chamada pode responder "já existia". O que importa é o estado do sistema depois.</span></li>
+        <li><span><strong>Não é o mesmo que "seguro".</strong> Apagar um registro é idempotente e destrutivo: apagar de novo não muda nada, mas o dado já se foi.</span></li>
+        <li><span><strong>Não é ignorar erro.</strong> Uma rotina idempotente continua falhando quando deve. Ela só não piora a situação quando é chamada outra vez.</span></li>
+      </ul>
+
+      <h2 id="evitar">Antes de construir: dá para evitar o problema?</h2>
+      <p>
+        Boa parte das vezes, o caminho mais barato é reformular a operação para que ela
+        <em>defina</em> um estado em vez de <em>alterá-lo</em>. Compare:
+      </p>
+      <pre><code># altera o estado: rodar três vezes soma três vezes
+saldo = 100
+for _ in range(3):
+    saldo += 50          # termina em 250
+
+# define o estado: rodar três vezes dá o mesmo que rodar uma
+saldo = 100
+for _ in range(3):
+    saldo = 150          # termina em 150</code></pre>
+      <p>
+        O exemplo é artificial, mas a ideia aparece em todo lugar. "Somar a venda ao total do
+        dia" altera. "Recalcular o total do dia a partir das vendas" define, e pode rodar
+        quantas vezes for preciso. Em pipelines de dados, o padrão equivalente é substituir
+        a partição inteira (apagar o dia e regravar o dia, na mesma transação) em vez de
+        acrescentar linhas por cima.
+      </p>
+      <p>
+        O mundo HTTP segue a mesma lógica. A RFC 9110 define um método como idempotente
+        quando várias requisições idênticas têm no servidor o mesmo efeito de uma só, e
+        lista <code>PUT</code>, <code>DELETE</code> e os métodos seguros (como
+        <code>GET</code>) nessa categoria. <code>POST</code> e <code>PATCH</code> ficam de
+        fora, e é por isso que existe uma proposta de cabeçalho
+        <code>Idempotency-Key</code> para torná-los tolerantes a repetição. Voltarei a ele
+        mais abaixo.
+      </p>
+      <p>
+        Nem sempre dá para reformular, e nem sempre se quer. Duas compras iguais, no mesmo
+        dia, na mesma loja, podem ser duas compras mesmo. Nesses casos a repetição não é
+        eliminada: ela precisa ser <em>reconhecida</em>. E aí aparece a pergunta que
+        define o projeto.
+      </p>
+
+      <h2 id="identidade">O que faz duas informações serem a mesma?</h2>
+      <p>
+        Um extrato bancário não traz um número único por lançamento. Se aparecem duas linhas
+        de R$ 12,50 para a mesma cafeteria no mesmo dia, são duas compras ou a mesma linha
+        lida duas vezes? Nenhuma regra técnica responde isso. Quem sabe é o negócio, e o
+        código precisa receber essa resposta como uma <strong>chave</strong>: um
+        identificador que diga "isto aqui é a mesma coisa que aquilo".
+      </p>
+
+      <figure>
+        <div class="schema-figure art-fig">
+          <svg viewBox="0 0 720 330" role="img" aria-labelledby="f3t f3d">
+            <title id="f3t">Como escolher a chave de deduplicação</title>
+            <desc id="f3d">Árvore de decisão. Se a fonte traz um ID único, use o ID. Se não traz e o mesmo conteúdo pode se repetir de forma legítima, use chave derivada mais número da ocorrência. Se não pode se repetir, use o hash do conteúdo. Cada folha indica seu risco.</desc>
+            <defs>
+              <marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker>
+            </defs>
+
+            <rect class="box" x="210" y="16" width="300" height="44" rx="8"/>
+            <text class="b" x="360" y="43" text-anchor="middle">A fonte já traz um ID único?</text>
+
+            <polyline class="ln" points="290,60 290,85 140,85 140,108" marker-end="url(#ah3)"/>
+            <text class="m" x="205" y="79">sim</text>
+            <polyline class="ln" points="430,60 430,85 480,85 480,108" marker-end="url(#ah3)"/>
+            <text class="m" x="440" y="79">não</text>
+
+            <rect class="box-a" x="20" y="110" width="240" height="96" rx="8"/>
+            <text class="b" x="34" y="134">Use o ID da fonte</text>
+            <text class="m" x="34" y="170">Risco: se a fonte reenvia</text>
+            <text class="m" x="34" y="186">com outro ID, entra duplicado</text>
+
+            <rect class="box" x="320" y="110" width="320" height="56" rx="8"/>
+            <text class="b" x="480" y="134" text-anchor="middle">O mesmo conteúdo pode se repetir</text>
+            <text class="b" x="480" y="152" text-anchor="middle">de forma legítima?</text>
+
+            <polyline class="ln" points="400,166 400,196 350,196 350,218" marker-end="url(#ah3)"/>
+            <text class="m" x="408" y="188">sim</text>
+            <polyline class="ln" points="560,166 560,196 600,196 600,218" marker-end="url(#ah3)"/>
+            <text class="m" x="568" y="188">não</text>
+
+            <rect class="box-a" x="245" y="220" width="210" height="96" rx="8"/>
+            <text class="b" x="259" y="244">Chave derivada +</text>
+            <text class="b" x="259" y="261">nº da ocorrência</text>
+            <text class="m" x="259" y="290">Risco: arquivo que corta</text>
+            <text class="m" x="259" y="306">o dia ao meio muda a conta</text>
+
+            <rect class="box-a" x="495" y="220" width="210" height="96" rx="8"/>
+            <text class="b" x="509" y="244">Hash do conteúdo</text>
+            <text class="m" x="509" y="290">Risco: corrigir um campo</text>
+            <text class="m" x="509" y="306">cria uma "nova" informação</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figura 3.</strong> A escolha da chave começa por uma pergunta de negócio (o conteúdo pode se repetir de forma legítima?), não por uma de tecnologia.</figcaption>
+      </figure>
+
+      <p>As opções, da mais para a menos confiável:</p>
+      <ol>
+        <li><span><strong>ID da própria fonte.</strong> Se existe, use. A nota fiscal eletrônica, por exemplo, já vem com uma chave de acesso de 44 dígitos. Não invente outra.</span></li>
+        <li><span><strong>Chave derivada dos campos.</strong> Conta, data, valor e histórico, combinados em um identificador. Funciona quando esses campos, juntos, definem o fato. Para o caso das duas compras iguais, soma-se a <em>ocorrência</em>: a primeira linha igual do arquivo é a número 1, a segunda é a número 2.</span></li>
+        <li><span><strong>Hash do conteúdo.</strong> Uma impressão digital da linha, ou do arquivo todo. O hash do arquivo pega o mesmo arquivo colocado duas vezes, mas não pega dois extratos que se sobrepõem (de 1 a 15 e de 10 a 20), porque os arquivos são diferentes.</span></li>
+      </ol>
+      <p>
+        Escolher a chave é escolher entre dois erros. Uma chave <strong>larga demais</strong>,
+        que inclui um campo que muda a cada leitura (um horário de processamento, por
+        exemplo), deixa duplicatas passarem. Uma chave <strong>estreita demais</strong>
+        trata como repetida uma informação legítima e a descarta.
+      </p>
+      <p>
+        O segundo erro é o pior, porque é silencioso: uma duplicata aparece como saldo
+        errado, um lançamento descartado só aparece quando alguém procura por ele. Por isso,
+        tudo o que foi ignorado deve ser contado e mostrado no final da execução.
+      </p>
+
+      <h2 id="pratica">Na prática: importando um extrato</h2>
+      <p>
+        O exemplo abaixo usa Python e SQLite, que já vêm instalados com o Python, e valores
+        em centavos (inteiros) para evitar arredondamento. A chave é derivada dos campos,
+        com o número da ocorrência para linhas idênticas dentro do mesmo arquivo.
+      </p>
+      <pre><code>import hashlib
+import sqlite3
+from collections import Counter
+
+def chave(conta, data, centavos, historico, ocorrencia):
+    base = f"{conta}|{data}|{centavos}|{historico.strip().upper()}|{ocorrencia}"
+    return hashlib.sha256(base.encode()).hexdigest()
+
+def com_chaves(linhas):
+    vistas = Counter()
+    for conta, data, centavos, historico in linhas:
+        ident = (conta, data, centavos, historico.strip().upper())
+        vistas[ident] += 1                  # 1ª, 2ª, 3ª linha igual...
+        yield chave(*ident, vistas[ident]), conta, data, centavos, historico
+
+def importar(db, linhas):
+    novos = ignorados = 0
+    with db:                                # tudo na mesma transação
+        for k, conta, data, centavos, hist in com_chaves(linhas):
+            cur = db.execute(
+                "INSERT INTO lancamentos (chave, conta, data, centavos, historico) "
+                "VALUES (?, ?, ?, ?, ?) ON CONFLICT (chave) DO NOTHING",
+                (k, conta, data, centavos, hist),
+            )
+            novos += cur.rowcount           # 1 se gravou, 0 se já existia
+            ignorados += 1 - cur.rowcount
+    return novos, ignorados</code></pre>
+      <p>A tabela é a parte que faz o trabalho de verdade:</p>
+      <pre><code>db = sqlite3.connect("contabil.db")
+db.execute("""
+    CREATE TABLE IF NOT EXISTS lancamentos (
+        chave     TEXT PRIMARY KEY,         -- a restrição de unicidade
+        conta     TEXT,
+        data      TEXT,
+        centavos  INTEGER,
+        historico TEXT
+    )""")</code></pre>
+      <p>
+        Executando esse código com um extrato de três linhas, duas delas idênticas (o café
+        de R$ 12,50 duas vezes no mesmo dia), o resultado em cada passo é:
+      </p>
+      <pre><code>importar(db, extrato)                 # (3, 0)  três novas, nenhuma ignorada
+importar(db, extrato)                 # (0, 3)  nenhuma nova, três ignoradas
+importar(db, extrato + [tarifa])      # (1, 3)  só a tarifa entra
+# linhas na tabela: 4</code></pre>
+      <p>
+        Três coisas acontecem aqui. As duas compras iguais continuam sendo duas, porque a
+        ocorrência as diferencia. Reimportar o mesmo arquivo não muda nada. E um arquivo
+        que se sobrepõe ao anterior traz só o que é novo.
+      </p>
+      <p>
+        O <code>ON CONFLICT … DO NOTHING</code> também existe no PostgreSQL, com a mesma
+        sintaxe. No SQLite, a cláusula chegou na versão 3.24.0.
+      </p>
+
+      <h2 id="memoria">Onde a memória mora</h2>
+      <p>
+        Uma rotina idempotente precisa lembrar o que já viu. A pergunta é onde guardar essa
+        memória, e a resposta muda o que o sistema aguenta.
+      </p>
+
+      <figure>
+        <div class="schema-figure art-fig">
+          <svg viewBox="0 0 760 285" role="img" aria-labelledby="f4t f4d">
+            <title id="f4t">Importação idempotente com a trava no banco</title>
+            <desc id="f4d">Um arquivo passa por uma etapa que gera a chave de cada linha e grava numa tabela com chave única. Na primeira execução, três linhas são novas. Na segunda execução, com o mesmo arquivo, as três são ignoradas e o estado final é o mesmo.</desc>
+            <defs>
+              <marker id="ah4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker>
+              <marker id="ah4a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-a" d="M0 0L8 4L0 8z"/></marker>
+            </defs>
+
+            <text class="m" x="10" y="26">1ª EXECUÇÃO</text>
+            <rect class="box" x="10" y="40" width="110" height="44" rx="8"/><text x="65" y="67" text-anchor="middle">Arquivo</text>
+            <line class="ln" x1="120" y1="62" x2="168" y2="62" marker-end="url(#ah4)"/>
+            <rect class="box" x="170" y="40" width="120" height="44" rx="8"/><text x="230" y="59" text-anchor="middle">Gerar chave</text><text class="m" x="230" y="75" text-anchor="middle">por linha</text>
+            <line class="ln" x1="290" y1="62" x2="328" y2="62" marker-end="url(#ah4)"/>
+            <line class="ln" x1="490" y1="62" x2="528" y2="62" marker-end="url(#ah4)"/>
+            <rect class="box" x="530" y="40" width="220" height="44" rx="8"/><text class="b" x="640" y="59" text-anchor="middle">3 novas · 0 ignoradas</text><text class="m" x="640" y="75" text-anchor="middle">tabela com 3 lançamentos</text>
+
+            <text class="m" x="10" y="166">2ª EXECUÇÃO · MESMO ARQUIVO</text>
+            <rect class="box" x="10" y="180" width="110" height="44" rx="8"/><text x="65" y="207" text-anchor="middle">Arquivo</text>
+            <line class="ln" x1="120" y1="202" x2="168" y2="202" marker-end="url(#ah4)"/>
+            <rect class="box" x="170" y="180" width="120" height="44" rx="8"/><text x="230" y="199" text-anchor="middle">Gerar chave</text><text class="m" x="230" y="215" text-anchor="middle">as mesmas</text>
+            <line class="ln" x1="290" y1="202" x2="328" y2="202" marker-end="url(#ah4)"/>
+            <line class="ln-a" x1="490" y1="202" x2="528" y2="202" marker-end="url(#ah4a)"/>
+            <rect class="box-a" x="530" y="180" width="220" height="44" rx="8"/><text class="b a" x="640" y="199" text-anchor="middle">0 novas · 3 ignoradas</text><text class="m" x="640" y="215" text-anchor="middle">tabela continua com 3</text>
+
+            <rect class="box-a" x="330" y="24" width="160" height="212" rx="10"/>
+            <text class="b" x="410" y="124" text-anchor="middle">lancamentos</text>
+            <text class="m" x="410" y="142" text-anchor="middle">chave UNIQUE</text>
+
+            <text class="m" x="10" y="270">A trava está no banco: vale mesmo se duas execuções chegarem ao mesmo tempo.</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figura 4.</strong> A decisão de aceitar ou ignorar uma linha fica na tabela, e não numa checagem feita antes pelo código.</figcaption>
+      </figure>
+
+      <p>As formas mais comuns, e o que cada uma protege:</p>
+      <ul>
+        <li><span><strong>Checar no código antes de gravar.</strong> Simples de entender e frágil. Entre perguntar "já existe?" e gravar, outra execução pode ter gravado.</span></li>
+        <li><span><strong>Mover o arquivo para uma pasta "processados".</strong> Evita o mesmo arquivo duas vezes, mas não protege de arquivos sobrepostos. Além disso, mover é um passo a mais que pode falhar justamente depois de gravar.</span></li>
+        <li><span><strong>Restrição de unicidade no banco.</strong> Quem decide é o banco, e a decisão é atômica. É a que eu escolheria como base.</span></li>
+        <li><span><strong>Registro de cada execução</strong> (quem, quando, quantas novas e quantas ignoradas). Não impede nada sozinho, mas é o que permite explicar depois por que uma linha não entrou.</span></li>
+      </ul>
+      <p>
+        O primeiro item merece ver o defeito de perto, porque ele parece correto:
+      </p>
+      <pre><code>if not ja_existe(chave):     # as duas execuções chegam aqui ao mesmo tempo...
+    gravar(chave, ...)       # ...e as duas gravam</code></pre>
+      <p>
+        Com a restrição no banco, a segunda gravação simplesmente é recusada. A regra deixa
+        de depender de a ordem dos acontecimentos ser favorável.
+      </p>
+
+      <h2 id="quebra">Onde isso quebra</h2>
+      <p>
+        Nenhum desses mecanismos é à prova de tudo. Os pontos em que mais vale prestar
+        atenção:
+      </p>
+      <ul>
+        <li><span><strong>Gravar e registrar em lugares diferentes.</strong> Se o dado vai para uma tabela e o "já processei" para outra (ou para um arquivo), uma queda entre os dois passos recria o problema. A solução é colocar os dois na mesma transação, como faz o <code>with db:</code> no código acima.</span></li>
+        <li><span><strong>Efeitos que não voltam.</strong> Um e-mail enviado, um pagamento feito, uma chamada a outro sistema. A tabela do seu banco não impede o e-mail de sair duas vezes. Nesses casos a chave precisa acompanhar a chamada. É o que a API da Stripe faz: o cliente manda um <code>Idempotency-Key</code>, a primeira resposta (inclusive um erro 500) é guardada e devolvida em repetições com a mesma chave.</span></li>
+        <li><span><strong>Memória que expira.</strong> A mesma documentação da Stripe diz que, na API v1, as chaves são removidas depois de pelo menos 24 horas. Passado esse prazo, uma repetição vira uma operação nova. Decida de propósito por quanto tempo lembrar, em vez de descobrir isso no incidente.</span></li>
+        <li><span><strong>Correção legítima.</strong> A fonte corrige um valor e reenvia a linha. Com <code>DO NOTHING</code>, o valor antigo permanece. Com <code>DO UPDATE</code>, o novo vence, e a operação continua idempotente para a mesma entrada. Qual comportamento é o certo é regra de negócio. No PostgreSQL, o <code>DO UPDATE</code> garante um resultado atômico de inserção ou atualização.</span></li>
+        <li><span><strong>Chave mal escolhida.</strong> Tudo o que foi dito acima sobre larga e estreita demais. O banco impõe a regra que você escreveu, certa ou errada.</span></li>
+      </ul>
+
+      <div class="callout callout--accent">
+        <div class="callout-mark" aria-hidden="true">!</div>
+        <div class="callout-body">
+          <p class="callout-title">Idempotência não é "exatamente uma vez"</p>
+          <p class="callout-text">
+            Garantir que algo aconteça exatamente uma vez entre sistemas distintos é
+            difícil. O que se faz na prática é combinar uma entrega que pode repetir com um
+            consumidor que tolera a repetição. O <strong>efeito</strong> final é o de uma
+            vez só, mesmo que a execução tenha acontecido mais de uma.
+          </p>
+        </div>
+      </div>
+
+      <h2 id="custo">Quanto custa, e quando não vale</h2>
+      <p>Nada disso sai de graça:</p>
+      <ul>
+        <li><span><strong>Armazenamento.</strong> Guardar chaves cresce com o volume. Em dado contábil, a chave faz parte do próprio dado, então o custo é pequeno. Em outros casos, é preciso decidir por quanto tempo lembrar.</span></li>
+        <li><span><strong>Uma escrita e um índice a mais.</strong> Normalmente irrelevante, mas mensurável em cargas muito grandes.</span></li>
+        <li><span><strong>Decidir a identidade.</strong> É o custo real: exige conversar com quem entende do negócio e aceitar que a resposta tem exceções.</span></li>
+        <li><span><strong>Explicar o que foi ignorado.</strong> Uma linha que não entra precisa de um motivo visível, ou alguém vai achar que o sistema perdeu dados.</span></li>
+      </ul>
+      <p>
+        Também há casos em que não vale a pena. Um script descartável que só lê e imprime não
+        precisa disso. Uma carga que sempre recalcula tudo do zero (apaga e recria) já é
+        idempotente por construção, e ficar guardando chaves seria trabalho a mais. A
+        pergunta útil é <em>qual o custo de rodar isso duas vezes</em>. Se for zero, pule.
+        Se for dinheiro, lançamento em duplicidade ou um cliente recebendo duas cobranças,
+        vale pagar.
+      </p>
+
+      <h2 id="fechamento">Rodar de novo sem medo</h2>
+      <p>
+        A ideia central cabe numa frase: <strong>você não controla quantas vezes sua rotina
+        vai rodar, mas controla o que acontece quando ela roda de novo.</strong> Isso muda a
+        forma de projetar. Em vez de tentar impedir a repetição, que depende de coisas
+        fora do código, você a torna inofensiva.
+      </p>
+      <p>
+        O caminho que o texto percorreu serve de roteiro para qualquer automação nova:
+      </p>
+      <ol>
+        <li><span>Liste cada passo que muda algo fora do script: gravar no banco, mover arquivo, enviar e-mail, chamar uma API.</span></li>
+        <li><span>Para cada um, pergunte o que acontece se ele rodar duas vezes seguidas.</span></li>
+        <li><span>Onde for possível, troque "alterar" por "definir".</span></li>
+        <li><span>Onde não for, decida o que torna duas informações a mesma e escreva isso como uma chave.</span></li>
+        <li><span>Deixe o banco impor a regra, na mesma transação do dado, e mostre no fim da execução quantas linhas entraram e quantas foram ignoradas.</span></li>
+        <li><span>Teste da forma mais barata que existe: rode duas vezes e compare contagens e totais.</span></li>
+      </ol>
+      <p>
+        Uma rotina assim deixa de depender de alguém lembrar se ela já rodou hoje, e quem a
+        opera pode reexecutar na dúvida sem calcular o estrago.
+      </p>
+
+      <h3>Referências</h3>
+      <ul>
+        <li><span><a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods" target="_blank" rel="noopener">RFC 9110: HTTP Semantics</a>, seção 9.2.2 (métodos idempotentes).</span></li>
+        <li><span><a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener">The Idempotency-Key HTTP Header Field</a>, Internet-Draft do IETF (ainda em elaboração, não é padrão publicado).</span></li>
+        <li><span><a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Stripe: Idempotent requests</a>.</span></li>
+        <li><span><a href="https://www.postgresql.org/docs/current/sql-insert.html" target="_blank" rel="noopener">PostgreSQL: INSERT</a> (cláusula <code>ON CONFLICT</code>).</span></li>
+        <li><span><a href="https://www.sqlite.org/lang_upsert.html" target="_blank" rel="noopener">SQLite: UPSERT</a>.</span></li>
+        <li><span><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html" target="_blank" rel="noopener">Amazon SQS standard queues</a> (entrega pelo menos uma vez).</span></li>
+        <li><span>Para outra abordagem do mesmo tema, com foco em APIs e entrevistas: <a href="https://yudiganeko.com/journal/artigos/idempotencia" target="_blank" rel="noopener">Idempotência, por Yudi Ganeko</a>.</span></li>
+      </ul>
+
+      <hr/>
+      <p><a href="../blog.html" class="arrow-link">← Voltar para o Lab</a></p>
+
+    </article>
+  </div>
+</main>
+
+<script src="../js/site.js"></script>
+</body>
+</html>
