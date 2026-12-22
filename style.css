@@ -1472,12 +1472,13 @@ a.project-card:hover {
   padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2);
 }
 .fig-badge--data { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-2); }
-.fig svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .fig figcaption { margin-top: var(--s-4); }
 
-.dg text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
-.dg .mono { font-family: var(--mono); font-size: 11px; }
-.dg .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; fill: var(--ink-3); }
+.dg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); dominant-baseline: central; }
+.dg .mono { font-family: var(--mono); font-size: 12.5px; }
+.dg .sm { font-family: var(--mono); font-size: 12px; }
+.dg .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; fill: var(--ink-3); }
 .dg .mute { fill: var(--ink-2); }
 .dg .acc { fill: var(--accent); }
 .dg .box { fill: var(--paper); stroke: var(--line-2); stroke-width: 1.2; }
@@ -1492,7 +1493,6 @@ a.project-card:hover {
 .dg .band { fill: var(--accent-2); }
 .dg .axis { stroke: var(--line-2); stroke-width: 1.2; fill: none; }
 .dg .bar { fill: var(--ink); }
-.dg .bar-acc { fill: var(--accent); }
 .dg .mk { fill: var(--ink-3); }
 .dg .mk-a { fill: var(--accent); }
 .dg-note { font-size: var(--fs-xs); color: var(--ink-3); }

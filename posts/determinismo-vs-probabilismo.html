@@ -228,45 +228,40 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
           <span class="fig-title">Deterministic vs. Probabilistic</span>
           <span class="fig-badge">Diagrama conceitual</span>
         </div>
-        <svg class="dg" viewBox="0 0 420 372" role="img" aria-labelledby="f1t f1d">
+        <svg class="dg" viewBox="0 0 480 384" role="img" aria-labelledby="f1t f1d">
           <title id="f1t">Regra fixa contra estimativa probabilística</title>
-          <desc id="f1d">Em cima, a linha TARIFA MANUT CONTA passa pela regra R01 e sai sempre como Despesas bancárias. Embaixo, a linha PAGTO DIVERSOS 4471 passa por um modelo, que devolve três probabilidades ilustrativas: 71 por cento para Pagamento de fornecedores, 19 para Folha de pagamento e 10 para Aluguel. Como 71 por cento fica abaixo do limite de decisão de 80 por cento, a linha vai para revisão humana.</desc>
-          <defs>
-            <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-          </defs>
-          <text x="12" y="20" class="lbl">DETERMINÍSTICO</text>
-          <rect x="12" y="34" width="128" height="40" rx="6" class="box"/>
-          <text x="76" y="58" text-anchor="middle" class="mono">TARIFA MANUT CONTA</text>
-          <line x1="140" y1="54" x2="158" y2="54" class="ln" marker-end="url(#ar1)"/>
-          <rect x="160" y="34" width="80" height="40" rx="6" class="box-ink"/>
-          <text x="200" y="58" text-anchor="middle" class="on-ink mono">regra R01</text>
-          <line x1="240" y1="54" x2="258" y2="54" class="ln" marker-end="url(#ar1)"/>
-          <rect x="260" y="34" width="148" height="40" rx="6" class="box"/>
-          <text x="334" y="58" text-anchor="middle">Despesas bancárias</text>
-          <text x="12" y="98" class="mute">Mesma entrada, mesma saída, sempre.</text>
-
-          <line x1="12" y1="120" x2="408" y2="120" class="axis"/>
-
-          <text x="12" y="146" class="lbl">PROBABILÍSTICO (valores ilustrativos)</text>
-          <rect x="12" y="160" width="128" height="40" rx="6" class="box"/>
-          <text x="76" y="184" text-anchor="middle" class="mono">PAGTO DIVERSOS 4471</text>
-          <line x1="140" y1="180" x2="158" y2="180" class="ln" marker-end="url(#ar1)"/>
-          <rect x="160" y="160" width="80" height="40" rx="6" class="box-acc"/>
-          <text x="200" y="184" text-anchor="middle">modelo</text>
-
-          <text x="12" y="236">Fornecedores</text>
-          <rect x="130" y="224" width="142" height="16" rx="2" class="bar"/>
-          <text x="404" y="236" text-anchor="end" class="mono">71%</text>
-          <text x="12" y="260">Folha</text>
-          <rect x="130" y="248" width="38" height="16" rx="2" class="bar"/>
-          <text x="404" y="260" text-anchor="end" class="mono">19%</text>
-          <text x="12" y="284">Aluguel</text>
-          <rect x="130" y="272" width="20" height="16" rx="2" class="bar"/>
-          <text x="404" y="284" text-anchor="end" class="mono">10%</text>
-          <line x1="290" y1="214" x2="290" y2="296" class="ln-acc dash"/>
-          <text x="296" y="226" class="acc mono">limite 80%</text>
-          <text x="12" y="326" class="acc">71% &lt; 80%: vai para revisão humana.</text>
-          <text x="12" y="348" class="mute">Mesma entrada, uma distribuição; alguém decide o limite.</text>
+          <desc id="f1d">Em cima, a linha TARIFA MANUT CONTA passa pela regra R01 e sai sempre como Despesas bancárias. Embaixo, a linha PAGTO DIVERSOS 4471 passa por um modelo, que devolve três probabilidades ilustrativas: 71 por cento para Fornecedores, 19 para Folha e 10 para Aluguel. Como 71 por cento fica abaixo do limite de decisão de 80 por cento, a linha vai para revisão humana.</desc>
+          <defs><marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <text x="20" y="20" text-anchor="start" class="lbl">DETERMINÍSTICO</text>
+          <rect x="20" y="36" width="160" height="48" rx="6" class="box"/>
+          <text x="100.0" y="60.0" text-anchor="middle" class="mono">TARIFA MANUT CONTA</text>
+          <line x1="180" y1="60" x2="200" y2="60" class="ln" marker-end="url(#f1a)"/>
+          <rect x="200" y="36" width="90" height="48" rx="6" class="box-ink"/>
+          <text x="245.0" y="60.0" text-anchor="middle" class="on-ink mono">regra R01</text>
+          <line x1="290" y1="60" x2="310" y2="60" class="ln" marker-end="url(#f1a)"/>
+          <rect x="310" y="36" width="150" height="48" rx="6" class="box"/>
+          <text x="385.0" y="51.0" text-anchor="middle">Despesas</text>
+          <text x="385.0" y="69.0" text-anchor="middle">bancárias</text>
+          <text x="20" y="110" text-anchor="start" class="mute">Mesma entrada, mesma saída, sempre.</text>
+          <line x1="20" y1="132" x2="460" y2="132" class="axis"/>
+          <text x="20" y="156" text-anchor="start" class="lbl">PROBABILÍSTICO (valores ilustrativos)</text>
+          <rect x="20" y="172" width="160" height="48" rx="6" class="box"/>
+          <text x="100.0" y="196.0" text-anchor="middle" class="mono">PAGTO DIVERSOS 4471</text>
+          <line x1="180" y1="196" x2="200" y2="196" class="ln" marker-end="url(#f1a)"/>
+          <rect x="200" y="172" width="90" height="48" rx="6" class="box-acc"/>
+          <text x="245.0" y="196.0" text-anchor="middle">modelo</text>
+          <text x="20" y="260" text-anchor="start">Fornecedores</text>
+          <text x="166" y="260" text-anchor="end" class="mono">71%</text>
+          <rect x="180" y="251" width="163.3" height="18" rx="2" class="bar"/>
+          <text x="20" y="288" text-anchor="start">Folha</text>
+          <text x="166" y="288" text-anchor="end" class="mono">19%</text>
+          <rect x="180" y="279" width="43.7" height="18" rx="2" class="bar"/>
+          <text x="20" y="316" text-anchor="start">Aluguel</text>
+          <text x="166" y="316" text-anchor="end" class="mono">10%</text>
+          <rect x="180" y="307" width="23.0" height="18" rx="2" class="bar"/>
+          <line x1="364.0" y1="238" x2="364.0" y2="334" class="ln-acc dash"/>
+          <text x="364.0" y="228" text-anchor="middle" class="sm acc">limite 80%</text>
+          <text x="20" y="360" text-anchor="start" class="acc">71% &lt; 80%: vai para revisão humana.</text>
         </svg>
         <figcaption>
           Regra: uma resposta e o motivo. Modelo: uma distribuição, e alguém precisa decidir a partir de
@@ -294,20 +289,22 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
           <span class="fig-title">The Cost of Complexity</span>
           <span class="fig-badge">Gráfico conceitual</span>
         </div>
-        <svg class="dg" viewBox="0 0 420 300" role="img" aria-labelledby="f2t f2d">
+        <svg class="dg" viewBox="0 0 480 320" role="img" aria-labelledby="f2t f2d">
           <title id="f2t">Benefício e custo conforme a complexidade da solução cresce</title>
           <desc id="f2d">Gráfico sem números. O benefício sobe rápido e depois se estabiliza. O custo total, que inclui operar, manter e auditar, sobe cada vez mais rápido e acaba passando o benefício. Uma faixa marca a zona de adequação, onde a distância entre benefício e custo é a maior.</desc>
-          <rect x="120" y="30" width="110" height="220" class="band"/>
-          <text x="175" y="272" text-anchor="middle" class="acc mono">zona de adequação</text>
-          <line x1="50" y1="250" x2="50" y2="24" class="axis"/>
-          <line x1="50" y1="250" x2="404" y2="250" class="axis"/>
-          <path d="M50 240 C120 90, 200 70, 400 62" class="curve-ink"/>
-          <path d="M50 235 C150 225, 250 170, 400 40" class="curve-acc"/>
-          <text x="236" y="52" class="mute">Benefício</text>
-          <text x="214" y="212" class="acc">Custo total</text>
-          <text x="214" y="228" class="acc mono">operar, manter, auditar</text>
-          <text x="404" y="292" text-anchor="end" class="mute">Complexidade da solução →</text>
-          <text x="14" y="136" class="mute" transform="rotate(-90 14 136)" text-anchor="middle">Valor e custo</text>
+          <defs><marker id="f2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <rect x="150" y="30" width="110" height="240" rx="0" class="band"/>
+          <text x="205" y="48" text-anchor="middle" class="sm acc">zona de</text>
+          <text x="205" y="64" text-anchor="middle" class="sm acc">adequação</text>
+          <line x1="70" y1="270" x2="70" y2="24" class="axis"/>
+          <line x1="70" y1="270" x2="456" y2="270" class="axis"/>
+          <path d="M70 262 C140 100, 230 80, 450 72" class="curve-ink"/>
+          <path d="M70 256 C190 246, 300 190, 450 50" class="curve-acc"/>
+          <text x="300" y="62" text-anchor="start" class="mute">Benefício</text>
+          <text x="298" y="218" text-anchor="start" class="acc">Custo total</text>
+          <text x="298" y="236" text-anchor="start" class="sm acc">operar, manter, auditar</text>
+          <text x="456" y="292" text-anchor="end" class="mute">Complexidade da solução →</text>
+          <text x="24" y="150" class="mute" text-anchor="middle" transform="rotate(-90 24 150)">Valor e custo</text>
         </svg>
         <figcaption>
           O ganho extra de cada camada de complexidade diminui, enquanto o custo de mantê-la não.
@@ -395,47 +392,38 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
           <span class="fig-title">Hybrid Architecture</span>
           <span class="fig-badge">Diagrama conceitual</span>
         </div>
-        <svg class="dg" viewBox="0 0 420 420" role="img" aria-labelledby="f3t f3d">
+        <svg class="dg" viewBox="0 0 480 436" role="img" aria-labelledby="f3t f3d">
           <title id="f3t">Fluxo híbrido: regras, modelo, validação e revisão humana</title>
           <desc id="f3d">As movimentações entram nas regras explícitas. O que as regras conhecem vai direto para classificado. O que sobra segue para o modelo. A saída do modelo passa por uma validação: a conta existe e o sinal é compatível. Se passar, é classificado. Se falhar, vai para revisão humana. Uma seta tracejada leva a decisão humana de volta às regras, como regra nova.</desc>
-          <defs>
-            <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            <marker id="ar3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
-          </defs>
-          <rect x="60" y="12" width="180" height="40" rx="6" class="box"/>
-          <text x="150" y="36" text-anchor="middle">Movimentações</text>
-          <line x1="150" y1="52" x2="150" y2="84" class="ln" marker-end="url(#ar3)"/>
-
-          <rect x="60" y="86" width="180" height="40" rx="6" class="box-ink"/>
-          <text x="150" y="110" text-anchor="middle" class="on-ink">Regras explícitas</text>
-          <line x1="240" y1="106" x2="316" y2="106" class="ln" marker-end="url(#ar3)"/>
-          <text x="244" y="98" class="mute mono">conhecidos</text>
-          <rect x="318" y="86" width="92" height="40" rx="6" class="box"/>
-          <text x="364" y="110" text-anchor="middle">Classificado</text>
-
-          <line x1="150" y1="126" x2="150" y2="164" class="ln" marker-end="url(#ar3)"/>
-          <text x="158" y="150" class="mute mono">só o que sobrou</text>
-
-          <rect x="60" y="166" width="180" height="40" rx="6" class="box-acc"/>
-          <text x="150" y="190" text-anchor="middle">Modelo</text>
-          <line x1="150" y1="206" x2="150" y2="244" class="ln" marker-end="url(#ar3)"/>
-
-          <rect x="60" y="246" width="180" height="56" rx="6" class="box"/>
-          <text x="150" y="268" text-anchor="middle">Validação</text>
-          <text x="150" y="288" text-anchor="middle" class="mute mono">conta existe? sinal ok?</text>
-          <line x1="240" y1="274" x2="316" y2="274" class="ln" marker-end="url(#ar3)"/>
-          <text x="248" y="266" class="mute mono">passou</text>
-          <rect x="318" y="254" width="92" height="40" rx="6" class="box"/>
-          <text x="364" y="278" text-anchor="middle">Classificado</text>
-
-          <line x1="150" y1="302" x2="150" y2="340" class="ln" marker-end="url(#ar3)"/>
-          <text x="158" y="326" class="mute mono">falhou</text>
-          <rect x="60" y="342" width="180" height="40" rx="6" class="box"/>
-          <text x="150" y="366" text-anchor="middle">Revisão humana</text>
-
-          <path d="M60 362 H22 V106 H58" class="ln-acc dash" marker-end="url(#ar3a)"/>
-          <text x="262" y="366" class="acc mono">decisão vira</text>
-          <text x="262" y="382" class="acc mono">regra nova</text>
+          <defs><marker id="f3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <rect x="40" y="16" width="200" height="44" rx="6" class="box"/>
+          <text x="140.0" y="38.0" text-anchor="middle">Movimentações</text>
+          <line x1="140" y1="60" x2="140" y2="96" class="ln" marker-end="url(#f3a)"/>
+          <rect x="40" y="96" width="200" height="44" rx="6" class="box-ink"/>
+          <text x="140.0" y="118.0" text-anchor="middle" class="on-ink">Regras explícitas</text>
+          <line x1="240" y1="118" x2="330" y2="118" class="ln" marker-end="url(#f3a)"/>
+          <text x="285" y="106" text-anchor="middle" class="sm mute">conhecidos</text>
+          <rect x="330" y="96" width="130" height="44" rx="6" class="box"/>
+          <text x="395.0" y="118.0" text-anchor="middle">Classificado</text>
+          <line x1="140" y1="140" x2="140" y2="176" class="ln" marker-end="url(#f3a)"/>
+          <text x="150" y="158" text-anchor="start" class="sm mute">só o que sobrou</text>
+          <rect x="40" y="176" width="200" height="44" rx="6" class="box-acc"/>
+          <text x="140.0" y="198.0" text-anchor="middle">Modelo</text>
+          <line x1="140" y1="220" x2="140" y2="256" class="ln" marker-end="url(#f3a)"/>
+          <rect x="40" y="256" width="200" height="64" rx="6" class="box"/>
+          <text x="140" y="276" text-anchor="middle">Validação</text>
+          <text x="140" y="300" text-anchor="middle" class="sm mute">conta existe? sinal ok?</text>
+          <line x1="240" y1="288" x2="330" y2="288" class="ln" marker-end="url(#f3a)"/>
+          <text x="285" y="276" text-anchor="middle" class="sm mute">passou</text>
+          <rect x="330" y="266" width="130" height="44" rx="6" class="box"/>
+          <text x="395.0" y="288.0" text-anchor="middle">Classificado</text>
+          <line x1="140" y1="320" x2="140" y2="356" class="ln" marker-end="url(#f3a)"/>
+          <text x="150" y="338" text-anchor="start" class="sm mute">falhou</text>
+          <rect x="40" y="356" width="200" height="44" rx="6" class="box"/>
+          <text x="140.0" y="378.0" text-anchor="middle">Revisão humana</text>
+          <path d="M40 378 H18 V118 H38" class="ln-acc dash" marker-end="url(#f3b)"/>
+          <text x="258" y="372" text-anchor="start" class="sm acc">decisão vira</text>
+          <text x="258" y="390" text-anchor="start" class="sm acc">regra nova</text>
         </svg>
         <figcaption>
           A regra decide primeiro. O modelo só vê o que sobrou, e o que ele disser passa por uma
@@ -479,51 +467,65 @@ estimar_maratona(100)   # meia em 1h40 -> cerca de 208,5 min (3h28)</code></pre>
           <span class="fig-title">Should You Use AI?</span>
           <span class="fig-badge">Árvore conceitual</span>
         </div>
-        <svg class="dg" viewBox="0 0 420 540" role="img" aria-labelledby="f4t f4d">
+        <svg class="dg" viewBox="0 0 480 572" role="img" aria-labelledby="f4t f4d">
           <title id="f4t">Árvore de decisão: devo usar IA?</title>
           <desc id="f4d">Seis perguntas em sequência. Se o problema tem regras claras, use regras. Se não existe resposta objetivamente correta, ou se um algoritmo convencional resolve, use algoritmo ou estatística clássica. Se o custo de erro for alto, a recomendação final exige humano no circuito. Se não há dados e métricas, ou se a IA não traz benefício mensurável, ainda não use IA. Se passar por todas, use IA com avaliação contínua, em arquitetura híbrida quando o erro custa caro.</desc>
-          <defs>
-            <marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-          </defs>
-
-          <rect x="16" y="16" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="35">1 O problema tem</text><text x="28" y="51">regras claras?</text>
-          <line x1="256" y1="38" x2="294" y2="38" class="ln" marker-end="url(#ar4)"/><text x="262" y="31" class="mono mute">sim</text>
-          <rect x="296" y="16" width="112" height="44" rx="6" class="box-ink"/><text x="352" y="43" text-anchor="middle" class="on-ink">Regras</text>
-          <line x1="136" y1="60" x2="136" y2="88" class="ln" marker-end="url(#ar4)"/><text x="144" y="79" class="mono mute">não</text>
-
-          <rect x="16" y="90" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="109">2 Existe resposta</text><text x="28" y="125">objetivamente correta?</text>
-          <line x1="256" y1="112" x2="294" y2="112" class="ln" marker-end="url(#ar4)"/><text x="262" y="105" class="mono mute">não</text>
-          <line x1="136" y1="134" x2="136" y2="162" class="ln" marker-end="url(#ar4)"/><text x="144" y="153" class="mono mute">sim</text>
-
-          <rect x="16" y="164" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="183">3 Um algoritmo</text><text x="28" y="199">convencional resolve?</text>
-          <line x1="256" y1="186" x2="294" y2="186" class="ln" marker-end="url(#ar4)"/><text x="262" y="179" class="mono mute">sim</text>
-          <rect x="296" y="90" width="112" height="118" rx="6" class="box"/>
-          <text x="352" y="138" text-anchor="middle">Algoritmo ou</text><text x="352" y="154" text-anchor="middle">estatística</text><text x="352" y="170" text-anchor="middle">clássica</text>
-          <line x1="136" y1="208" x2="136" y2="236" class="ln" marker-end="url(#ar4)"/><text x="144" y="227" class="mono mute">não</text>
-
-          <rect x="16" y="238" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="257">4 Qual o custo de</text><text x="28" y="273">um erro?</text>
-          <text x="264" y="256" class="acc mono">se alto: humano</text><text x="264" y="272" class="acc mono">decide no final</text>
-          <line x1="136" y1="282" x2="136" y2="310" class="ln" marker-end="url(#ar4)"/>
-
-          <rect x="16" y="312" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="331">5 Há dados e métricas</text><text x="28" y="347">para avaliar?</text>
-          <line x1="256" y1="334" x2="294" y2="334" class="ln" marker-end="url(#ar4)"/><text x="262" y="327" class="mono mute">não</text>
-          <line x1="136" y1="356" x2="136" y2="384" class="ln" marker-end="url(#ar4)"/><text x="144" y="375" class="mono mute">sim</text>
-
-          <rect x="16" y="386" width="240" height="44" rx="6" class="box"/>
-          <text x="28" y="405">6 A IA traz benefício</text><text x="28" y="421">mensurável?</text>
-          <line x1="256" y1="408" x2="294" y2="408" class="ln" marker-end="url(#ar4)"/><text x="262" y="401" class="mono mute">não</text>
-          <rect x="296" y="312" width="112" height="118" rx="6" class="box"/>
-          <text x="352" y="356" text-anchor="middle">Ainda não:</text><text x="352" y="372" text-anchor="middle">simplifique,</text><text x="352" y="388" text-anchor="middle">junte dados</text><text x="352" y="404" text-anchor="middle">e meça</text>
-          <line x1="136" y1="430" x2="136" y2="466" class="ln" marker-end="url(#ar4)"/><text x="144" y="453" class="mono mute">sim</text>
-
-          <rect x="16" y="468" width="392" height="56" rx="6" class="box-acc"/>
-          <text x="212" y="492" text-anchor="middle">IA com avaliação contínua</text>
-          <text x="212" y="510" text-anchor="middle" class="mute">híbrida e com humano, se o erro custar caro</text>
+          <defs><marker id="f4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker><marker id="f4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker></defs>
+          <rect x="20" y="20" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="35.0" text-anchor="start">1  O problema tem</text>
+          <text x="34" y="53.0" text-anchor="start">regras claras?</text>
+          <rect x="20" y="96" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="111.0" text-anchor="start">2  Existe resposta</text>
+          <text x="34" y="129.0" text-anchor="start">objetivamente correta?</text>
+          <rect x="20" y="172" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="187.0" text-anchor="start">3  Um algoritmo</text>
+          <text x="34" y="205.0" text-anchor="start">convencional resolve?</text>
+          <rect x="20" y="248" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="263.0" text-anchor="start">4  Qual o custo de</text>
+          <text x="34" y="281.0" text-anchor="start">um erro?</text>
+          <rect x="20" y="324" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="339.0" text-anchor="start">5  Há dados e métricas</text>
+          <text x="34" y="357.0" text-anchor="start">para avaliar?</text>
+          <rect x="20" y="400" width="280" height="48" rx="6" class="box"/>
+          <text x="34" y="415.0" text-anchor="start">6  A IA traz benefício</text>
+          <text x="34" y="433.0" text-anchor="start">mensurável?</text>
+          <rect x="340" y="20" width="120" height="48" rx="6" class="box-ink"/>
+          <text x="400.0" y="44.0" text-anchor="middle" class="on-ink">Regras</text>
+          <line x1="300" y1="44.0" x2="340" y2="44.0" class="ln" marker-end="url(#f4a)"/>
+          <text x="320.0" y="34.0" text-anchor="middle" class="sm mute">sim</text>
+          <line x1="160.0" y1="68" x2="160.0" y2="96" class="ln" marker-end="url(#f4a)"/>
+          <text x="170.0" y="82.0" text-anchor="start" class="sm mute">não</text>
+          <rect x="340" y="96" width="120" height="124" rx="6" class="box"/>
+          <text x="400.0" y="140.0" text-anchor="middle">Algoritmo ou</text>
+          <text x="400.0" y="158.0" text-anchor="middle">estatística</text>
+          <text x="400.0" y="176.0" text-anchor="middle">clássica</text>
+          <line x1="300" y1="120.0" x2="340" y2="120.0" class="ln" marker-end="url(#f4a)"/>
+          <text x="320.0" y="110.0" text-anchor="middle" class="sm mute">não</text>
+          <line x1="160.0" y1="144" x2="160.0" y2="172" class="ln" marker-end="url(#f4a)"/>
+          <text x="170.0" y="158.0" text-anchor="start" class="sm mute">sim</text>
+          <line x1="300" y1="196.0" x2="340" y2="196.0" class="ln" marker-end="url(#f4a)"/>
+          <text x="320.0" y="186.0" text-anchor="middle" class="sm mute">sim</text>
+          <line x1="160.0" y1="220" x2="160.0" y2="248" class="ln" marker-end="url(#f4a)"/>
+          <text x="170.0" y="234.0" text-anchor="start" class="sm mute">não</text>
+          <text x="310" y="262" text-anchor="start" class="sm acc">se alto: humano</text>
+          <text x="310" y="282" text-anchor="start" class="sm acc">decide no final</text>
+          <line x1="160.0" y1="296" x2="160.0" y2="324" class="ln" marker-end="url(#f4a)"/>
+          <rect x="340" y="324" width="120" height="124" rx="6" class="box"/>
+          <text x="400.0" y="359.0" text-anchor="middle">Ainda não:</text>
+          <text x="400.0" y="377.0" text-anchor="middle">simplifique,</text>
+          <text x="400.0" y="395.0" text-anchor="middle">junte dados</text>
+          <text x="400.0" y="413.0" text-anchor="middle">e meça</text>
+          <line x1="300" y1="348.0" x2="340" y2="348.0" class="ln" marker-end="url(#f4a)"/>
+          <text x="320.0" y="338.0" text-anchor="middle" class="sm mute">não</text>
+          <line x1="160.0" y1="372" x2="160.0" y2="400" class="ln" marker-end="url(#f4a)"/>
+          <text x="170.0" y="386.0" text-anchor="start" class="sm mute">sim</text>
+          <line x1="300" y1="424.0" x2="340" y2="424.0" class="ln" marker-end="url(#f4a)"/>
+          <text x="320.0" y="414.0" text-anchor="middle" class="sm mute">não</text>
+          <line x1="160.0" y1="448" x2="160.0" y2="484" class="ln" marker-end="url(#f4a)"/>
+          <text x="170.0" y="466.0" text-anchor="start" class="sm mute">sim</text>
+          <rect x="20" y="484" width="440" height="56" rx="6" class="box-acc"/>
+          <text x="240.0" y="503.0" text-anchor="middle">IA com avaliação contínua</text>
+          <text x="240.0" y="521.0" text-anchor="middle">híbrida e com humano, se o erro custar caro</text>
         </svg>
         <figcaption>
           Um roteiro, não uma lei. As perguntas 1 a 3 procuram o caminho mais simples; as perguntas
