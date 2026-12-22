@@ -1400,3 +1400,42 @@ a.project-card:hover {
   .shot-grid--phone { grid-template-columns: 1fr; }
   .shot-grid--phone .shot--phone { max-width: 320px; }
 }
+
+/* ---------------------------------------------------------
+   ARTIGOS — subtítulo, sumário e figuras explicativas
+   (usado em posts/idempotencia-automacoes.html)
+   --------------------------------------------------------- */
+.art-sub { font-size: var(--fs-lg); line-height: 1.45; letter-spacing: -0.015em; color: var(--ink-2); margin-top: var(--s-4); max-width: 56ch; }
+
+.art-toc {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper-2); padding: var(--s-4) var(--s-5);
+}
+.art-toc summary {
+  cursor: pointer; list-style: none;
+  font-family: var(--mono); font-size: var(--fs-micro);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
+}
+.art-toc summary::-webkit-details-marker { display: none; }
+.art-toc summary::after { content: ' +'; color: var(--accent); }
+.art-toc details[open] summary::after { content: ' −'; }
+.art-toc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.prose .art-toc ol { margin-top: var(--s-4); gap: var(--s-2); }
+.prose .art-toc li { font-size: var(--fs-base); line-height: 1.5; }
+.prose .art-toc a { color: var(--ink); }
+.prose .art-toc a:hover { color: var(--accent); }
+
+/* Figuras: o SVG herda as cores do tema (claro e escuro) */
+.art-fig svg { display: block; width: 100%; height: auto; min-width: 560px; }
+.art-fig svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+.art-fig svg .m { font-family: var(--mono); font-size: 12px; fill: var(--ink-3); }
+.art-fig svg .b { font-weight: 600; }
+.art-fig svg .a { fill: var(--accent); }
+.art-fig svg .box { fill: var(--paper); stroke: var(--line-2); stroke-width: 1; }
+.art-fig svg .box-a { fill: var(--accent-2); stroke: var(--accent); stroke-width: 1; }
+.art-fig svg .box-d { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 4 3; }
+.art-fig svg .ln { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.art-fig svg .ln-a { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.art-fig svg .ah { fill: var(--ink-3); }
+.art-fig svg .ah-a { fill: var(--accent); }
+.art-fig svg .sep { stroke: var(--line); stroke-width: 1; }
